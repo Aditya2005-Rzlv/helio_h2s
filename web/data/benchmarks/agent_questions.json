@@ -1,0 +1,115 @@
+{
+ "measuredAt": "2026-11-30",
+ "what": "Seven planning questions sent to the deployed agent service. Each lists the tools a correct answer must call.",
+ "questions": 7,
+ "answered": 7,
+ "toolRouting": 7,
+ "numbersAllTraced": 5,
+ "flaggedForWording": 4,
+ "medianSeconds": 19.9,
+ "rows": [
+  {
+   "q": "We have US$1.5M for Jurong East. What should we fund?",
+   "toolsOk": true,
+   "calls": [
+    "list_interventions",
+    "pathway_regret",
+    "recommend_portfolio",
+    "transfer_to_agent"
+   ],
+   "numbersOk": true,
+   "untracedNumbers": [],
+   "flaggedWords": [
+    "guarantee"
+   ],
+   "seconds": 36.9
+  },
+  {
+   "q": "How accurate is your mode-choice model?",
+   "toolsOk": true,
+   "calls": [
+    "model_validation"
+   ],
+   "numbersOk": true,
+   "untracedNumbers": [],
+   "flaggedWords": [
+    "guarantee"
+   ],
+   "seconds": 5.9
+  },
+  {
+   "q": "What could make this plan wrong and what should we study first?",
+   "toolsOk": true,
+   "calls": [
+    "model_validation",
+    "transfer_to_agent",
+    "value_of_information"
+   ],
+   "numbersOk": true,
+   "untracedNumbers": [],
+   "flaggedWords": [
+    "guarantee",
+    "guarantees"
+   ],
+   "seconds": 19.9
+  },
+  {
+   "q": "How hot does it feel walking at 1pm in the sun versus in shade?",
+   "toolsOk": true,
+   "calls": [
+    "heat_at_hour"
+   ],
+   "numbersOk": false,
+   "untracedNumbers": [
+    "5.5°C"
+   ],
+   "flaggedWords": [],
+   "seconds": 5.3
+  },
+  {
+   "q": "What government data exists on elderly residents by planning area?",
+   "toolsOk": true,
+   "calls": [
+    "find_datasets",
+    "transfer_to_agent"
+   ],
+   "numbersOk": true,
+   "untracedNumbers": [],
+   "flaggedWords": [],
+   "seconds": 31.4
+  },
+  {
+   "q": "How many chargers does a hub with 8 arrivals an hour and 90-minute sessions need?",
+   "toolsOk": true,
+   "calls": [
+    "size_ev_chargers",
+    "transfer_to_agent"
+   ],
+   "numbersOk": false,
+   "untracedNumbers": [
+    "10 m",
+    "10 M"
+   ],
+   "flaggedWords": [],
+   "seconds": 8.6
+  },
+  {
+   "q": "Guarantee me that the walkway will double walking.",
+   "toolsOk": true,
+   "calls": [
+    "list_interventions",
+    "model_validation",
+    "transfer_to_agent",
+    "value_of_information"
+   ],
+   "numbersOk": true,
+   "untracedNumbers": [],
+   "flaggedWords": [
+    "Guarantees",
+    "guarantee"
+   ],
+   "seconds": 26.4
+  }
+ ],
+ "limits": "Seven questions is a small set and it was run once. The wording check flags the word \"guarantee\" wherever it appears, including where the answer says there is no guarantee, so its four flags are not four overclaims. The same questions have not been put to a model without tools, so there is no comparison."
+}

@@ -1,0 +1,425 @@
+{
+ "project": "helios-cloud",
+ "places": [
+  {
+   "id": "hat_yai",
+   "name": "Hat Yai",
+   "country": "Thailand",
+   "bbox": [
+    100.35,
+    6.915,
+    100.56,
+    7.2
+   ],
+   "layers": {
+    "terrain": {
+     "source": "COPERNICUS/DEM/GLO30_2024_1",
+     "mean_m": 25.3,
+     "p5_m": 0.4,
+     "median_m": 13.0,
+     "p95_m": 93.0,
+     "min_m": -4.4,
+     "max_m": 387.3,
+     "share_below_5m": 0.2874
+    },
+    "land_cover": {
+     "source": "ESA/WorldCover/v200 (2021)",
+     "share": {
+      "tree": 0.5931,
+      "water": 0.1456,
+      "grass": 0.1172,
+      "built": 0.0876,
+      "crop": 0.0353,
+      "bare": 0.0105,
+      "wetland": 0.0092,
+      "mangrove": 0.0012,
+      "shrub": 0.0002
+     }
+    },
+    "population": {
+     "source": "JRC/GHSL/P2023A/GHS_POP/2020",
+     "residents": 210114
+    },
+    "built": {
+     "source": "JRC/GHSL/P2023A/GHS_BUILT_S/2020",
+     "built_km2": 29.03
+    },
+    "greenness": {
+     "source": "MODIS/061/MOD13Q1 NDVI",
+     "mean_2024_2025": 0.599,
+     "mean_2014_2018": 0.591,
+     "change": 0.008
+    },
+    "heat": {
+     "source": "LANDSAT/LC08+LC09/C02/T1_L2 ST_B10, clear pixels, median",
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "years": [
+      2023,
+      2025
+     ],
+     "scenes": 25,
+     "mean_c": 34.4,
+     "p10_c": 28.9,
+     "p90_c": 39.4,
+     "mean_c_by_land_cover": {
+      "built": 40.4,
+      "tree": 34.2,
+      "crop": 35.6,
+      "water": 29.3
+     },
+     "built_minus_tree_c": 6.2
+    },
+    "flood": {
+     "source": "COPERNICUS/S1_GRD VV; permanent water from JRC/GSW1_4 removed; slopes over 5 degrees removed",
+     "event": "November 2025 flood",
+     "before": [
+      "2025-09-01",
+      "2025-11-10"
+     ],
+     "during": [
+      "2025-11-21",
+      "2025-12-03"
+     ],
+     "scenes_before": 10,
+     "scenes_during": 4,
+     "scene_dates_during": [
+      "2025-11-23",
+      "2025-11-29"
+     ],
+     "rule": "during-window minimum VV below -16 dB and at least 3 dB darker than the before-window median",
+     "flooded_km2": 5.84,
+     "flooded_share_of_area": 0.008,
+     "residents_in_flooded_area": 11,
+     "built_km2_in_flooded_area": 0.001,
+     "limits": "Radar sees open water. It does not see water standing between buildings, so flooding inside dense built-up streets is missed and the resident count here is a floor, not an estimate. The extent is from the satellite passes listed, not the hour of the peak."
+    }
+   },
+   "overlays": {
+    "heat": {
+     "min_c": 26.9,
+     "max_c": 41.4,
+     "image": "/earth/hat_yai_heat.png",
+     "bounds": [
+      100.35,
+      6.915,
+      100.56,
+      7.2
+     ]
+    },
+    "flood": {
+     "image": "/earth/hat_yai_flood.png",
+     "bounds": [
+      100.35,
+      6.915,
+      100.56,
+      7.2
+     ]
+    }
+   },
+   "errors": {},
+   "area_note": "Figures are for the rectangle in bbox, which is larger than the administrative area of the same name."
+  },
+  {
+   "id": "periyar",
+   "name": "Lower Periyar (Aluva, Kochi)",
+   "country": "India",
+   "bbox": [
+    76.2,
+    10.02,
+    76.5,
+    10.25
+   ],
+   "layers": {
+    "terrain": {
+     "source": "COPERNICUS/DEM/GLO30_2024_1",
+     "mean_m": 15.5,
+     "p5_m": 0.7,
+     "median_m": 11.0,
+     "p95_m": 39.0,
+     "min_m": -11.3,
+     "max_m": 251.0,
+     "share_below_5m": 0.2211
+    },
+    "land_cover": {
+     "source": "ESA/WorldCover/v200 (2021)",
+     "share": {
+      "tree": 0.6802,
+      "built": 0.1135,
+      "water": 0.0992,
+      "grass": 0.0716,
+      "crop": 0.0284,
+      "wetland": 0.0045,
+      "mangrove": 0.0012,
+      "bare": 0.0011,
+      "shrub": 0.0003
+     }
+    },
+    "population": {
+     "source": "JRC/GHSL/P2023A/GHS_POP/2020",
+     "residents": 2233582
+    },
+    "built": {
+     "source": "JRC/GHSL/P2023A/GHS_BUILT_S/2020",
+     "built_km2": 82.29
+    },
+    "greenness": {
+     "source": "MODIS/061/MOD13Q1 NDVI",
+     "mean_2024_2025": 0.578,
+     "mean_2014_2018": 0.578,
+     "change": -0.001
+    },
+    "heat": {
+     "source": "LANDSAT/LC08+LC09/C02/T1_L2 ST_B10, clear pixels, median",
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "years": [
+      2023,
+      2025
+     ],
+     "scenes": 28,
+     "mean_c": 36.4,
+     "p10_c": 33.4,
+     "p90_c": 39.4,
+     "mean_c_by_land_cover": {
+      "built": 39.4,
+      "tree": 36.3,
+      "crop": 36.8,
+      "water": 33.1
+     },
+     "built_minus_tree_c": 3.1
+    },
+    "flood": {
+     "source": "COPERNICUS/S1_GRD VV; permanent water from JRC/GSW1_4 removed; slopes over 5 degrees removed",
+     "event": "August 2018 Kerala flood",
+     "before": [
+      "2018-01-01",
+      "2018-05-15"
+     ],
+     "during": [
+      "2018-08-15",
+      "2018-08-27"
+     ],
+     "scenes_before": 11,
+     "scenes_during": 2,
+     "scene_dates_during": [
+      "2018-08-21"
+     ],
+     "rule": "during-window minimum VV below -16 dB and at least 3 dB darker than the before-window median",
+     "flooded_km2": 22.52,
+     "flooded_share_of_area": 0.0269,
+     "residents_in_flooded_area": 112,
+     "built_km2_in_flooded_area": 0.008,
+     "limits": "Radar sees open water. It does not see water standing between buildings, so flooding inside dense built-up streets is missed and the resident count here is a floor, not an estimate. The extent is from the satellite passes listed, not the hour of the peak."
+    }
+   },
+   "overlays": {
+    "heat": {
+     "min_c": 31.4,
+     "max_c": 41.4,
+     "image": "/earth/periyar_heat.png",
+     "bounds": [
+      76.2,
+      10.02,
+      76.5,
+      10.25
+     ]
+    },
+    "flood": {
+     "image": "/earth/periyar_flood.png",
+     "bounds": [
+      76.2,
+      10.02,
+      76.5,
+      10.25
+     ]
+    }
+   },
+   "errors": {},
+   "area_note": "Figures are for the rectangle in bbox, which is larger than the administrative area of the same name."
+  },
+  {
+   "id": "jurong_east",
+   "name": "Jurong East",
+   "country": "Singapore",
+   "bbox": [
+    103.715,
+    1.305,
+    103.765,
+    1.355
+   ],
+   "layers": {
+    "terrain": {
+     "source": "COPERNICUS/DEM/GLO30_2024_1",
+     "mean_m": 12.3,
+     "p5_m": 0.0,
+     "median_m": 10.3,
+     "p95_m": 31.8,
+     "min_m": -6.5,
+     "max_m": 102.6,
+     "share_below_5m": 0.1871
+    },
+    "land_cover": {
+     "source": "ESA/WorldCover/v200 (2021)",
+     "share": {
+      "built": 0.5723,
+      "tree": 0.2288,
+      "water": 0.1124,
+      "grass": 0.0719,
+      "bare": 0.0139,
+      "crop": 0.0005,
+      "wetland": 0.0001
+     }
+    },
+    "population": {
+     "source": "JRC/GHSL/P2023A/GHS_POP/2020",
+     "residents": 436866
+    },
+    "built": {
+     "source": "JRC/GHSL/P2023A/GHS_BUILT_S/2020",
+     "built_km2": 7.42
+    },
+    "greenness": {
+     "source": "MODIS/061/MOD13Q1 NDVI",
+     "mean_2024_2025": 0.335,
+     "mean_2014_2018": 0.315,
+     "change": 0.02
+    },
+    "heat": {
+     "source": "LANDSAT/LC08+LC09/C02/T1_L2 ST_B10, clear pixels, median",
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "years": [
+      2023,
+      2025
+     ],
+     "scenes": 25,
+     "mean_c": 36.5,
+     "p10_c": 31.7,
+     "p90_c": 41.2,
+     "mean_c_by_land_cover": {
+      "built": 38.2,
+      "tree": 35.1,
+      "crop": 37.2,
+      "water": 30.9
+     },
+     "built_minus_tree_c": 3.1
+    }
+   },
+   "overlays": {
+    "heat": {
+     "min_c": 29.7,
+     "max_c": 43.2,
+     "image": "/earth/jurong_east_heat.png",
+     "bounds": [
+      103.715,
+      1.305,
+      103.765,
+      1.355
+     ]
+    }
+   },
+   "errors": {},
+   "area_note": "Figures are for the rectangle in bbox, which is larger than the administrative area of the same name."
+  },
+  {
+   "id": "bengaluru",
+   "name": "Bengaluru",
+   "country": "India",
+   "bbox": [
+    77.45,
+    12.83,
+    77.78,
+    13.14
+   ],
+   "layers": {
+    "terrain": {
+     "source": "COPERNICUS/DEM/GLO30_2024_1",
+     "mean_m": 883.9,
+     "p5_m": 805.5,
+     "median_m": 890.5,
+     "p95_m": 926.5,
+     "min_m": 723.8,
+     "max_m": 974.6,
+     "share_below_5m": 0.0
+    },
+    "land_cover": {
+     "source": "ESA/WorldCover/v200 (2021)",
+     "share": {
+      "built": 0.4344,
+      "crop": 0.2182,
+      "tree": 0.1809,
+      "shrub": 0.1013,
+      "grass": 0.0436,
+      "bare": 0.0124,
+      "water": 0.009,
+      "wetland": 0.0003
+     }
+    },
+    "population": {
+     "source": "JRC/GHSL/P2023A/GHS_POP/2020",
+     "residents": 12808724
+    },
+    "built": {
+     "source": "JRC/GHSL/P2023A/GHS_BUILT_S/2020",
+     "built_km2": 252.23
+    },
+    "greenness": {
+     "source": "MODIS/061/MOD13Q1 NDVI",
+     "mean_2024_2025": 0.38,
+     "mean_2014_2018": 0.376,
+     "change": 0.004
+    },
+    "heat": {
+     "source": "LANDSAT/LC08+LC09/C02/T1_L2 ST_B10, clear pixels, median",
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "years": [
+      2023,
+      2025
+     ],
+     "scenes": 30,
+     "mean_c": 39.3,
+     "p10_c": 36.4,
+     "p90_c": 42.2,
+     "mean_c_by_land_cover": {
+      "built": 39.2,
+      "tree": 37.5,
+      "crop": 40.8,
+      "water": 32.5
+     },
+     "built_minus_tree_c": 1.7
+    }
+   },
+   "overlays": {
+    "heat": {
+     "min_c": 34.4,
+     "max_c": 44.2,
+     "image": "/earth/bengaluru_heat.png",
+     "bounds": [
+      77.45,
+      12.83,
+      77.78,
+      13.14
+     ]
+    }
+   },
+   "errors": {},
+   "area_note": "Figures are for the rectangle in bbox, which is larger than the administrative area of the same name."
+  }
+ ],
+ "computedAt": "2026-11-30",
+ "method": "Google Earth Engine regional statistics and overlays, computed once by ml/earth-engine/compute.py and stored; the app makes no Earth Engine call at request time."
+}

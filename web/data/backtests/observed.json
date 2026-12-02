@@ -1,0 +1,340 @@
+{
+  "_note": "Published figures the models are compared against. Each row gives what the figure counts, where it was read and how it was checked: 'read' means the page was opened and the figure seen on it, 'reported' means it was seen quoted elsewhere and the original could not be opened. Only 'read' rows are scored. Nothing in the models is fitted to these rows.",
+  "flood_people": {
+    "hatyai_2025": {
+      "country": "Thailand",
+      "warning": {
+        "channel": "phone",
+        "lead_hours": [
+          0,
+          10
+        ],
+        "basis": "A cell broadcast went out on 22 November 2025 warning of a rise around 6 p.m. the same day; a red-flag alert for 103 communities is reported for 08:00 that morning. Lead time for most homes was therefore between none and about ten hours.",
+        "source": "The Nation, https://www.nationthailand.com/news/general/40058630 and https://www.nationthailand.com/news/general/40058621",
+        "check": "reported"
+      },
+      "rows": [
+        {
+          "id": "evacuated",
+          "value": 10600,
+          "counts": "people evacuated in Hat Yai, provincial disaster office summary at midnight on 25 November 2025 (stated as more than 10,600)",
+          "source": "Thairath, https://en.thairath.co.th/news/local/2898045",
+          "check": "read"
+        },
+        {
+          "id": "asked_for_help",
+          "value": 77000,
+          "counts": "people covered by about 40,000 requests for help in Hat Yai by 26 November 2025",
+          "source": "The Star / The Nation, https://www.thestar.com.my/aseanplus/aseanplus-news/2025/11/27/hat-yai-flood-crisis-escalates-as-3000-red-zone-cases-need-urgent-evacuation",
+          "check": "read"
+        },
+        {
+          "id": "urgent_cases",
+          "value": 3000,
+          "counts": "requests marked as needing immediate evacuation on 26 November 2025 (stated as over 3,000 cases; a case is a request, on average 1.9 people)",
+          "source": "The Star / The Nation, same page",
+          "check": "read"
+        },
+        {
+          "id": "largest_shelter",
+          "value": 5000,
+          "counts": "people in the largest of nine evacuation centres (a university with space for 3,000) on 27 November 2025",
+          "source": "The Star / The Nation, same page",
+          "check": "read"
+        }
+      ]
+    },
+    "periyar_2018": {
+      "country": "India",
+      "warning": {
+        "channel": "broadcast",
+        "lead_hours": [
+          0,
+          24
+        ],
+        "basis": "Dam shutters upstream were opened on 9 and 10 August 2018 and the river left its banks in Ernakulam on 15 August; how many hours of warning homes on the lower river had is not recorded in the sources read.",
+        "source": "Scroll, https://scroll.in/article/891193 ; The News Minute, https://www.thenewsminute.com/kerala/explainer-how-flood-waters-are-being-managed-idukki-s-cheruthoni-dam-86418",
+        "check": "read"
+      },
+      "rows": [
+        {
+          "id": "in_relief_camps",
+          "value": 361695,
+          "counts": "people in 760 relief camps in Ernakulam district (141,702 men, 144,983 women, 75,010 children from 95,398 homes), district collector's statement of 20 August 2018",
+          "source": "Scroll, https://scroll.in/article/891193",
+          "check": "read"
+        }
+      ]
+    },
+    "evacuation_rate": {
+      "rows": [
+        {
+          "id": "warned_share",
+          "value": 0.82,
+          "counts": "share of 377 floodplain households in Bangladesh that received a flood warning",
+          "source": "Mondal 2021, Quaestiones Geographicae 40(3), doi 10.2478/quageo-2021-0025",
+          "check": "read"
+        },
+        {
+          "id": "evacuated_share",
+          "value": 0.4,
+          "counts": "share of the same households that evacuated",
+          "source": "Mondal 2021, same paper",
+          "check": "read"
+        }
+      ]
+    }
+  },
+  "solar": {
+    "rows": [
+      {
+        "id": "jurong_port_kwp",
+        "value": 10000,
+        "unit": "kWp",
+        "counts": "expected peak capacity of the solar installation on Jurong Port's warehouse roofs, Singapore",
+        "roof_m2": 95000,
+        "source": "The Maritime Executive, https://www.maritime-executive.com/article/singapores-jurong-port-goes-solar",
+        "check": "read"
+      },
+      {
+        "id": "hdb_kwp_per_block",
+        "value": 45.2,
+        "unit": "kWp per block",
+        "counts": "380 MWp committed for about 8,400 public housing blocks, Singapore, 2022",
+        "source": "Housing and Development Board release as carried by SolarQuarter, https://solarquarter.com/2022/03/04/hdb-to-install-75-mwp-capacity-of-solar-panels-on-99-government-sites/",
+        "check": "read"
+      },
+      {
+        "id": "sg_yield_hdb_target",
+        "value": 1200,
+        "unit": "kWh per kWp a year",
+        "country": "SG",
+        "counts": "expected, not measured: 648 GWh a year from the 540 MWp public housing target",
+        "source": "same page",
+        "check": "read"
+      },
+      {
+        "id": "sg_yield_solarnova6",
+        "value": 1286,
+        "unit": "kWh per kWp a year",
+        "country": "SG",
+        "counts": "expected minimum, not measured: at least 90 GWh a year from 70 MWp on 1,198 blocks and 57 government sites",
+        "source": "SolarQuarter, https://solarquarter.com/2022/03/24/terrenus-energy-wins-70-mwp-solar-project-from-hdb-edb/",
+        "check": "read"
+      },
+      {
+        "id": "hanoi_yield",
+        "value": 912,
+        "unit": "kWh per kWp a year",
+        "country": "VN",
+        "counts": "theoretical, not measured: the utility's rooftop output figure for Hanoi (Ho Chi Minh City 1,426)",
+        "source": "VietNamNet, https://vietnamnet.vn/en/rooftop-solar-lam-dong-leads-vietnam-in-power-output-hanoi-trails-2552213.html",
+        "check": "read"
+      },
+      {
+        "id": "hcmc_yield",
+        "value": 1426,
+        "unit": "kWh per kWp a year",
+        "country": "VN",
+        "counts": "theoretical, not measured: the utility's rooftop output figure for Ho Chi Minh City",
+        "source": "VietNamNet, same page",
+        "check": "read"
+      },
+      {
+        "id": "panel_density_low",
+        "value": 0.165,
+        "unit": "kWp per m2 of panel area",
+        "counts": "330 Wp modules, Solar Energy Research Institute of Singapore roadmap update 2020",
+        "source": "https://www.seris.nus.edu.sg/wp-content/uploads/2023/07/Update-of-the-Solar-Roadmap-for-Singapore-March-2020.pdf",
+        "check": "read"
+      },
+      {
+        "id": "panel_density_high",
+        "value": 0.19,
+        "unit": "kWp per m2 of panel area",
+        "counts": "380 Wp modules, same report",
+        "source": "same report",
+        "check": "read"
+      },
+      {
+        "id": "roof_use_hdb",
+        "value": 0.33,
+        "unit": "share of roof",
+        "counts": "share of a public housing roof carrying panels, from systems as built, same report",
+        "source": "same report",
+        "check": "read"
+      },
+      {
+        "id": "roof_use_commercial",
+        "value": 0.2,
+        "unit": "share of roof",
+        "counts": "share of a commercial roof carrying panels, same report",
+        "source": "same report",
+        "check": "read"
+      },
+      {
+        "id": "bengaluru_yield_measured",
+        "value": 1445,
+        "unit": "kWh per kWp a year",
+        "country": "IN",
+        "counts": "measured: 28.9 MWh a year from a 20 kWp roof at the Indian Institute of Science, Bengaluru",
+        "source": "https://eprints.iisc.ac.in/53950",
+        "check": "reported"
+      }
+    ]
+  },
+  "city_travel": {
+    "rows": [
+      {
+        "id": "bangkok_cap_riders_5m",
+        "city": "bangkok",
+        "value": 17.94,
+        "unit": "% more riders",
+        "counts": "Red and Purple line riders a day, 16 October 2023 to 14 March 2024 against before the 20-baht fare cap (78,611 to 92,714)",
+        "source": "The Nation, https://www.nationthailand.com/thailand/general/40036556",
+        "check": "read"
+      },
+      {
+        "id": "bangkok_cap_riders_year",
+        "city": "bangkok",
+        "value": 26.4,
+        "unit": "% more riders",
+        "counts": "Red and Purple line riders, 16 October 2023 to 31 July 2024 against the same months a year earlier (21.3 to 26.92 million)",
+        "source": "The Thaiger, https://thethaiger.com/news/national/bangkoks-red-and-purple-lines-to-get-20-baht-flat-fare-extension",
+        "check": "read"
+      },
+      {
+        "id": "bangkok_cap_fare",
+        "city": "bangkok",
+        "value": -35.9,
+        "unit": "% change in fare paid per rider",
+        "counts": "worked out here from the same report: revenue about 533 to 432 million baht over 21.3 to 26.92 million riders (25.0 to 16.0 baht a rider)",
+        "source": "The Thaiger, same page",
+        "check": "read"
+      },
+      {
+        "id": "bangkok_fare_elasticity_low",
+        "city": "bangkok",
+        "value": -0.83,
+        "unit": "fare elasticity",
+        "counts": "strongest own-fare elasticity across Bangkok public transport modes",
+        "source": "Takano et al. 2022, Journal of the Eastern Asia Society for Transportation Studies 14, https://www.jstage.jst.go.jp/article/easts/14/0/14_391/_article/-char/en",
+        "check": "read"
+      },
+      {
+        "id": "bangkok_fare_elasticity_high",
+        "city": "bangkok",
+        "value": -0.16,
+        "unit": "fare elasticity",
+        "counts": "weakest own-fare elasticity across Bangkok public transport modes, same paper",
+        "source": "Takano et al. 2022, same paper",
+        "check": "read"
+      },
+      {
+        "id": "bangkok_bts_fare_elasticity",
+        "city": "bangkok",
+        "value": -0.46,
+        "unit": "fare elasticity",
+        "counts": "fare elasticity of the BTS elevated railway",
+        "source": "Baron and Choocharukul 2015, Journal of the Eastern Asia Society for Transportation Studies 11, https://www.jstage.jst.go.jp/article/easts/11/0/11_1188/_article/-char/en",
+        "check": "read"
+      },
+      {
+        "id": "delhi_from_bus",
+        "city": "delhi-ncr",
+        "value": 57,
+        "unit": "% of metro riders",
+        "counts": "Delhi Metro riders who came from the bus, survey of 500 riders",
+        "source": "Chauhan, Suman and Bolia 2016, Open Transportation Journal 10, https://benthamopen.com/contents/pdf/TOTJ/TOTJ-10-124.pdf",
+        "check": "read"
+      },
+      {
+        "id": "delhi_from_private",
+        "city": "delhi-ncr",
+        "value": 28.8,
+        "unit": "% of metro riders",
+        "counts": "Delhi Metro riders who came from private motor vehicles, same survey",
+        "source": "Chauhan, Suman and Bolia 2016, same paper",
+        "check": "read"
+      },
+      {
+        "id": "delhi_hike_riders",
+        "city": "delhi-ncr",
+        "value": -11.7,
+        "unit": "% change in riders",
+        "counts": "Delhi Metro riders a day, September to October 2017, when fares rose on 10 October (27.4 to 24.2 lakh); the operator put part of the fall down to holidays",
+        "source": "DNA, https://www.dnaindia.com/delhi/report-3-lakh-passengers-ditched-metro-after-fare-hike-rti-2562316",
+        "check": "read"
+      },
+      {
+        "id": "delhi_hike_fare",
+        "city": "delhi-ncr",
+        "value": 20,
+        "unit": "% fare rise",
+        "counts": "highest fare 50 to 60 rupees, about 10 rupees more on nearly every distance band; the average rise is not published",
+        "source": "Business Standard / PTI, https://www.business-standard.com/article/pti-stories/delhi-metro-rides-costlier-from-today-117101000092_1.html",
+        "check": "reported"
+      },
+      {
+        "id": "bengaluru_hike_riders",
+        "city": "bengaluru",
+        "value": -9.8,
+        "unit": "% change in riders",
+        "counts": "Namma Metro riders a day, January to March 2025, after the fare rise of 9 February (8.03 to 7.24 lakh)",
+        "source": "Deccan Herald, https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fnamma-metro-average-ridership-dropped-by-80000-in-march-begins-to-recover-3588974",
+        "check": "reported"
+      },
+      {
+        "id": "bengaluru_hike_fare",
+        "city": "bengaluru",
+        "value": 51.55,
+        "unit": "% fare rise",
+        "counts": "average rise before discounts, same report",
+        "source": "Deccan Herald, same page",
+        "check": "reported"
+      },
+      {
+        "id": "mumbai_from_bus",
+        "city": "mumbai",
+        "value": 24.1,
+        "unit": "% of metro riders",
+        "counts": "riders of new Mumbai metro lines who came from the bus (26.4% came from suburban rail, 19.4% from two-wheelers)",
+        "source": "Abhijna, Rao and Perumal 2025, Sustainable Cities and Society, https://www.worldtransitresearch.info/research/11557",
+        "check": "read"
+      },
+      {
+        "id": "mumbai_from_two_wheeler",
+        "city": "mumbai",
+        "value": 19.4,
+        "unit": "% of metro riders",
+        "counts": "riders of new Mumbai metro lines who came from two-wheelers, same paper",
+        "source": "same paper",
+        "check": "read"
+      }
+    ],
+    "mode_share_surveys": {
+      "delhi-ncr": {
+        "share": {
+          "walk": 42.5,
+          "bus": 19.4,
+          "motorcycle": 13.0,
+          "car": 12.5,
+          "cycle": 5.6,
+          "rail": 3.5
+        },
+        "counts": "share of trips, 2013 household travel diary of about 1,700 households, age 15 and over; car includes auto-rickshaws (3.4)",
+        "source": "Goel, Guttikunda and Tiwari 2022, Active Travel Studies, https://activetravelstudies.org/article/id/1231/",
+        "check": "read"
+      },
+      "bangkok": {
+        "share": {
+          "private": 81.5,
+          "public": 14.9
+        },
+        "counts": "share of trips by private vehicles and by public transport, 2022 travel demand survey; walking not stated",
+        "source": "Japan Transport and Tourism Research Institute paper, https://www.jttri.or.jp/CUTI-1.pdf",
+        "check": "read"
+      }
+    }
+  }
+}

@@ -1,0 +1,634 @@
+{
+ "builtAt": "2026-11-29",
+ "scope": "Retail rice and wheat prices at government price reporting centres, averaged by state; within-year differences between states.",
+ "priceKind": "retail",
+ "measured": {
+  "passThrough": 0.0163,
+  "interval": [
+   -0.0081,
+   0.0362
+  ],
+  "intervalLevel": 0.9,
+  "interval95": [
+   -0.0143,
+   0.0397
+  ],
+  "unit": "percent price rise per percent of yield lost",
+  "n": 782,
+  "states": 29,
+  "years": [
+   2004,
+   2022
+  ],
+  "nYears": 19,
+  "yieldChangeRangePct": [
+   -48.0,
+   54.8
+  ],
+  "yieldChangeSdPp": 21.54
+ },
+ "assumed": {
+  "passThrough": 0.8,
+  "unit": "percent price rise per percent of yield lost",
+  "source": "lib/food/params.ts shocks.pricePassThrough"
+ },
+ "finding": "not_distinguishable_from_zero",
+ "distinguishableFromZero": false,
+ "intervalContainsAssumed": false,
+ "supportedStates": [
+  "Andaman & Nicobar",
+  "Andhra Pradesh",
+  "Assam",
+  "Bihar",
+  "Chandigarh",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Puducherry",
+  "Punjab",
+  "Rajasthan",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal"
+ ],
+ "method": {
+  "model": "Year-on-year change in the state's mean retail price (October to September after sowing) on the change in the state's yield versus trend, with cereal-by-year effects.",
+  "interval": "Year-block bootstrap, 4000 resamples of whole crop years, percentile 90%.",
+  "outOfTime": "Fitted on crop years up to 2015, scored on later years."
+ },
+ "outOfTime": {
+  "fitYears": [
+   2004,
+   2015
+  ],
+  "testYears": [
+   2016,
+   2022
+  ],
+  "nFit": 424,
+  "nTest": 358,
+  "passThroughFit": 0.0036,
+  "passThroughOnTestYearsAlone": 0.0286,
+  "rmseNoResponse": 8.026,
+  "rmseMeasured": 8.02,
+  "rmseAssumed": 18.43,
+  "skillMeasured": 0.0014,
+  "skillAssumed": -4.2728,
+  "testYearsMeasuredBeatsNoResponse": 5,
+  "testYearsAssumedBeatsNoResponse": 0,
+  "testYearCount": 7
+ },
+ "nationwide": {
+  "passThrough": -0.044,
+  "interval": [
+   -0.2862,
+   0.1996
+  ],
+  "intervalLevel": 0.9,
+  "n": 38,
+  "years": [
+   2004,
+   2022
+  ],
+  "nYears": 19,
+  "note": "The country as one series: national mean price change on the national yield change. Prices are not deflated, so inflation, support prices and trade policy are mixed in. Read it as a rough bound, not a cause."
+ },
+ "caveats": [
+  "These are retail prices at city reporting centres, not mandi (wholesale yard) prices. The wholesale series in the source covers four cities only.",
+  "The estimate compares states within the same year. A shortfall that hits the whole country at once moves the national price, which the year effects absorb; this figure does not measure that.",
+  "Yield is all foodgrains for the state; prices are rice and wheat. The match is loose, and noise in the yield figure pulls the estimate towards zero.",
+  "Rice and wheat are procured, stocked and rationed by government, and move freely between states. Both flatten the local price response.",
+  "Reporting centres rise from under 20 before 2011 to over 150 after 2020; centre data in the source stop in 2023-07."
+ ],
+ "sources": [
+  {
+   "name": "India - Food Prices (WFP, via Humanitarian Data Exchange)",
+   "origin": "Department of Consumer Affairs, Price Monitoring Division, Government of India; via FAO GIEWS FPMA",
+   "url": "https://data.humdata.org/dataset/wfp-food-prices-for-india",
+   "licence": "CC BY-IGO 3.0",
+   "fetched": "2026-11-29"
+  },
+  {
+   "name": "HELIOS district yield back-test",
+   "origin": "web/data/food/backtest.json",
+   "url": null,
+   "licence": "see data/food/model_card.json",
+   "fetched": null
+  }
+ ],
+ "recentPrices": {
+  "priceType": "retail",
+  "unit": "INR per kg",
+  "states": {
+   "Andaman & Nicobar": {
+    "rice": {
+     "inrPerKg": 41.5,
+     "month": "2023-07",
+     "centres": 2,
+     "yearAgoInrPerKg": 43.58
+    },
+    "wheat": {
+     "inrPerKg": 39.08,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 39.35
+    }
+   },
+   "Andhra Pradesh": {
+    "rice": {
+     "inrPerKg": 55.96,
+     "month": "2023-07",
+     "centres": 4,
+     "yearAgoInrPerKg": 48.58
+    },
+    "wheat": {
+     "inrPerKg": 40.64,
+     "month": "2023-07",
+     "centres": 4,
+     "yearAgoInrPerKg": 37.79
+    }
+   },
+   "Assam": {
+    "rice": {
+     "inrPerKg": 37.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 27.0
+    },
+    "wheat": {
+     "inrPerKg": 30.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 28.0
+    }
+   },
+   "Bihar": {
+    "rice": {
+     "inrPerKg": 38.13,
+     "month": "2023-07",
+     "centres": 17,
+     "yearAgoInrPerKg": 35.88
+    },
+    "wheat": {
+     "inrPerKg": 25.64,
+     "month": "2023-07",
+     "centres": 17,
+     "yearAgoInrPerKg": 23.7
+    }
+   },
+   "Chandigarh": {
+    "rice": {
+     "inrPerKg": 39.56,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 38.42
+    },
+    "wheat": {
+     "inrPerKg": 29.52,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 23.58
+    }
+   },
+   "Chhattisgarh": {
+    "rice": {
+     "inrPerKg": 35.07,
+     "month": "2023-07",
+     "centres": 5,
+     "yearAgoInrPerKg": 32.45
+    },
+    "wheat": {
+     "inrPerKg": 29.64,
+     "month": "2023-07",
+     "centres": 5,
+     "yearAgoInrPerKg": 29.72
+    }
+   },
+   "Delhi": {
+    "rice": {
+     "inrPerKg": 38.84,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 32.32
+    },
+    "wheat": {
+     "inrPerKg": 28.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 24.0
+    }
+   },
+   "Goa": {
+    "rice": {
+     "inrPerKg": 44.62,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 40.48
+    },
+    "wheat": {
+     "inrPerKg": 42.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 38.05
+    }
+   },
+   "Gujarat": {
+    "rice": {
+     "inrPerKg": 38.61,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 33.84
+    },
+    "wheat": {
+     "inrPerKg": 33.86,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 30.75
+    }
+   },
+   "Haryana": {
+    "rice": {
+     "inrPerKg": 39.59,
+     "month": "2023-07",
+     "centres": 4,
+     "yearAgoInrPerKg": 33.79
+    },
+    "wheat": {
+     "inrPerKg": 25.95,
+     "month": "2023-07",
+     "centres": 4,
+     "yearAgoInrPerKg": 24.41
+    }
+   },
+   "Himachal Pradesh": {
+    "rice": {
+     "inrPerKg": 35.55,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 33.12
+    },
+    "wheat": {
+     "inrPerKg": 27.0,
+     "month": "2022-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 19.0
+    }
+   },
+   "Jharkhand": {
+    "rice": {
+     "inrPerKg": 37.88,
+     "month": "2023-07",
+     "centres": 8,
+     "yearAgoInrPerKg": 33.63
+    },
+    "wheat": {
+     "inrPerKg": 30.69,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 26.29
+    }
+   },
+   "Karnataka": {
+    "rice": {
+     "inrPerKg": 54.53,
+     "month": "2023-07",
+     "centres": 12,
+     "yearAgoInrPerKg": 44.54
+    },
+    "wheat": {
+     "inrPerKg": 41.49,
+     "month": "2023-07",
+     "centres": 12,
+     "yearAgoInrPerKg": 35.66
+    }
+   },
+   "Kerala": {
+    "rice": {
+     "inrPerKg": 47.99,
+     "month": "2023-07",
+     "centres": 6,
+     "yearAgoInrPerKg": 44.44
+    },
+    "wheat": {
+     "inrPerKg": 43.96,
+     "month": "2023-07",
+     "centres": 6,
+     "yearAgoInrPerKg": 40.17
+    }
+   },
+   "Madhya Pradesh": {
+    "rice": {
+     "inrPerKg": 34.18,
+     "month": "2023-07",
+     "centres": 11,
+     "yearAgoInrPerKg": 32.85
+    },
+    "wheat": {
+     "inrPerKg": 26.88,
+     "month": "2023-07",
+     "centres": 11,
+     "yearAgoInrPerKg": 26.17
+    }
+   },
+   "Maharashtra": {
+    "rice": {
+     "inrPerKg": 42.16,
+     "month": "2023-07",
+     "centres": 6,
+     "yearAgoInrPerKg": 37.07
+    },
+    "wheat": {
+     "inrPerKg": 40.76,
+     "month": "2023-07",
+     "centres": 6,
+     "yearAgoInrPerKg": 34.06
+    }
+   },
+   "Manipur": {
+    "rice": {
+     "inrPerKg": 44.0,
+     "month": "2023-05",
+     "centres": 1,
+     "yearAgoInrPerKg": 42.62
+    },
+    "wheat": {
+     "inrPerKg": 20.0,
+     "month": "2022-12",
+     "centres": 1,
+     "yearAgoInrPerKg": null
+    }
+   },
+   "Meghalaya": {
+    "rice": {
+     "inrPerKg": 36.67,
+     "month": "2023-07",
+     "centres": 3,
+     "yearAgoInrPerKg": 27.33
+    },
+    "wheat": {
+     "inrPerKg": 37.0,
+     "month": "2023-07",
+     "centres": 3,
+     "yearAgoInrPerKg": 32.76
+    }
+   },
+   "Mizoram": {
+    "rice": {
+     "inrPerKg": 45.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 45.0
+    },
+    "wheat": {
+     "inrPerKg": 40.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 40.0
+    }
+   },
+   "Nagaland": {
+    "rice": {
+     "inrPerKg": 42.38,
+     "month": "2023-07",
+     "centres": 2,
+     "yearAgoInrPerKg": 32.02
+    },
+    "wheat": {
+     "inrPerKg": 40.0,
+     "month": "2023-07",
+     "centres": 2,
+     "yearAgoInrPerKg": 35.43
+    }
+   },
+   "Odisha": {
+    "rice": {
+     "inrPerKg": 36.32,
+     "month": "2023-07",
+     "centres": 9,
+     "yearAgoInrPerKg": 31.28
+    },
+    "wheat": {
+     "inrPerKg": 38.33,
+     "month": "2023-07",
+     "centres": 9,
+     "yearAgoInrPerKg": 34.14
+    }
+   },
+   "Puducherry": {
+    "rice": {
+     "inrPerKg": 43.12,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 33.48
+    },
+    "wheat": {
+     "inrPerKg": 38.96,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 39.19
+    }
+   },
+   "Punjab": {
+    "rice": {
+     "inrPerKg": 35.31,
+     "month": "2023-07",
+     "centres": 3,
+     "yearAgoInrPerKg": 36.3
+    },
+    "wheat": {
+     "inrPerKg": 24.89,
+     "month": "2023-07",
+     "centres": 3,
+     "yearAgoInrPerKg": 22.65
+    }
+   },
+   "Rajasthan": {
+    "rice": {
+     "inrPerKg": 36.46,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 36.65
+    },
+    "wheat": {
+     "inrPerKg": 29.66,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 29.77
+    }
+   },
+   "Sikkim": {
+    "rice": {
+     "inrPerKg": 53.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 53.0
+    },
+    "wheat": {
+     "inrPerKg": 40.0,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 30.0
+    }
+   },
+   "Tamil Nadu": {
+    "rice": {
+     "inrPerKg": 54.87,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 47.6
+    },
+    "wheat": {
+     "inrPerKg": 41.63,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 38.46
+    }
+   },
+   "Telangana": {
+    "rice": {
+     "inrPerKg": 46.0,
+     "month": "2023-07",
+     "centres": 6,
+     "yearAgoInrPerKg": 41.38
+    },
+    "wheat": {
+     "inrPerKg": 38.52,
+     "month": "2023-07",
+     "centres": 6,
+     "yearAgoInrPerKg": 34.16
+    }
+   },
+   "Tripura": {
+    "rice": {
+     "inrPerKg": 39.79,
+     "month": "2023-07",
+     "centres": 1,
+     "yearAgoInrPerKg": 45.0
+    },
+    "wheat": {
+     "inrPerKg": 12.5,
+     "month": "2011-03",
+     "centres": 1,
+     "yearAgoInrPerKg": null
+    }
+   },
+   "Uttar Pradesh": {
+    "rice": {
+     "inrPerKg": 34.98,
+     "month": "2023-07",
+     "centres": 14,
+     "yearAgoInrPerKg": 31.27
+    },
+    "wheat": {
+     "inrPerKg": 26.42,
+     "month": "2023-07",
+     "centres": 14,
+     "yearAgoInrPerKg": 23.63
+    }
+   },
+   "Uttarakhand": {
+    "rice": {
+     "inrPerKg": 34.79,
+     "month": "2023-07",
+     "centres": 4,
+     "yearAgoInrPerKg": 31.44
+    },
+    "wheat": {
+     "inrPerKg": 25.97,
+     "month": "2023-07",
+     "centres": 4,
+     "yearAgoInrPerKg": 24.9
+    }
+   },
+   "West Bengal": {
+    "rice": {
+     "inrPerKg": 42.7,
+     "month": "2023-07",
+     "centres": 7,
+     "yearAgoInrPerKg": 38.89
+    },
+    "wheat": {
+     "inrPerKg": 28.67,
+     "month": "2023-07",
+     "centres": 5,
+     "yearAgoInrPerKg": 23.17
+    }
+   }
+  },
+  "zones": {
+   "East Zone": {
+    "rice": {
+     "inrPerKg": 41.7,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 40.61
+    },
+    "wheat": {
+     "inrPerKg": 32.14,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 32.26
+    }
+   },
+   "North Zone": {
+    "rice": {
+     "inrPerKg": 41.18,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 39.72
+    },
+    "wheat": {
+     "inrPerKg": 28.76,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 28.5
+    }
+   },
+   "North-East Zone": {
+    "rice": {
+     "inrPerKg": 42.64,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 42.21
+    },
+    "wheat": {
+     "inrPerKg": 40.5,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 40.26
+    }
+   },
+   "South Zone": {
+    "rice": {
+     "inrPerKg": 63.93,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 50.68
+    },
+    "wheat": {
+     "inrPerKg": 45.11,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 43.61
+    }
+   },
+   "West Zone": {
+    "rice": {
+     "inrPerKg": 44.49,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 41.26
+    },
+    "wheat": {
+     "inrPerKg": 33.02,
+     "month": "2026-10",
+     "yearAgoInrPerKg": 32.31
+    }
+   }
+  }
+ }
+}

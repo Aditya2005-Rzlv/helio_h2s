@@ -1,0 +1,1295 @@
+{
+ "note": "Labelled instructions for the keyword reader (no model). Each lists the tool calls a correct reading produces; only the listed arguments are checked.",
+ "cases": [
+  {
+   "text": "add a cycle lane from Jurong East MRT to Chinese Garden station",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "cycle_lane",
+      "from": "jurong east mrt",
+      "to": "chinese garden station"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Add a bike path between Jurong East Int and Opp Jem in 2029",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "cycle_lane",
+      "from": "jurong east int",
+      "to": "opp jem",
+      "builtYear": 2029
+     }
+    }
+   ]
+  },
+  {
+   "text": "plant trees near Chinese Garden",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "trees",
+      "where": "chinese garden"
+     }
+    }
+   ]
+  },
+  {
+   "text": "put shade trees along Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "trees",
+      "where": "blk 131"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a bus stop at Opp Jem",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "bus_stop",
+      "where": "opp jem"
+     }
+    }
+   ]
+  },
+  {
+   "text": "build a new bus shelter outside Ng Teng Fong Hosp in 2030",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "bus_stop",
+      "where": "ng teng fong hosp",
+      "builtYear": 2030
+     }
+    }
+   ]
+  },
+  {
+   "text": "add solar panels",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "solar"
+     }
+    }
+   ]
+  },
+  {
+   "text": "install solar here",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "solar",
+      "where": "selected"
+     }
+    }
+   ]
+  },
+  {
+   "text": "put solar panels on this building",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "solar",
+      "where": "selected"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add ev charging at Jurong East Int",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "ev_charging",
+      "where": "jurong east int"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a solar canopy with ev charging near Opp Jem",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "ev_charging",
+      "also": [
+       "solar"
+      ],
+      "where": "opp jem"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add ev chargers with a battery by Jurong East station",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "ev_charging",
+      "also": [
+       "battery"
+      ],
+      "where": "jurong east station"
+     }
+    }
+   ]
+  },
+  {
+   "text": "install a battery",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "battery"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a covered walkway from Jurong East MRT to Ng Teng Fong Hosp",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "covered_walkway",
+      "from": "jurong east mrt",
+      "to": "ng teng fong hosp"
+     }
+    }
+   ]
+  },
+  {
+   "text": "build a 250 m covered walkway near Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "covered_walkway",
+      "where": "blk 131",
+      "lengthM": 250
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a footbridge at Opp Jem",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "link_bridge",
+      "where": "opp jem"
+     }
+    }
+   ]
+  },
+  {
+   "text": "create a mobility hub next to Jurong East MRT",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "mobility_hub",
+      "where": "jurong east mrt"
+     }
+    }
+   ]
+  },
+  {
+   "text": "set up a bike share by Chinese Garden station",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "mobility_hub",
+      "where": "chinese garden station"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a congestion pricing zone around Jurong East Int",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "congestion_zone",
+      "where": "jurong east int",
+      "shape": "zone"
+     }
+    }
+   ]
+  },
+  {
+   "text": "introduce ERP near Opp Jem",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "congestion_zone",
+      "where": "opp jem"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add an MRT station at Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "mrt_station",
+      "where": "blk 131"
+     }
+    }
+   ]
+  },
+  {
+   "text": "build a new station near Blk 131 in 2034",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "mrt_station",
+      "where": "blk 131",
+      "builtYear": 2034
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a bus lane from Jurong East Int to Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "bus_priority",
+      "from": "jurong east int",
+      "to": "blk 131"
+     }
+    }
+   ]
+  },
+  {
+   "text": "we need more buses near Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "bus_priority",
+      "where": "blk 131"
+     }
+    }
+   ]
+  },
+  {
+   "text": "make a car-free zone around Jurong East MRT",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "car_free",
+      "where": "jurong east mrt",
+      "shape": "zone"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a green street from Opp Jem to Jurong East Int",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "road_to_green",
+      "from": "opp jem",
+      "to": "jurong east int"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a footpath 1.2 km long near Chinese Garden",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "walk_link",
+      "where": "chinese garden",
+      "lengthM": 1200
+     }
+    }
+   ]
+  },
+  {
+   "text": "i want a cycle lane",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "cycle_lane"
+     }
+    }
+   ]
+  },
+  {
+   "text": "plant 500 m of trees in 2027",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "trees",
+      "lengthM": 500,
+      "builtYear": 2027
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a tree zone near Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "trees",
+      "where": "blk 131",
+      "shape": "zone"
+     }
+    }
+   ]
+  },
+  {
+   "text": "move the bus stop to Ng Teng Fong Hosp",
+   "expect": [
+    {
+     "name": "move_change",
+     "args": {
+      "target": "the bus stop",
+      "to": "ng teng fong hosp"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "move it next to Opp Jem",
+   "expect": [
+    {
+     "name": "move_change",
+     "args": {
+      "target": "it",
+      "to": "opp jem"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "shift the solar panels closer to Jurong East MRT",
+   "expect": [
+    {
+     "name": "move_change",
+     "args": {
+      "target": "the solar panels",
+      "to": "jurong east mrt"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "move the bus stop 100 m north",
+   "expect": [
+    {
+     "name": "move_change",
+     "args": {
+      "target": "the bus stop",
+      "northM": 100
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "move the trees 0.5 km west",
+   "expect": [
+    {
+     "name": "move_change",
+     "args": {
+      "target": "the trees",
+      "eastM": -500
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "shift it 50 metres south",
+   "expect": [
+    {
+     "name": "move_change",
+     "args": {
+      "target": "it",
+      "northM": -50
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "make the cycle lane twice as long",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the cycle lane",
+      "factor": 2
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "double the cycle lane",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the cycle lane",
+      "factor": 2
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "halve the trees",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the trees",
+      "factor": 0.5
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "make it 20% longer",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "it",
+      "factor": 1.2
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "make the cycle lane 30% shorter",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the cycle lane",
+      "factor": 0.7
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "extend the cycle lane to 800 m",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the cycle lane",
+      "lengthM": 800
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "extend the cycle lane by 200 m",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the cycle lane",
+      "extendByM": 200
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "shorten the trees by 100 m",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the trees",
+      "extendByM": -100
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "make the trees longer",
+   "expect": [
+    {
+     "name": "resize_change",
+     "args": {
+      "target": "the trees",
+      "factor": 1.5
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "delay the cycle lane to 2031",
+   "expect": [
+    {
+     "name": "update_change",
+     "args": {
+      "target": "the cycle lane",
+      "builtYear": 2031
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "build the bus stop in 2028",
+   "expect": [
+    {
+     "name": "update_change",
+     "args": {
+      "target": "the bus stop",
+      "builtYear": 2028
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "bring forward the solar panels to 2027",
+   "expect": [
+    {
+     "name": "update_change",
+     "args": {
+      "target": "the solar panels",
+      "builtYear": 2027
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "rename the cycle lane to Park Connector West",
+   "expect": [
+    {
+     "name": "update_change",
+     "args": {
+      "target": "the cycle lane",
+      "label": "Park Connector West"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "remove the bus stop",
+   "expect": [
+    {
+     "name": "remove_change",
+     "args": {
+      "target": "the bus stop"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "delete the trees",
+   "expect": [
+    {
+     "name": "remove_change",
+     "args": {
+      "target": "the trees"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "get rid of it",
+   "expect": [
+    {
+     "name": "remove_change",
+     "args": {
+      "target": "it"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "scrap the last one",
+   "expect": [
+    {
+     "name": "remove_change",
+     "args": {
+      "target": "the last one"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "undo",
+   "expect": [
+    {
+     "name": "undo",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "text": "undo that",
+   "expect": [
+    {
+     "name": "undo",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "text": "redo",
+   "expect": [
+    {
+     "name": "redo",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "text": "clear the plan",
+   "expect": [
+    {
+     "name": "clear_plan",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "text": "start over",
+   "expect": [
+    {
+     "name": "clear_plan",
+     "args": {}
+    }
+   ]
+  },
+  {
+   "text": "add a heatwave in 2029",
+   "expect": [
+    {
+     "name": "add_shock",
+     "args": {
+      "type": "heatwave",
+      "startYear": 2029
+     }
+    }
+   ]
+  },
+  {
+   "text": "what if there is haze",
+   "expect": [
+    {
+     "name": "add_shock",
+     "args": {
+      "type": "haze"
+     }
+    }
+   ]
+  },
+  {
+   "text": "test an oil price spike in 2030",
+   "expect": [
+    {
+     "name": "add_shock",
+     "args": {
+      "type": "oil",
+      "startYear": 2030
+     }
+    }
+   ]
+  },
+  {
+   "text": "simulate a pandemic",
+   "expect": [
+    {
+     "name": "add_shock",
+     "args": {
+      "type": "pandemic"
+     }
+    }
+   ]
+  },
+  {
+   "text": "remove the heatwave",
+   "expect": [
+    {
+     "name": "remove_shock",
+     "args": {
+      "type": "heatwave"
+     }
+    }
+   ]
+  },
+  {
+   "text": "turn off the haze",
+   "expect": [
+    {
+     "name": "remove_shock",
+     "args": {
+      "type": "haze"
+     }
+    }
+   ]
+  },
+  {
+   "text": "go to 2032",
+   "expect": [
+    {
+     "name": "set_view",
+     "args": {
+      "year": 2032
+     }
+    }
+   ]
+  },
+  {
+   "text": "jump to 2036",
+   "expect": [
+    {
+     "name": "set_view",
+     "args": {
+      "year": 2036
+     }
+    }
+   ]
+  },
+  {
+   "text": "show me the cycle lane",
+   "expect": [
+    {
+     "name": "set_view",
+     "args": {
+      "lookAt": "the cycle lane"
+     }
+    }
+   ],
+   "changes": [
+    {
+     "label": "Cycle lane",
+     "kind": "cycle_lane"
+    },
+    {
+     "label": "New bus stop",
+     "kind": "bus_stop"
+    },
+    {
+     "label": "Tree planting",
+     "kind": "trees"
+    },
+    {
+     "label": "Solar panels",
+     "kind": "solar"
+    }
+   ]
+  },
+  {
+   "text": "fly to Chinese Garden",
+   "expect": [
+    {
+     "name": "set_view",
+     "args": {
+      "lookAt": "chinese garden"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add trees near Opp Jem then move the trees to Blk 131",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "trees",
+      "where": "opp jem"
+     }
+    },
+    {
+     "name": "move_change",
+     "args": {
+      "target": "the trees",
+      "to": "blk 131"
+     }
+    }
+   ]
+  },
+  {
+   "text": "add a bus stop at Opp Jem; add a heatwave in 2028; go to 2030",
+   "expect": [
+    {
+     "name": "add_change",
+     "args": {
+      "kind": "bus_stop",
+      "where": "opp jem"
+     }
+    },
+    {
+     "name": "add_shock",
+     "args": {
+      "type": "heatwave",
+      "startYear": 2028
+     }
+    },
+    {
+     "name": "set_view",
+     "args": {
+      "year": 2030
+     }
+    }
+   ]
+  },
+  {
+   "text": "hello",
+   "expect": []
+  },
+  {
+   "text": "how much carbon does this save?",
+   "expect": []
+  }
+ ]
+}

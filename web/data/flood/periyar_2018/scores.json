@@ -1,0 +1,343 @@
+{
+ "summary": "Extent skill is scored cell by cell against the satellite product on the satellite date, for the simulation and for the flat-fill baseline, on the same mask. Hit rate = hits / observed flooded; false-alarm ratio = false alarms / predicted flooded; critical success index = hits / (hits + misses + false alarms).",
+ "extent": {
+  "gfm_2018-08-21": {
+   "label": "Copernicus GFM observed flood extent, Sentinel-1A, 21 Aug 2018 00:40 UTC (recession)",
+   "primary": true,
+   "satellite_time_local": "2018-08-21 06:10",
+   "flood_depth_threshold_m": 0.3,
+   "mask": "cells inside the satellite product, not flagged by its exclusion mask, not permanent water (ESA WorldCover water, GFM reference water where available, prescribed-level lake/sea cells)",
+   "flat_fill_level_m": 5.17,
+   "flat_fill_level_source": "Neeleeswaram: nearest recorded value (21 Aug 00:00); the record does not cover the satellite time",
+   "simulation": {
+    "hits": 1183,
+    "misses": 61,
+    "false_alarms": 6371,
+    "hit_rate": 0.951,
+    "false_alarm_ratio": 0.843,
+    "critical_success_index": 0.155,
+    "bias_ratio": 6.072,
+    "observed_km2": 10.06,
+    "predicted_km2": 61.11,
+    "mask_km2": 214.11
+   },
+   "flat_fill": {
+    "hits": 827,
+    "misses": 417,
+    "false_alarms": 9299,
+    "hit_rate": 0.665,
+    "false_alarm_ratio": 0.918,
+    "critical_success_index": 0.078,
+    "bias_ratio": 8.14,
+    "observed_km2": 10.06,
+    "predicted_km2": 81.91,
+    "mask_km2": 214.11
+   },
+   "flat_fill_any_depth": {
+    "hits": 827,
+    "misses": 417,
+    "false_alarms": 9952,
+    "hit_rate": 0.665,
+    "false_alarm_ratio": 0.923,
+    "critical_success_index": 0.074,
+    "bias_ratio": 8.665,
+    "observed_km2": 10.06,
+    "predicted_km2": 87.19,
+    "mask_km2": 214.11
+   },
+   "open_ground_only": {
+    "note": "same scores restricted to grassland, cropland, bare ground and herbaceous wetland, where C-band radar can see standing water; built-up and tree-covered cells are left out",
+    "simulation": {
+     "hits": 1167,
+     "misses": 58,
+     "false_alarms": 2712,
+     "hit_rate": 0.953,
+     "false_alarm_ratio": 0.699,
+     "critical_success_index": 0.296,
+     "bias_ratio": 3.167,
+     "observed_km2": 9.91,
+     "predicted_km2": 31.38,
+     "mask_km2": 51.35
+    },
+    "flat_fill": {
+     "hits": 812,
+     "misses": 413,
+     "false_alarms": 2821,
+     "hit_rate": 0.663,
+     "false_alarm_ratio": 0.776,
+     "critical_success_index": 0.201,
+     "bias_ratio": 2.966,
+     "observed_km2": 9.91,
+     "predicted_km2": 29.39,
+     "mask_km2": 51.35
+    }
+   }
+  },
+  "gfm_2018-08-09": {
+   "label": "Copernicus GFM observed flood extent, Sentinel-1A, 9 Aug 2018 00:40 UTC (onset of first wave)",
+   "primary": false,
+   "satellite_time_local": "2018-08-09 06:10",
+   "flood_depth_threshold_m": 0.3,
+   "mask": "cells inside the satellite product, not flagged by its exclusion mask, not permanent water (ESA WorldCover water, GFM reference water where available, prescribed-level lake/sea cells)",
+   "flat_fill_level_m": 7.83,
+   "flat_fill_level_source": "Neeleeswaram: INDOFLOODS level for the 9 Aug 2018 event (10.69 m) minus 2.86 m, the difference between the INDOFLOODS and CWC peak levels on 16 Aug; flat_fill_level_as_recorded scores the unadjusted level",
+   "simulation": {
+    "hits": 195,
+    "misses": 60,
+    "false_alarms": 2434,
+    "hit_rate": 0.765,
+    "false_alarm_ratio": 0.926,
+    "critical_success_index": 0.073,
+    "bias_ratio": 10.31,
+    "observed_km2": 2.06,
+    "predicted_km2": 21.27,
+    "mask_km2": 213.5
+   },
+   "flat_fill": {
+    "hits": 189,
+    "misses": 66,
+    "false_alarms": 17432,
+    "hit_rate": 0.741,
+    "false_alarm_ratio": 0.989,
+    "critical_success_index": 0.011,
+    "bias_ratio": 69.102,
+    "observed_km2": 2.06,
+    "predicted_km2": 142.54,
+    "mask_km2": 213.5
+   },
+   "flat_fill_any_depth": {
+    "hits": 189,
+    "misses": 66,
+    "false_alarms": 18072,
+    "hit_rate": 0.741,
+    "false_alarm_ratio": 0.99,
+    "critical_success_index": 0.01,
+    "bias_ratio": 71.612,
+    "observed_km2": 2.06,
+    "predicted_km2": 147.72,
+    "mask_km2": 213.5
+   },
+   "open_ground_only": {
+    "note": "same scores restricted to grassland, cropland, bare ground and herbaceous wetland, where C-band radar can see standing water; built-up and tree-covered cells are left out",
+    "simulation": {
+     "hits": 192,
+     "misses": 58,
+     "false_alarms": 1217,
+     "hit_rate": 0.768,
+     "false_alarm_ratio": 0.864,
+     "critical_success_index": 0.131,
+     "bias_ratio": 5.636,
+     "observed_km2": 2.02,
+     "predicted_km2": 11.4,
+     "mask_km2": 51.07
+    },
+    "flat_fill": {
+     "hits": 186,
+     "misses": 64,
+     "false_alarms": 4559,
+     "hit_rate": 0.744,
+     "false_alarm_ratio": 0.961,
+     "critical_success_index": 0.039,
+     "bias_ratio": 18.98,
+     "observed_km2": 2.02,
+     "predicted_km2": 38.38,
+     "mask_km2": 51.07
+    }
+   },
+   "flat_fill_level_as_recorded": {
+    "level_m": 10.69,
+    "hits": 189,
+    "misses": 66,
+    "false_alarms": 21081,
+    "hit_rate": 0.741,
+    "false_alarm_ratio": 0.991,
+    "critical_success_index": 0.009,
+    "bias_ratio": 83.412,
+    "observed_km2": 2.06,
+    "predicted_km2": 172.06,
+    "mask_km2": 213.5
+   }
+  }
+ },
+ "gauges": {
+  "Neeleeswaram": {
+   "role": "inflow boundary; stage used for calibration (14 Aug) and validation (peak)",
+   "observed_peak_m": 12.4,
+   "observed_peak_time": "2018-08-16 14:00",
+   "simulated_peak_m": 12.16,
+   "simulated_peak_time": "2018-08-17 08:10",
+   "peak_error_m": -0.24,
+   "peak_timing_error_h": 18.2,
+   "rmse_m": 0.61,
+   "mean_error_m": 0.41,
+   "n_compared": 154,
+   "model_bed_level_m": 1.0,
+   "model_ground_level_m": 11.36
+  }
+ },
+ "reported_depths_and_impacts": [
+  {
+   "statement": "CWC Neeleeswaram site: maximum discharge about 8,800 m3/s on 16 Aug 2018; maximum water level EL 12.4 m; previous highest flood level EL 11.105 m (27 July 1974).",
+   "kind": "measured (gauge), official report",
+   "url": "https://reliefweb.int/sites/reliefweb.int/files/resources/Rev-0.pdf"
+  },
+  {
+   "statement": "INDOFLOODS records the same event at Neeleeswaram as peak level 15.26 m on 16 Aug 2018 and daily discharge 6,166 m3/s on 15 Aug 2018. The discharge equals the CWC 08:00 value for 15 Aug; the level is 2.86 m above the CWC figure, which points to a different gauge zero. The conflict is not resolved here.",
+   "kind": "measured (gauge), open dataset",
+   "url": "https://zenodo.org/records/14584655"
+  },
+  {
+   "statement": "No surveyed or press-reported street-level flood depth for Aluva or Kochi with a citable source was located for this pipeline; none is used.",
+   "kind": "gap",
+   "url": null
+  }
+ ],
+ "calibration": {
+  "what_was_tuned": "Two numbers: the assumed bankfull depth of the Periyar channel below the local bank level, and one Manning coefficient applied to all channel cells.",
+  "tuned_against": "Neeleeswaram stage on 14 Aug 2018, the day before the main flood wave, from the CWC hourly chart",
+  "window_local": [
+   "2018-08-14 00:00",
+   "2018-08-15 00:00"
+  ],
+  "n_observations": 25,
+  "not_used_for_tuning": "satellite flood extent; any stage after the window (including the flood peak and its timing); all other gauges",
+  "trials": [
+   {
+    "depth_m": 2.0,
+    "channel_n": 0.025,
+    "rmse_m": 0.791,
+    "mean_error_m": -0.733,
+    "wall_s": 156.6
+   },
+   {
+    "depth_m": 2.0,
+    "channel_n": 0.035,
+    "rmse_m": 0.329,
+    "mean_error_m": 0.217,
+    "wall_s": 190.8
+   },
+   {
+    "depth_m": 3.0,
+    "channel_n": 0.025,
+    "rmse_m": 1.732,
+    "mean_error_m": -1.706,
+    "wall_s": 177.4
+   },
+   {
+    "depth_m": 3.0,
+    "channel_n": 0.035,
+    "rmse_m": 0.799,
+    "mean_error_m": -0.76,
+    "wall_s": 180.6
+   },
+   {
+    "depth_m": 4.0,
+    "channel_n": 0.025,
+    "rmse_m": 2.638,
+    "mean_error_m": -2.62,
+    "wall_s": 177.9
+   },
+   {
+    "depth_m": 4.0,
+    "channel_n": 0.035,
+    "rmse_m": 1.721,
+    "mean_error_m": -1.703,
+    "wall_s": 178.0
+   },
+   {
+    "depth_m": 6.0,
+    "channel_n": 0.025,
+    "rmse_m": 4.098,
+    "mean_error_m": -4.082,
+    "wall_s": 193.7
+   },
+   {
+    "depth_m": 6.0,
+    "channel_n": 0.035,
+    "rmse_m": 3.332,
+    "mean_error_m": -3.32,
+    "wall_s": 193.8
+   }
+  ],
+  "chosen": {
+   "depth_m": 2.0,
+   "channel_n": 0.035,
+   "rmse_m": 0.329,
+   "mean_error_m": 0.217,
+   "wall_s": 190.8
+  }
+ },
+ "mass_balance": {
+  "baseline": {
+   "rain": 1116679132.0,
+   "infiltration": 263247034.3,
+   "inflow": 6455341945.7,
+   "boundary_level_net_out": 5625499157.0,
+   "edge_out": 979358274.1,
+   "clipped": 0.0,
+   "initial_storage": 862428522.4,
+   "final_storage": 1566345134.7,
+   "error_m3": -0.0002181529998779297,
+   "error_pct_of_input": -2.8810405787224436e-12
+  },
+  "detention": {
+   "rain": 1116679138.1,
+   "infiltration": 263272845.5,
+   "inflow": 6455341945.7,
+   "boundary_level_net_out": 5619429419.3,
+   "edge_out": 977972909.8,
+   "clipped": 0.0,
+   "initial_storage": 862428522.4,
+   "final_storage": 1573774431.6,
+   "error_m3": -0.00010204315185546875,
+   "error_pct_of_input": -1.3476342805424577e-12
+  },
+  "channel": {
+   "rain": 1116679047.1,
+   "infiltration": 262381677.0,
+   "inflow": 6455341945.8,
+   "boundary_level_net_out": 5573460182.4,
+   "edge_out": 1010233334.6,
+   "clipped": 0.0,
+   "initial_storage": 862428522.4,
+   "final_storage": 1588374321.2,
+   "error_m3": 0.00016951560974121094,
+   "error_pct_of_input": 2.2387102452665773e-12
+  },
+  "permeable": {
+   "rain": 1116679132.2,
+   "infiltration": 263857074.7,
+   "inflow": 6455341945.7,
+   "boundary_level_net_out": 5625027592.9,
+   "edge_out": 979247300.2,
+   "clipped": 0.0,
+   "initial_storage": 862428522.4,
+   "final_storage": 1566317632.5,
+   "error_m3": -0.0002899169921875,
+   "error_pct_of_input": -3.828792725309987e-12
+  }
+ },
+ "run_statistics": {
+  "baseline": {
+   "time_steps": 217799,
+   "wall_seconds": 414.5,
+   "channel_surface_roughness_p95_m": {
+    "max_over_frames": 0.016,
+    "median_over_frames": 0.009,
+    "note": "95th percentile, over main-river cells deeper than 1 m, of |water level - mean of the 3 x 3 neighbourhood|; values of a few centimetres mean no cell-to-cell oscillation"
+   }
+  },
+  "detention": {
+   "time_steps": 217799,
+   "wall_seconds": 418.5
+  },
+  "channel": {
+   "time_steps": 217810,
+   "wall_seconds": 412.1
+  },
+  "permeable": {
+   "time_steps": 217800,
+   "wall_seconds": 393.8
+  }
+ }
+}

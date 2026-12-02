@@ -1,0 +1,517 @@
+{
+ "id": "hatyai_2025",
+ "name": "Hat Yai, lower U-Tapao basin, Thailand: flood of 19-27 November 2025",
+ "country": "TH",
+ "kind": "planning model output (not a warning service)",
+ "bounds": [
+  100.35,
+  6.915,
+  100.56,
+  7.2
+ ],
+ "grid": {
+  "crs": "EPSG:4326",
+  "nx": 387,
+  "ny": 525,
+  "cell_m": [
+   59.95,
+   60.03
+  ],
+  "row_order": "row 0 is the north edge",
+  "pixel_is": "area"
+ },
+ "time": {
+  "start": {
+   "local": "2025-11-18T00:00",
+   "utc": "2025-11-17T17:00Z"
+  },
+  "end": {
+   "local": "2025-11-28T00:00",
+   "utc": "2025-11-27T17:00Z"
+  },
+  "utc_offset_hours": 7.0
+ },
+ "depth_encoding": {
+  "image": "RGBA PNG, already coloured; transparent where depth < 0.05 m",
+  "data": "8-bit greyscale PNG, depth_m = value * 0.05; 0 = dry; 255 = 12.75 m or more",
+  "change_data": "8-bit greyscale PNG, depth_change_m = (value - 128) * 0.02",
+  "depth_reference": "metres above the original ground surface; permanent water (ESA WorldCover water, lake and sea cells) is always 0 / transparent",
+  "colour_ramp": [
+   {
+    "depth_m": 0.05,
+    "rgba": [
+     190,
+     225,
+     250,
+     150
+    ]
+   },
+   {
+    "depth_m": 0.3,
+    "rgba": [
+     120,
+     185,
+     240,
+     190
+    ]
+   },
+   {
+    "depth_m": 1.0,
+    "rgba": [
+     50,
+     120,
+     215,
+     215
+    ]
+   },
+   {
+    "depth_m": 2.0,
+    "rgba": [
+     25,
+     65,
+     170,
+     230
+    ]
+   },
+   {
+    "depth_m": 4.0,
+    "rgba": [
+     15,
+     25,
+     95,
+     240
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "index": 0,
+   "local": "2025-11-18T00:00",
+   "utc": "2025-11-17T17:00Z",
+   "image": "frames/depth_00.png",
+   "data": "frames/depth_00.data.png",
+   "flooded_km2": 0.0
+  },
+  {
+   "index": 1,
+   "local": "2025-11-18T12:00",
+   "utc": "2025-11-18T05:00Z",
+   "image": "frames/depth_01.png",
+   "data": "frames/depth_01.data.png",
+   "flooded_km2": 2.72
+  },
+  {
+   "index": 2,
+   "local": "2025-11-19T00:00",
+   "utc": "2025-11-18T17:00Z",
+   "image": "frames/depth_02.png",
+   "data": "frames/depth_02.data.png",
+   "flooded_km2": 3.24
+  },
+  {
+   "index": 3,
+   "local": "2025-11-19T12:00",
+   "utc": "2025-11-19T05:00Z",
+   "image": "frames/depth_03.png",
+   "data": "frames/depth_03.data.png",
+   "flooded_km2": 6.5
+  },
+  {
+   "index": 4,
+   "local": "2025-11-20T00:00",
+   "utc": "2025-11-19T17:00Z",
+   "image": "frames/depth_04.png",
+   "data": "frames/depth_04.data.png",
+   "flooded_km2": 23.35
+  },
+  {
+   "index": 5,
+   "local": "2025-11-20T12:00",
+   "utc": "2025-11-20T05:00Z",
+   "image": "frames/depth_05.png",
+   "data": "frames/depth_05.data.png",
+   "flooded_km2": 42.16
+  },
+  {
+   "index": 6,
+   "local": "2025-11-21T00:00",
+   "utc": "2025-11-20T17:00Z",
+   "image": "frames/depth_06.png",
+   "data": "frames/depth_06.data.png",
+   "flooded_km2": 53.48
+  },
+  {
+   "index": 7,
+   "local": "2025-11-21T12:00",
+   "utc": "2025-11-21T05:00Z",
+   "image": "frames/depth_07.png",
+   "data": "frames/depth_07.data.png",
+   "flooded_km2": 97.63
+  },
+  {
+   "index": 8,
+   "local": "2025-11-22T00:00",
+   "utc": "2025-11-21T17:00Z",
+   "image": "frames/depth_08.png",
+   "data": "frames/depth_08.data.png",
+   "flooded_km2": 117.3
+  },
+  {
+   "index": 9,
+   "local": "2025-11-22T12:00",
+   "utc": "2025-11-22T05:00Z",
+   "image": "frames/depth_09.png",
+   "data": "frames/depth_09.data.png",
+   "flooded_km2": 107.27
+  },
+  {
+   "index": 10,
+   "local": "2025-11-23T00:00",
+   "utc": "2025-11-22T17:00Z",
+   "image": "frames/depth_10.png",
+   "data": "frames/depth_10.data.png",
+   "flooded_km2": 111.29
+  },
+  {
+   "index": 11,
+   "local": "2025-11-23T12:00",
+   "utc": "2025-11-23T05:00Z",
+   "image": "frames/depth_11.png",
+   "data": "frames/depth_11.data.png",
+   "flooded_km2": 115.91
+  },
+  {
+   "index": 12,
+   "local": "2025-11-24T00:00",
+   "utc": "2025-11-23T17:00Z",
+   "image": "frames/depth_12.png",
+   "data": "frames/depth_12.data.png",
+   "flooded_km2": 119.83
+  },
+  {
+   "index": 13,
+   "local": "2025-11-24T12:00",
+   "utc": "2025-11-24T05:00Z",
+   "image": "frames/depth_13.png",
+   "data": "frames/depth_13.data.png",
+   "flooded_km2": 146.4
+  },
+  {
+   "index": 14,
+   "local": "2025-11-25T00:00",
+   "utc": "2025-11-24T17:00Z",
+   "image": "frames/depth_14.png",
+   "data": "frames/depth_14.data.png",
+   "flooded_km2": 161.68
+  },
+  {
+   "index": 15,
+   "local": "2025-11-25T12:00",
+   "utc": "2025-11-25T05:00Z",
+   "image": "frames/depth_15.png",
+   "data": "frames/depth_15.data.png",
+   "flooded_km2": 157.6
+  },
+  {
+   "index": 16,
+   "local": "2025-11-26T00:00",
+   "utc": "2025-11-25T17:00Z",
+   "image": "frames/depth_16.png",
+   "data": "frames/depth_16.data.png",
+   "flooded_km2": 159.21
+  },
+  {
+   "index": 17,
+   "local": "2025-11-26T12:00",
+   "utc": "2025-11-26T05:00Z",
+   "image": "frames/depth_17.png",
+   "data": "frames/depth_17.data.png",
+   "flooded_km2": 139.27
+  },
+  {
+   "index": 18,
+   "local": "2025-11-27T00:00",
+   "utc": "2025-11-26T17:00Z",
+   "image": "frames/depth_18.png",
+   "data": "frames/depth_18.data.png",
+   "flooded_km2": 127.61
+  },
+  {
+   "index": 19,
+   "local": "2025-11-27T12:00",
+   "utc": "2025-11-27T05:00Z",
+   "image": "frames/depth_19.png",
+   "data": "frames/depth_19.data.png",
+   "flooded_km2": 115.94
+  },
+  {
+   "index": 20,
+   "local": "2025-11-28T00:00",
+   "utc": "2025-11-27T17:00Z",
+   "image": "frames/depth_20.png",
+   "data": "frames/depth_20.data.png",
+   "flooded_km2": 104.43
+  }
+ ],
+ "max_depth": {
+  "image": "max_depth.png",
+  "data": "max_depth.data.png"
+ },
+ "observed": [
+  {
+   "id": "eos_rs_2025-11-23",
+   "label": "EOS-RS Flood Proxy Map, Sentinel-1, 23 Nov 2025 23:03 UTC",
+   "primary": true,
+   "local": "2025-11-24T06:03",
+   "utc": "2025-11-23T23:03Z",
+   "image": "observed/eos_rs_2025-11-23.png",
+   "not_scored_image": "observed/eos_rs_2025-11-23_not_scored.png",
+   "simulation_at_that_time": {
+    "image": "compare/eos_rs_2025-11-23_simulation.png",
+    "data": "compare/eos_rs_2025-11-23_simulation.data.png",
+    "agreement_image": "compare/eos_rs_2025-11-23_simulation_agreement.png"
+   },
+   "flat_fill": {
+    "image": "compare/eos_rs_2025-11-23_flat_fill.png",
+    "data": "compare/eos_rs_2025-11-23_flat_fill.data.png",
+    "agreement_image": "compare/eos_rs_2025-11-23_flat_fill_agreement.png"
+   }
+  },
+  {
+   "id": "gfm_2025-11-23",
+   "label": "Copernicus GFM observed flood extent, Sentinel-1, 23 Nov 2025",
+   "primary": false,
+   "local": "2025-11-24T06:03",
+   "utc": "2025-11-23T23:03Z",
+   "image": "observed/gfm_2025-11-23.png",
+   "not_scored_image": "observed/gfm_2025-11-23_not_scored.png",
+   "simulation_at_that_time": {
+    "image": "compare/gfm_2025-11-23_simulation.png",
+    "data": "compare/gfm_2025-11-23_simulation.data.png",
+    "agreement_image": "compare/gfm_2025-11-23_simulation_agreement.png"
+   },
+   "flat_fill": {
+    "image": "compare/gfm_2025-11-23_flat_fill.png",
+    "data": "compare/gfm_2025-11-23_flat_fill.data.png",
+    "agreement_image": "compare/gfm_2025-11-23_flat_fill_agreement.png"
+   }
+  }
+ ],
+ "files": {
+  "gauges": "gauges.json",
+  "scores": "scores.json",
+  "scenarios": "scenarios.json"
+ },
+ "method": {
+  "hydraulics": "Two-dimensional local-inertial shallow-water scheme of Bates, Horritt and Fewtrell (2010), Journal of Hydrology 387, 33-45, doi:10.1016/j.jhydrol.2010.03.027; own implementation (ml/flood/solver.py). Adaptive time step, alpha = 0.7. Old discharge blended with in-line neighbour faces of comparable depth (de Almeida et al. 2012, theta = 0.9). Face discharge capped at Froude 1; per-cell outflow limiter.",
+  "rain_and_losses": "Rain on every cell; constant infiltration capacity by land cover with a finite soil store (not a curve number).",
+  "boundaries": "Gauge discharge added at the river cells where the river enters; prescribed lake or sea level downstream; normal-depth outflow on other dry-land edges.",
+  "baseline_for_comparison": "Flat fill: every cell lower than the gauge water level at the satellite time and connected to the gauge cell is flooded.",
+  "flood_threshold_m": 0.3
+ },
+ "sources": [
+  {
+   "name": "Copernicus DEM GLO-30 (surface model)",
+   "use": "terrain",
+   "licence": "Copernicus DEM licence: free for any use with attribution (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E100_00_DEM/Copernicus_DSM_COG_10_N06_00_E100_00_DEM.tif",
+   "request_url": [
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E100_00_DEM/Copernicus_DSM_COG_10_N06_00_E100_00_DEM.tif",
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_E100_00_DEM/Copernicus_DSM_COG_10_N07_00_E100_00_DEM.tif"
+   ],
+   "fetched_utc": "2026-11-30T07:03:21Z",
+   "status": "ok"
+  },
+  {
+   "name": "ESA WorldCover 10 m 2021 v200",
+   "use": "roughness, infiltration, permanent water mask",
+   "licence": "CC BY 4.0",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E099_Map.tif",
+   "request_url": [
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E099_Map.tif"
+   ],
+   "fetched_utc": "2026-11-30T07:03:26Z",
+   "status": "ok"
+  },
+  {
+   "name": "OpenStreetMap waterways (Overpass API)",
+   "use": "channel network",
+   "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "url": "https://overpass-api.de/api/interpreter",
+   "request_url": "https://overpass-api.de/api/interpreter",
+   "fetched_utc": "2026-11-30T07:04:12Z",
+   "status": "ok"
+  },
+  {
+   "name": "OpenStreetMap roads (Overpass API)",
+   "use": "road length cut",
+   "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "request_url": [
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter"
+   ],
+   "fetched_utc": "2026-11-30T07:56:02Z",
+   "status": "ok"
+  },
+  {
+   "name": "Google Open Buildings v3 (points)",
+   "use": "building counts",
+   "licence": "CC BY 4.0 / ODbL 1.0",
+   "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/305_buildings.csv.gz",
+   "request_url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/305_buildings.csv.gz",
+   "fetched_utc": "2026-11-30T07:07:40Z",
+   "status": "ok"
+  },
+  {
+   "name": "WorldPop 2020 constrained population, 100 m (THA)",
+   "use": "people affected",
+   "licence": "CC BY 4.0",
+   "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/THA/tha_ppp_2020_constrained.tif",
+   "request_url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/THA/tha_ppp_2020_constrained.tif",
+   "fetched_utc": "2026-11-30T07:09:06Z",
+   "status": "ok"
+  },
+  {
+   "name": "ThaiWater / HII National Hydroinformatics Data Center: water level and discharge at RID and HII telemetry gauges",
+   "use": "inflow (X.90), stage validation (X.44, X.181, ONE037, SLA007, X.174), lake level (SLA005)",
+   "licence": "no published terms found for these endpoints (unverified); credit Hydro-Informatics Institute (HII), thaiwater.net, and the Royal Irrigation Department",
+   "url": "https://api-v3.thaiwater.net/api/v1/thaiwater30/public/waterlevel_graph?station_type=tele_waterlevel&station_id=2589&start_date=2025-11-16&end_date=2025-11-30",
+   "request_url": "https://api-v3.thaiwater.net/api/v1/thaiwater30/public/waterlevel_graph?station_type=tele_waterlevel&station_id=2589&start_date=2025-11-16&end_date=2025-11-30",
+   "fetched_utc": "2026-11-30T07:02:44Z",
+   "status": "ok"
+  },
+  {
+   "name": "ThaiWater daily station rainfall (TMD, HII, DWR stations)",
+   "use": "rain forcing",
+   "licence": "as above (unverified)",
+   "url": "https://api-v3.thaiwater.net/api/v1/thaiwater30/public/rain_24h",
+   "request_url": "https://api-v3.thaiwater.net/api/v1/thaiwater30/public/rain_24h",
+   "fetched_utc": "2026-11-30T07:02:48Z",
+   "status": "ok"
+  },
+  {
+   "name": "EOS-RS Flood Proxy Map, Hat Yai, Sentinel-1, 23 Nov 2025, v0.9 (via HDX)",
+   "use": "observed extent (primary)",
+   "licence": "CC BY; Earth Observatory of Singapore - Remote Sensing Lab; contains modified Copernicus Sentinel data (2024-2025)",
+   "url": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/23fef46c-dc32-42cd-aa73-e9e8dd192c1b/eos-rs_20251123_fpm_s1_thailand_hat_yai_floods_v0.9.zip?AWSAccessKeyId=ASIAXYC32WNAWMKR4EN6&Signature=K%2FnHlaaLMhPRMd7Sp%2FrCMwKtV9I%3D&x-amz-security-token=FwoGZXIvYXdzEGAaDAQ%2FAz%2BrIsP6LT6ZMCLBASh3wPDbXS5wUqyV1JhGje08MJ7Bbs3%2BR%2BSrkzfMIya9f%2F21B9rbblwZ3yUZFzcvXlDeQafSCnF7TFd8dAyvaMKQNZi1%2BMAKpOfCOg4XP6mdgRK6H4I7fR3Zo2pjo6rwsJnfDj7cfQ%2FJZWpobZDiXR6jIuWBSnOHIda5DrRlsNqPkrj7p5TJAl%2BTB%2BbvmkvXuhAyU8WWcuC7AvMsdpPXN0qed2VqEm0nS0FLAG9B%2FbXa%2Bm4HAkpMWX5MTW7dQ4dBlfQo1KW02AYyLUbRRdgI4c%2B3kWueG1fYcfpqz07zqLGQuhr%2FGLq9vi%2Fv3GHBKWXRfrL34PNMkg%3D%3D&Expires=1796022368",
+   "request_url": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/23fef46c-dc32-42cd-aa73-e9e8dd192c1b/eos-rs_20251123_fpm_s1_thailand_hat_yai_floods_v0.9.zip?AWSAccessKeyId=ASIAXYC32WNAWMKR4EN6&Signature=K%2FnHlaaLMhPRMd7Sp%2FrCMwKtV9I%3D&x-amz-security-token=FwoGZXIvYXdzEGAaDAQ%2FAz%2BrIsP6LT6ZMCLBASh3wPDbXS5wUqyV1JhGje08MJ7Bbs3%2BR%2BSrkzfMIya9f%2F21B9rbblwZ3yUZFzcvXlDeQafSCnF7TFd8dAyvaMKQNZi1%2BMAKpOfCOg4XP6mdgRK6H4I7fR3Zo2pjo6rwsJnfDj7cfQ%2FJZWpobZDiXR6jIuWBSnOHIda5DrRlsNqPkrj7p5TJAl%2BTB%2BbvmkvXuhAyU8WWcuC7AvMsdpPXN0qed2VqEm0nS0FLAG9B%2FbXa%2Bm4HAkpMWX5MTW7dQ4dBlfQo1KW02AYyLUbRRdgI4c%2B3kWueG1fYcfpqz07zqLGQuhr%2FGLq9vi%2Fv3GHBKWXRfrL34PNMkg%3D%3D&Expires=1796022368",
+   "fetched_utc": "2026-11-30T07:03:12Z",
+   "status": "ok"
+  },
+  {
+   "name": "Copernicus Global Flood Monitoring (GFM) observed flood extent, WMS",
+   "use": "observed extent (secondary)",
+   "licence": "WMS advertises no fees or access constraints; data licence unverified",
+   "url": "https://geoserver.gfm.eodc.eu/geoserver/gfm/wms?service=WMS&version=1.3.0&request=GetMap&layers=observed_flood_extent_group_layer&crs=EPSG%3A4326&bbox=6.915%2C100.35%2C7.2%2C100.56&width=1161&height=1575&format=image%2Fpng&transparent=true&time=2025-11-23",
+   "request_url": "https://geoserver.gfm.eodc.eu/geoserver/gfm/wms?service=WMS&version=1.3.0&request=GetMap&layers=observed_flood_extent_group_layer&crs=EPSG%3A4326&bbox=6.915%2C100.35%2C7.2%2C100.56&width=1161&height=1575&format=image%2Fpng&transparent=true&time=2025-11-23",
+   "fetched_utc": "2026-11-30T07:07:42Z",
+   "status": "ok"
+  },
+  {
+   "name": "Open-Meteo archive (ERA5-based)",
+   "use": "comparison only, not used as forcing",
+   "licence": "CC BY 4.0; free tier non-commercial",
+   "url": "https://archive-api.open-meteo.com/v1/archive?latitude=7.0086&longitude=100.4747&start_date=2025-11-17&end_date=2025-11-28&daily=precipitation_sum&timezone=Asia%2FBangkok",
+   "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=7.0086&longitude=100.4747&start_date=2025-11-17&end_date=2025-11-28&daily=precipitation_sum&timezone=Asia%2FBangkok",
+   "fetched_utc": "2026-11-30T07:03:13Z",
+   "status": "ok"
+  }
+ ],
+ "fetch_failures": [],
+ "assumptions": [
+  {
+   "item": "Terrain elevation",
+   "label": "measured, then adjusted (assumed)",
+   "detail": "Copernicus GLO-30 surface model, 30 m. On built-up and tree-cover pixels the surface is replaced by its morphological opening over 9 x 9 pixels to remove roofs and tree crowns; window chosen against six surveyed bank levels at Hat Yai gauges, then block-averaged to 60 m."
+  },
+  {
+   "item": "Vertical datum",
+   "label": "assumed",
+   "detail": "GLO-30 heights (EGM2008 geoid) are compared directly with gauge levels given above local mean sea level. No datum shift is applied; a constant offset of a few decimetres between the two is possible and unquantified."
+  },
+  {
+   "item": "Grid",
+   "label": "modelled",
+   "detail": "387 x 525 cells of 59.9 m x 60.0 m on a regular longitude/latitude grid."
+  },
+  {
+   "item": "Channel geometry",
+   "label": "assumed; two numbers calibrated",
+   "detail": "No surveyed cross-sections are open. Channel cells are OSM waterways; bed = local bank level (30th percentile of a 5 x 5 cell window) minus an assumed bankfull depth, made to fall monotonically downstream. U-Tapao: 50 m wide, 8.5 m deep; Khlong R.1: 70 m wide, 5.0 m deep. Other waterways (width m, depth m): river 20/3.0, canal 15/3.0, stream 6/1.5, drain 4/1.5, ditch 3/1.0. Channels narrower than a cell are given a shallower equivalent depth d x (w/dx)^0.6 that carries the same bankfull flow. Lakes, lagoons and sea are 3 m deep."
+  },
+  {
+   "item": "Calibration",
+   "label": "calibrated",
+   "detail": "Two numbers: the assumed bankfull depth of the U-Tapao channel below the local bank level, and one Manning coefficient applied to all channel cells. Tuned against: X.44 stage while the U-Tapao was still inside its banks (below 7.15 m MSL), before any overbank flow (2025-11-19 00:00 to 2025-11-21 12:00, 58 readings). Chosen: depth 8.5 m, channel n 0.04. Not used for tuning: satellite flood extent; any stage after the window (including the flood peak and its timing); all other gauges."
+  },
+  {
+   "item": "Manning roughness",
+   "label": "assumed",
+   "detail": "By ESA WorldCover class: Tree cover 0.100, Shrubland 0.070, Grassland 0.040, Cropland 0.040, Built-up 0.060, Bare / sparse vegetation 0.030, Snow and ice 0.030, Permanent water 0.030, Herbaceous wetland 0.060, Mangroves 0.100, Moss and lichen 0.040; channel cells 0.040 (calibrated)."
+  },
+  {
+   "item": "Infiltration loss",
+   "label": "assumed",
+   "detail": "Constant infiltration capacity by land cover until a finite soil store is full, then a lower percolation rate. (capacity mm/h, store mm, percolation mm/h): Tree cover 10/150/0.5, Shrubland 8/120/0.5, Grassland 6/100/0.5, Cropland 4/80/0.5, Built-up 1/10/0.1, Bare / sparse vegetation 3/50/0.3, Snow and ice 0/0/0, Permanent water 0/0/0, Herbaceous wetland 0.5/10/0, Mangroves 0.5/10/0, Moss and lichen 3/50/0.3. Not calibrated."
+  },
+  {
+   "item": "Rain",
+   "label": "measured (station daily totals), distribution in space and within the day assumed",
+   "detail": "ThaiWater daily rain at 6 stations (NPCT, 48571, 48568, STN0710, 48569, ONE037) that reported every day 19-24 Nov 2025; dropped as dead or blocked (six-day total under a quarter of the median): ['STN0580']. Each day uses the mean of the stations reporting that day, spread evenly over 24 h. The spatial pattern is an inverse-distance interpolation of the 19-24 Nov station totals, held fixed in time."
+  },
+  {
+   "item": "Inflow: U-Tapao at X.90",
+   "label": "measured (RID rating) with gaps filled",
+   "detail": "RID X.90 hourly discharge from ThaiWater. 280 of 360 hours reported; 6 hours with a stage but no discharge filled with a power-law rating fitted to this station's own pairs (Q = 0.01 (H - -3.55)^4.46, RMSE 101 m3/s); 74 hours with neither were linearly interpolated. The station's rated maximum is 778 m3/s, so every value above that, reported or filled, is an extrapolation of the rating beyond gauged flows."
+  },
+  {
+   "item": "Downstream boundary",
+   "label": "measured from 24 Nov; inferred from a nearby gauge before that",
+   "detail": "Songkhla Lake level at HII SLA005 from its first reading on 24 Nov 11:50 (937 of 2160 ten-minute readings in the window; gaps interpolated). Before that the level is taken from HII ONE037 (U-Tapao bridge, 3 km from the lake) plus +0.16 m, the mean SLA005 minus ONE037 difference where both report. Range used: 0.55 to 2.57 m MSL. ONE037 therefore is not an independent check before 24 Nov."
+  },
+  {
+   "item": "Other domain edges",
+   "label": "assumed",
+   "detail": "Dry-land edge cells drain at normal depth with a bed slope of 0.002. Rivers that cross the edge other than the listed inflows bring no water in, so tributaries from outside the domain are missing."
+  },
+  {
+   "item": "Drainage network, bridges, culverts, pumps, gates",
+   "label": "not represented",
+   "detail": "No open data. Urban drains, culverts under roads, bridge openings and pump stations are absent; embankments narrower than a cell are smoothed out."
+  },
+  {
+   "item": "Buildings",
+   "label": "measured (model-derived footprints)",
+   "detail": "Google Open Buildings v3 points with confidence >= 0.7: 206,975 in the domain. A building counts as flooded when the maximum depth in its cell reaches the threshold; floor levels are not known."
+  },
+  {
+   "item": "Roads",
+   "label": "measured",
+   "detail": "OSM highway classes motorway to residential: 3217 km in the domain. Road length counts as cut where the cell's maximum depth is 0.3 m or more; road embankment heights are not known."
+  },
+  {
+   "item": "People",
+   "label": "modelled (gridded estimate)",
+   "detail": "WorldPop 2020 constrained 100 m grid, 505,376 people in the domain; people in cells whose maximum depth is 0.3 m or more."
+  },
+  {
+   "item": "Flooded threshold",
+   "label": "assumed",
+   "detail": "A cell counts as flooded at 0.3 m or more above the original ground. Fixed before scoring."
+  },
+  {
+   "item": "Water depth maps",
+   "label": "modelled",
+   "detail": "All depth frames, the maximum-depth map and every what-if number are model output."
+  },
+  {
+   "item": "Observed flood extent",
+   "label": "measured (satellite-derived, preliminary)",
+   "detail": "Radar products miss water under roofs and tree canopy and can show false positives; they are a lower bound in built-up and vegetated areas."
+  }
+ ],
+ "attribution": "Copernicus DEM GLO-30 (c) DLR/Airbus, provided under Copernicus by the EU and ESA; ESA WorldCover 2021 (CC BY 4.0); (c) OpenStreetMap contributors (ODbL); Google Open Buildings v3 (CC BY 4.0); WorldPop (CC BY 4.0); Hydro-Informatics Institute (HII) thaiwater.net and Royal Irrigation Department; Earth Observatory of Singapore Remote Sensing Lab, contains modified Copernicus Sentinel data (CC BY); Copernicus GFM.",
+ "generated_utc": "2026-12-01T07:36Z"
+}

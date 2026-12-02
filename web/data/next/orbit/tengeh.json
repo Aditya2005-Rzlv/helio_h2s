@@ -1,0 +1,562 @@
+{
+  "id": "tengeh",
+  "name": "Tengeh Reservoir floating solar farm",
+  "place": "Tengeh Reservoir, Tuas, Singapore",
+  "bounds": {
+    "west": 103.6325,
+    "south": 1.3385,
+    "east": 103.6577,
+    "north": 1.36
+  },
+  "image": {
+    "widthPx": 281,
+    "heightPx": 239,
+    "pixelSizeM": 9.997,
+    "projection": "EPSG:3857"
+  },
+  "before": {
+    "file": "/next/orbit/tengeh/before.png",
+    "year": 2019,
+    "layer": "s2cloudless-2019_3857",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2019)",
+    "requestUrl": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless-2019_3857&styles=&srs=EPSG%3A3857&bbox=11536317%2C149015%2C11539122%2C151409&width=281&height=239&format=image%2Fpng"
+  },
+  "after": {
+    "file": "/next/orbit/tengeh/after.png",
+    "year": 2023,
+    "layer": "s2cloudless-2023_3857",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023)",
+    "requestUrl": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless-2023_3857&styles=&srs=EPSG%3A3857&bbox=11536317%2C149015%2C11539122%2C151409&width=281&height=239&format=image%2Fpng"
+  },
+  "dateNote": "Each image is a cloud-free mosaic built from many Sentinel-2 passes in that calendar year, so it has a year, not a single date.",
+  "source": {
+    "name": "EOxCloudless Sentinel-2 yearly mosaics (EOX IT Services GmbH)",
+    "url": "https://cloudless.eox.at",
+    "service": "https://tiles.maps.eox.at/wms"
+  },
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "termsUrl": "https://cloudless.eox.at/license-non-commercial",
+    "note": "Non-commercial use only, with attribution, shared under the same licence. Commercial use needs a paid licence from EOX."
+  },
+  "attribution": "Sentinel-2 cloudless by EOX, CC BY-NC-SA 4.0. EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2019). EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023).",
+  "fetchedAt": "2026-11-26T15:25:30.003Z",
+  "facts": {
+    "statements": [
+      "Floating solar panels were installed on Tengeh Reservoir.",
+      "The facility is 60 MW.",
+      "It became operational in July 2021.",
+      "The Straits Times reported the opening on 14 July 2021 as Singapore's first large-scale floating solar farm."
+    ],
+    "basis": "Each statement was found in the source page text when the images were fetched.",
+    "sourceTitle": "Western Water Catchment (Wikipedia), section on Tengeh Reservoir",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Western_Water_Catchment",
+    "sourceLicence": "CC BY-SA 4.0",
+    "accessedAt": "2026-11-26"
+  },
+  "change": {
+    "basis": "modelled, from image difference",
+    "method": "Both images are smoothed over 3 by 3 pixels, the later one is scaled to the earlier one's mean brightness, and a pixel counts as changed when its colour distance is above 40 on a 0 to 441 scale. Patches under 30 pixels are dropped.",
+    "threshold": 40,
+    "minRegionPx": 30,
+    "brightnessGain": 0.952,
+    "changedPx": 16473,
+    "changedAreaHa": 164.64,
+    "imageAreaHa": 671.22,
+    "maskFile": "/next/orbit/tengeh/change.png",
+    "scope": "Everything that changed inside the frame is counted, not only the named site.",
+    "regions": [
+      {
+        "areaHa": 47.27,
+        "px": 4730,
+        "bboxPx": [
+          72,
+          134,
+          205,
+          238
+        ]
+      },
+      {
+        "areaHa": 13.82,
+        "px": 1383,
+        "bboxPx": [
+          0,
+          191,
+          42,
+          238
+        ]
+      },
+      {
+        "areaHa": 11.05,
+        "px": 1106,
+        "bboxPx": [
+          50,
+          191,
+          110,
+          238
+        ]
+      },
+      {
+        "areaHa": 8.72,
+        "px": 872,
+        "bboxPx": [
+          89,
+          189,
+          147,
+          238
+        ]
+      },
+      {
+        "areaHa": 7.92,
+        "px": 792,
+        "bboxPx": [
+          37,
+          10,
+          74,
+          65
+        ]
+      },
+      {
+        "areaHa": 6.63,
+        "px": 663,
+        "bboxPx": [
+          72,
+          0,
+          121,
+          59
+        ]
+      },
+      {
+        "areaHa": 6.27,
+        "px": 627,
+        "bboxPx": [
+          0,
+          148,
+          29,
+          187
+        ]
+      },
+      {
+        "areaHa": 5.32,
+        "px": 532,
+        "bboxPx": [
+          150,
+          0,
+          186,
+          23
+        ]
+      },
+      {
+        "areaHa": 4.81,
+        "px": 481,
+        "bboxPx": [
+          79,
+          57,
+          106,
+          101
+        ]
+      },
+      {
+        "areaHa": 4.38,
+        "px": 438,
+        "bboxPx": [
+          92,
+          90,
+          124,
+          128
+        ]
+      },
+      {
+        "areaHa": 4.37,
+        "px": 437,
+        "bboxPx": [
+          86,
+          73,
+          114,
+          105
+        ]
+      },
+      {
+        "areaHa": 3.99,
+        "px": 399,
+        "bboxPx": [
+          138,
+          138,
+          165,
+          171
+        ]
+      },
+      {
+        "areaHa": 3.71,
+        "px": 371,
+        "bboxPx": [
+          132,
+          124,
+          153,
+          155
+        ]
+      },
+      {
+        "areaHa": 3.64,
+        "px": 364,
+        "bboxPx": [
+          148,
+          148,
+          176,
+          179
+        ]
+      },
+      {
+        "areaHa": 3.53,
+        "px": 353,
+        "bboxPx": [
+          169,
+          160,
+          195,
+          182
+        ]
+      },
+      {
+        "areaHa": 1.96,
+        "px": 196,
+        "bboxPx": [
+          110,
+          106,
+          128,
+          127
+        ]
+      },
+      {
+        "areaHa": 1.88,
+        "px": 188,
+        "bboxPx": [
+          0,
+          106,
+          16,
+          130
+        ]
+      },
+      {
+        "areaHa": 1.86,
+        "px": 186,
+        "bboxPx": [
+          121,
+          115,
+          139,
+          134
+        ]
+      },
+      {
+        "areaHa": 1.63,
+        "px": 163,
+        "bboxPx": [
+          16,
+          175,
+          35,
+          194
+        ]
+      },
+      {
+        "areaHa": 1.49,
+        "px": 149,
+        "bboxPx": [
+          241,
+          77,
+          256,
+          96
+        ]
+      },
+      {
+        "areaHa": 1.44,
+        "px": 144,
+        "bboxPx": [
+          68,
+          165,
+          87,
+          175
+        ]
+      },
+      {
+        "areaHa": 1.38,
+        "px": 138,
+        "bboxPx": [
+          70,
+          177,
+          92,
+          188
+        ]
+      },
+      {
+        "areaHa": 1.33,
+        "px": 133,
+        "bboxPx": [
+          94,
+          0,
+          127,
+          30
+        ]
+      },
+      {
+        "areaHa": 1.26,
+        "px": 126,
+        "bboxPx": [
+          35,
+          133,
+          54,
+          150
+        ]
+      },
+      {
+        "areaHa": 1.18,
+        "px": 118,
+        "bboxPx": [
+          57,
+          56,
+          72,
+          74
+        ]
+      },
+      {
+        "areaHa": 0.79,
+        "px": 79,
+        "bboxPx": [
+          22,
+          106,
+          34,
+          121
+        ]
+      },
+      {
+        "areaHa": 0.79,
+        "px": 79,
+        "bboxPx": [
+          31,
+          168,
+          41,
+          181
+        ]
+      },
+      {
+        "areaHa": 0.78,
+        "px": 78,
+        "bboxPx": [
+          60,
+          132,
+          70,
+          144
+        ]
+      },
+      {
+        "areaHa": 0.78,
+        "px": 78,
+        "bboxPx": [
+          44,
+          207,
+          54,
+          228
+        ]
+      },
+      {
+        "areaHa": 0.73,
+        "px": 73,
+        "bboxPx": [
+          240,
+          227,
+          248,
+          238
+        ]
+      },
+      {
+        "areaHa": 0.71,
+        "px": 71,
+        "bboxPx": [
+          75,
+          117,
+          87,
+          124
+        ]
+      },
+      {
+        "areaHa": 0.71,
+        "px": 71,
+        "bboxPx": [
+          195,
+          187,
+          210,
+          199
+        ]
+      },
+      {
+        "areaHa": 0.69,
+        "px": 69,
+        "bboxPx": [
+          184,
+          18,
+          193,
+          27
+        ]
+      },
+      {
+        "areaHa": 0.66,
+        "px": 66,
+        "bboxPx": [
+          73,
+          200,
+          84,
+          209
+        ]
+      },
+      {
+        "areaHa": 0.63,
+        "px": 63,
+        "bboxPx": [
+          79,
+          133,
+          90,
+          149
+        ]
+      },
+      {
+        "areaHa": 0.63,
+        "px": 63,
+        "bboxPx": [
+          36,
+          197,
+          49,
+          209
+        ]
+      },
+      {
+        "areaHa": 0.59,
+        "px": 59,
+        "bboxPx": [
+          131,
+          23,
+          142,
+          32
+        ]
+      },
+      {
+        "areaHa": 0.56,
+        "px": 56,
+        "bboxPx": [
+          88,
+          206,
+          99,
+          219
+        ]
+      },
+      {
+        "areaHa": 0.54,
+        "px": 54,
+        "bboxPx": [
+          262,
+          194,
+          271,
+          207
+        ]
+      },
+      {
+        "areaHa": 0.53,
+        "px": 53,
+        "bboxPx": [
+          28,
+          123,
+          37,
+          133
+        ]
+      },
+      {
+        "areaHa": 0.5,
+        "px": 50,
+        "bboxPx": [
+          237,
+          174,
+          244,
+          183
+        ]
+      },
+      {
+        "areaHa": 0.47,
+        "px": 47,
+        "bboxPx": [
+          85,
+          196,
+          91,
+          210
+        ]
+      },
+      {
+        "areaHa": 0.47,
+        "px": 47,
+        "bboxPx": [
+          149,
+          232,
+          160,
+          238
+        ]
+      },
+      {
+        "areaHa": 0.45,
+        "px": 45,
+        "bboxPx": [
+          46,
+          228,
+          56,
+          238
+        ]
+      },
+      {
+        "areaHa": 0.4,
+        "px": 40,
+        "bboxPx": [
+          177,
+          35,
+          183,
+          42
+        ]
+      },
+      {
+        "areaHa": 0.4,
+        "px": 40,
+        "bboxPx": [
+          234,
+          89,
+          239,
+          98
+        ]
+      },
+      {
+        "areaHa": 0.36,
+        "px": 36,
+        "bboxPx": [
+          252,
+          95,
+          257,
+          106
+        ]
+      },
+      {
+        "areaHa": 0.35,
+        "px": 35,
+        "bboxPx": [
+          85,
+          111,
+          91,
+          117
+        ]
+      },
+      {
+        "areaHa": 0.32,
+        "px": 32,
+        "bboxPx": [
+          110,
+          189,
+          119,
+          196
+        ]
+      }
+    ]
+  }
+}

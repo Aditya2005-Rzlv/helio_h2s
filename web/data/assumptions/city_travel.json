@@ -1,0 +1,752 @@
+{
+  "_note": "Travel behaviour for cities with no fitted local model. The method is a transfer: the time sensitivity and the nesting of the Singapore model are kept, the walking and waiting weights come from practice in the country (or the worldwide range), the cost sensitivity is set from a local value of time, and the mode constants are re-solved so the model reproduces the city's own mode shares. Transfer studies find that re-solving the constants recovers most of the accuracy lost by borrowing a model (Koppelman, Kuah and Wilmot 1985). Indian cities take their mode shares, trip lengths, door-to-door speeds and trip costs from the National Household Travel Survey 2025-26; Bangkok takes its motorised shares from a 2022 survey; Hanoi's figures are assumed. The value of time is assumed everywhere.",
+  "reference": {
+    "time_per_min": -0.06,
+    "lambda": {
+      "pt": 0.6,
+      "active": 0.75
+    },
+    "label": "borrowed from the Singapore model (data/assumptions/mode_choice.json and the calibrated nest parameters)",
+    "cost_sensitivity_scale": {
+      "value": 0.4,
+      "label": "calibrated",
+      "source": "People respond to fares less than a straight conversion of money into minutes at the local value of time implies. The scale is set once, for every city, so that the model gives the rise in riders seen on Bangkok's Red and Purple lines after the 20-baht fare cap of October 2023 (18 to 26% more riders for a fare paid about 36% lower; data/backtests/observed.json). No other city's figures were used to set it."
+    },
+    "cost_sensitivity_scale_india": {
+      "value": 0.25,
+      "label": "calibrated",
+      "source": "Set once for Indian cities so the model gives the fall in Delhi Metro riders after the fare rise of October 2017 (11.7% fewer riders, read at source, for a fare rise reported as about 20%; data/backtests/observed.json). Bengaluru's fare rise was not used and stays a test."
+    }
+  },
+  "weights": {
+    "india": {
+      "walk": 1.5,
+      "wait": 2,
+      "transfer_min": 5,
+      "label": "practice",
+      "source": "Weights used in Indian metro project appraisal (Gurugram metro detailed project report): walking 1.5, waiting 2.0, 5 minutes per interchange."
+    },
+    "worldwide": {
+      "walk": 1.65,
+      "wait": 1.65,
+      "transfer_min": 5,
+      "label": "literature range, midpoint used",
+      "source": "Walk and wait time valued at 1.5 to 1.75 times ride time across studies (Wardman et al. 2026). The interchange penalty is assumed equal to the Indian practice value."
+    }
+  },
+  "trip_km_bins": {
+    "km": [
+      1,
+      3,
+      6,
+      10,
+      18
+    ],
+    "share": [
+      0.2,
+      0.3,
+      0.25,
+      0.15,
+      0.1
+    ],
+    "label": "assumed trip-length mix, used where a city has no surveyed mix of its own"
+  },
+  "modes": {
+    "car": {
+      "speed_kmh": 22,
+      "access_min": 5,
+      "wait_min": 0,
+      "label": "assumed"
+    },
+    "motorcycle": {
+      "speed_kmh": 24,
+      "access_min": 2,
+      "wait_min": 0,
+      "label": "assumed"
+    },
+    "bus": {
+      "speed_kmh": 14,
+      "access_min": 6,
+      "wait_min": 8,
+      "label": "assumed; access is the walk to the stop at both ends"
+    },
+    "rail": {
+      "speed_kmh": 34,
+      "access_min": 14,
+      "wait_min": 4,
+      "interchanges": 0.5,
+      "label": "assumed; access is the walk or feeder ride to the station at both ends"
+    },
+    "walk": {
+      "speed_kmh": 4.6,
+      "access_min": 0,
+      "wait_min": 0,
+      "max_km": 2.2,
+      "label": "as in the Singapore model"
+    },
+    "cycle": {
+      "speed_kmh": 13,
+      "access_min": 1,
+      "wait_min": 0,
+      "max_km": 6,
+      "label": "as in the Singapore model"
+    },
+    "auto": {
+      "speed_kmh": 20,
+      "access_min": 4,
+      "wait_min": 3,
+      "label": "used only where a city records auto-rickshaw trips"
+    }
+  },
+  "cutoff_spread_km": {
+    "walk": 0.25,
+    "cycle": 0.6
+  },
+  "infeasible_penalty": -6,
+  "emissions_kg_per_passenger_km": {
+    "car": 0.17,
+    "motorcycle": 0.07,
+    "bus": 0.06,
+    "rail": 0.035,
+    "walk": 0,
+    "cycle": 0,
+    "label": "assumed round values for a mixed fleet at typical loads",
+    "auto": 0.08
+  },
+  "trips_per_person_day": {
+    "value": 2,
+    "label": "assumed"
+  },
+  "cities": {
+    "bangkok": {
+      "name": "Bangkok",
+      "country": "Thailand",
+      "weights": "worldwide",
+      "currency": "THB",
+      "per_usd": 35,
+      "value_of_time_usd_per_hour": 3.5,
+      "mode_share": {
+        "car": 0.391,
+        "motorcycle": 0.334,
+        "bus": 0.108,
+        "rail": 0.017,
+        "walk": 0.13,
+        "cycle": 0.02
+      },
+      "cost_usd": {
+        "car_per_km": 0.11,
+        "car_fixed": 1.2,
+        "motorcycle_per_km": 0.035,
+        "motorcycle_fixed": 0.2,
+        "bus_fixed": 0.35,
+        "bus_per_km": 0.01,
+        "rail_fixed": 0.5,
+        "rail_per_km": 0.06
+      },
+      "label": "Motorised shares from the 2022 travel demand survey (private vehicles 81.5%, public transport 14.9% of which urban rail 2.1%; Japan Transport and Tourism Research Institute 2024). The split of private vehicles between cars and motorcycles, and the walking and cycling shares, are assumed. Costs and value of time assumed."
+    },
+    "hanoi": {
+      "name": "Hanoi",
+      "country": "Vietnam",
+      "weights": "worldwide",
+      "currency": "VND",
+      "per_usd": 25400,
+      "value_of_time_usd_per_hour": 1.8,
+      "mode_share": {
+        "car": 0.1,
+        "motorcycle": 0.7,
+        "bus": 0.09,
+        "rail": 0.01,
+        "walk": 0.07,
+        "cycle": 0.03
+      },
+      "cost_usd": {
+        "car_per_km": 0.1,
+        "car_fixed": 1,
+        "motorcycle_per_km": 0.03,
+        "motorcycle_fixed": 0.15,
+        "bus_fixed": 0.28,
+        "bus_per_km": 0,
+        "rail_fixed": 0.35,
+        "rail_per_km": 0.02
+      },
+      "label": "assumed"
+    },
+    "bengaluru": {
+      "name": "Bengaluru",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0576,
+        "motorcycle": 0.3693,
+        "auto": 0.0886,
+        "bus": 0.231,
+        "rail": 0.017,
+        "walk": 0.22,
+        "cycle": 0.0165
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 3,500 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed.",
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.187,
+          0.326,
+          0.234,
+          0.093,
+          0.16
+        ]
+      }
+    },
+    "delhi-ncr": {
+      "name": "Delhi NCR",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0726,
+        "motorcycle": 0.2611,
+        "auto": 0.2204,
+        "bus": 0.0979,
+        "rail": 0.0874,
+        "walk": 0.2156,
+        "cycle": 0.045
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.424,
+        "rail_per_km": 0.038
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 6,904 households. Costs per trip are what travellers in ten large cities reported paying (rail: its own riders), converted at 84 rupees to the dollar. The value of time is assumed.",
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.219,
+          0.324,
+          0.2,
+          0.062,
+          0.195
+        ]
+      }
+    },
+    "mumbai": {
+      "name": "Mumbai",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.5,
+      "mode_share": {
+        "car": 0.0751,
+        "motorcycle": 0.1623,
+        "auto": 0.1389,
+        "bus": 0.1605,
+        "rail": 0.2668,
+        "walk": 0.1897,
+        "cycle": 0.0067
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.382,
+        "rail_per_km": 0.021
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 4,577 households. Costs per trip are what travellers in ten large cities reported paying (rail: its own riders), converted at 84 rupees to the dollar. The value of time is assumed.",
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.181,
+          0.206,
+          0.248,
+          0.147,
+          0.218
+        ]
+      }
+    },
+    "chennai": {
+      "name": "Chennai",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0456,
+        "motorcycle": 0.509,
+        "auto": 0.068,
+        "bus": 0.1815,
+        "rail": 0.02,
+        "walk": 0.1192,
+        "cycle": 0.0567
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.133,
+          0.378,
+          0.274,
+          0.086,
+          0.129
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 2,560 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "hyderabad": {
+      "name": "Hyderabad",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0842,
+        "motorcycle": 0.4119,
+        "auto": 0.1516,
+        "bus": 0.1931,
+        "rail": 0.0138,
+        "walk": 0.1334,
+        "cycle": 0.012
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.144,
+          0.303,
+          0.255,
+          0.116,
+          0.182
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 3,200 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "kolkata": {
+      "name": "Kolkata",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0878,
+        "motorcycle": 0.1793,
+        "auto": 0.2055,
+        "bus": 0.2357,
+        "rail": 0.0839,
+        "walk": 0.1177,
+        "cycle": 0.0901
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.154,
+          0.337,
+          0.203,
+          0.128,
+          0.178
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.269,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 1,760 households. Costs per trip are what travellers in ten large cities reported paying (rail: its own riders), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "pune": {
+      "name": "Pune",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0505,
+        "motorcycle": 0.4979,
+        "auto": 0.0736,
+        "bus": 0.2241,
+        "rail": 0.0202,
+        "walk": 0.1219,
+        "cycle": 0.0118
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.105,
+          0.337,
+          0.281,
+          0.085,
+          0.192
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 2,160 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "ahmedabad": {
+      "name": "Ahmedabad",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.0583,
+        "motorcycle": 0.4935,
+        "auto": 0.1334,
+        "bus": 0.1425,
+        "rail": 0.0089,
+        "walk": 0.1296,
+        "cycle": 0.0338
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.11,
+          0.463,
+          0.256,
+          0.052,
+          0.119
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 2,560 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "jaipur": {
+      "name": "Jaipur",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.1039,
+        "motorcycle": 0.4252,
+        "auto": 0.1769,
+        "bus": 0.1578,
+        "rail": 0.0009,
+        "walk": 0.1189,
+        "cycle": 0.0164
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.102,
+          0.294,
+          0.315,
+          0.12,
+          0.169
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 1,360 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "kochi": {
+      "name": "Kochi",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.4,
+      "mode_share": {
+        "car": 0.1537,
+        "motorcycle": 0.455,
+        "auto": 0.06,
+        "bus": 0.233,
+        "rail": 0.0083,
+        "walk": 0.0573,
+        "cycle": 0.0327
+      },
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.083,
+          0.38,
+          0.239,
+          0.113,
+          0.185
+        ]
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 1,180 households. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed."
+    },
+    "india_default": {
+      "name": "Indian city",
+      "country": "India",
+      "weights": "india",
+      "currency": "INR",
+      "per_usd": 84,
+      "value_of_time_usd_per_hour": 1.2,
+      "mode_share": {
+        "car": 0.0491,
+        "motorcycle": 0.3575,
+        "auto": 0.154,
+        "bus": 0.1403,
+        "rail": 0.0251,
+        "walk": 0.2072,
+        "cycle": 0.0668
+      },
+      "cost_usd": {
+        "car_per_km": 0.124,
+        "car_fixed": 0.498,
+        "motorcycle_per_km": 0.065,
+        "motorcycle_fixed": 0.044,
+        "auto_per_km": 0.091,
+        "auto_fixed": 0.218,
+        "bus_per_km": 0.033,
+        "bus_fixed": 0.124,
+        "rail_fixed": 0.339,
+        "rail_per_km": 0.024
+      },
+      "label": "Mode shares and trip lengths from the National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json: 207,254 households across urban India. Costs per trip are what travellers in ten large cities reported paying (rail: riders in ten large cities), converted at 84 rupees to the dollar. The value of time is assumed.",
+      "trip_km": {
+        "km": [
+          1,
+          3,
+          6,
+          10,
+          18
+        ],
+        "share": [
+          0.205,
+          0.403,
+          0.208,
+          0.069,
+          0.115
+        ]
+      }
+    }
+  },
+  "modes_india": {
+    "label": "measured",
+    "source": "Door-to-door minutes by trip length in ten large cities, National Household Travel Survey 2025-26 (NSS 80th round, MoSPI), urban households; data/india/travel_survey_2025_26.json. Each mode's speed and time to reach it are set so the model's door-to-door time matches the surveyed median at 3, 6 and 10 km. Rail keeps the general values, which already match (30, 40 and about 55 minutes at 6, 10 and 18 km).",
+    "car": {
+      "speed_kmh": 21,
+      "access_min": 6
+    },
+    "motorcycle": {
+      "speed_kmh": 24,
+      "access_min": 5
+    },
+    "auto": {
+      "speed_kmh": 20,
+      "access_min": 4,
+      "wait_min": 3
+    },
+    "bus": {
+      "speed_kmh": 20,
+      "access_min": 6,
+      "wait_min": 5
+    },
+    "walk": {
+      "speed_kmh": 4
+    },
+    "cycle": {
+      "speed_kmh": 9
+    }
+  },
+  "distance_terms_india": {
+    "label": "fitted",
+    "source": "Fitted to mode shares by trip length in Delhi, Mumbai, Chennai, Hyderabad, Pune, Ahmedabad, Kochi (National Household Travel Survey 2025-26; data/india/travel_survey_2025_26.json), and scored on Bengaluru, Kolkata, Jaipur, which the fit did not see: the average miss there fell from 5.5 to 3.6 percentage points. scripts/fit-india-distance.ts.",
+    "terms": {
+      "car": 0,
+      "motorcycle": -1.775,
+      "auto": -1.612,
+      "bus": -0.563,
+      "rail": -0.1,
+      "walk": 1.588,
+      "cycle": -2.738
+    },
+    "fit": {
+      "cities": [
+        "delhi-ncr",
+        "mumbai",
+        "chennai",
+        "hyderabad",
+        "pune",
+        "ahmedabad",
+        "kochi"
+      ],
+      "average_miss_points": 2.54
+    },
+    "held_out": {
+      "cities": [
+        "bengaluru",
+        "kolkata",
+        "jaipur"
+      ],
+      "average_miss_points_before": 5.5,
+      "average_miss_points": 3.62,
+      "shares_compared": 77,
+      "within_5_points": 60
+    }
+  },
+  "emissions_electric_kg_per_passenger_km": {
+    "motorcycle": 0.018,
+    "auto": 0.028,
+    "label": "assumed",
+    "source": "Worked from a grid factor of about 0.71 kg CO2 per kWh (India, Central Electricity Authority baseline database) with assumed consumption of 0.03 kWh per km for an electric two-wheeler carrying 1.2 people and 0.07 kWh per km for an electric auto-rickshaw carrying 1.8. The same values are used outside India."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_note": "How large a solar installation is, from the area it sits on. Used when a planner draws solar and when the optimiser proposes it. Rooftop values match the building inspector.",
+  "usable_roof_share": {
+    "value": 0.6,
+    "label": "literature-derived",
+    "source": "Share of a roof left for panels after plant, setbacks and access; published range 0.5 to 0.7."
+  },
+  "usable_roof_share_public_housing": {
+    "value": 0.33,
+    "label": "measured",
+    "source": "Share of a public housing roof carrying panels in systems as built (Solar Energy Research Institute of Singapore, Update of the Solar Roadmap for Singapore, 2020). Used for roofs with a public housing address on them."
+  },
+  "usable_canopy_share": {
+    "value": 0.9,
+    "label": "assumed",
+    "source": "A purpose-built canopy over a path or car park is nearly all panel."
+  },
+  "kwp_per_m2": {
+    "value": 0.17,
+    "label": "literature-derived",
+    "source": "400 to 450 W modules at about 2.3 m2 each including spacing."
+  },
+  "yield_kwh_per_kwp": {
+    "value": 1200,
+    "label": "literature-derived",
+    "source": "Singapore rooftop yield, the same figure the cost model uses to turn energy back into capacity."
+  },
+  "canopy_width_m": {
+    "value": 3,
+    "label": "assumed",
+    "source": "Width of a solar canopy drawn as a line over a walkway."
+  },
+  "min_roof_m2": {
+    "value": 500,
+    "label": "assumed",
+    "source": "Smallest roof the optimiser proposes solar for (about 50 kWp)."
+  },
+  "default_site_kwh": {
+    "value": 120000,
+    "label": "assumed",
+    "source": "A solar site placed as a single point with no roof or area to size it from: about 100 kWp."
+  }
+}

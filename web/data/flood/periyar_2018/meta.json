@@ -1,0 +1,548 @@
+{
+ "id": "periyar_2018",
+ "name": "Lower Periyar, Kerala (Aluva to Kochi), India: flood of August 2018",
+ "country": "IN",
+ "kind": "planning model output (not a warning service)",
+ "bounds": [
+  76.15,
+  9.93,
+  76.52,
+  10.31
+ ],
+ "grid": {
+  "crs": "EPSG:4326",
+  "nx": 451,
+  "ny": 467,
+  "cell_m": [
+   89.91,
+   89.97
+  ],
+  "row_order": "row 0 is the north edge",
+  "pixel_is": "area"
+ },
+ "time": {
+  "start": {
+   "local": "2018-08-08T00:00",
+   "utc": "2018-08-07T18:30Z"
+  },
+  "end": {
+   "local": "2018-08-21T12:00",
+   "utc": "2018-08-21T06:30Z"
+  },
+  "utc_offset_hours": 5.5
+ },
+ "depth_encoding": {
+  "image": "RGBA PNG, already coloured; transparent where depth < 0.05 m",
+  "data": "8-bit greyscale PNG, depth_m = value * 0.05; 0 = dry; 255 = 12.75 m or more",
+  "change_data": "8-bit greyscale PNG, depth_change_m = (value - 128) * 0.02",
+  "depth_reference": "metres above the original ground surface; permanent water (ESA WorldCover water, lake and sea cells) is always 0 / transparent",
+  "colour_ramp": [
+   {
+    "depth_m": 0.05,
+    "rgba": [
+     190,
+     225,
+     250,
+     150
+    ]
+   },
+   {
+    "depth_m": 0.3,
+    "rgba": [
+     120,
+     185,
+     240,
+     190
+    ]
+   },
+   {
+    "depth_m": 1.0,
+    "rgba": [
+     50,
+     120,
+     215,
+     215
+    ]
+   },
+   {
+    "depth_m": 2.0,
+    "rgba": [
+     25,
+     65,
+     170,
+     230
+    ]
+   },
+   {
+    "depth_m": 4.0,
+    "rgba": [
+     15,
+     25,
+     95,
+     240
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "index": 0,
+   "local": "2018-08-10T00:00",
+   "utc": "2018-08-09T18:30Z",
+   "image": "frames/depth_00.png",
+   "data": "frames/depth_00.data.png",
+   "flooded_km2": 108.95
+  },
+  {
+   "index": 1,
+   "local": "2018-08-10T12:00",
+   "utc": "2018-08-10T06:30Z",
+   "image": "frames/depth_01.png",
+   "data": "frames/depth_01.data.png",
+   "flooded_km2": 115.42
+  },
+  {
+   "index": 2,
+   "local": "2018-08-11T00:00",
+   "utc": "2018-08-10T18:30Z",
+   "image": "frames/depth_02.png",
+   "data": "frames/depth_02.data.png",
+   "flooded_km2": 116.25
+  },
+  {
+   "index": 3,
+   "local": "2018-08-11T12:00",
+   "utc": "2018-08-11T06:30Z",
+   "image": "frames/depth_03.png",
+   "data": "frames/depth_03.data.png",
+   "flooded_km2": 115.19
+  },
+  {
+   "index": 4,
+   "local": "2018-08-12T00:00",
+   "utc": "2018-08-11T18:30Z",
+   "image": "frames/depth_04.png",
+   "data": "frames/depth_04.data.png",
+   "flooded_km2": 113.66
+  },
+  {
+   "index": 5,
+   "local": "2018-08-12T12:00",
+   "utc": "2018-08-12T06:30Z",
+   "image": "frames/depth_05.png",
+   "data": "frames/depth_05.data.png",
+   "flooded_km2": 111.4
+  },
+  {
+   "index": 6,
+   "local": "2018-08-13T00:00",
+   "utc": "2018-08-12T18:30Z",
+   "image": "frames/depth_06.png",
+   "data": "frames/depth_06.data.png",
+   "flooded_km2": 109.16
+  },
+  {
+   "index": 7,
+   "local": "2018-08-13T12:00",
+   "utc": "2018-08-13T06:30Z",
+   "image": "frames/depth_07.png",
+   "data": "frames/depth_07.data.png",
+   "flooded_km2": 108.1
+  },
+  {
+   "index": 8,
+   "local": "2018-08-14T00:00",
+   "utc": "2018-08-13T18:30Z",
+   "image": "frames/depth_08.png",
+   "data": "frames/depth_08.data.png",
+   "flooded_km2": 108.67
+  },
+  {
+   "index": 9,
+   "local": "2018-08-14T12:00",
+   "utc": "2018-08-14T06:30Z",
+   "image": "frames/depth_09.png",
+   "data": "frames/depth_09.data.png",
+   "flooded_km2": 109.77
+  },
+  {
+   "index": 10,
+   "local": "2018-08-15T00:00",
+   "utc": "2018-08-14T18:30Z",
+   "image": "frames/depth_10.png",
+   "data": "frames/depth_10.data.png",
+   "flooded_km2": 119.29
+  },
+  {
+   "index": 11,
+   "local": "2018-08-15T12:00",
+   "utc": "2018-08-15T06:30Z",
+   "image": "frames/depth_11.png",
+   "data": "frames/depth_11.data.png",
+   "flooded_km2": 184.32
+  },
+  {
+   "index": 12,
+   "local": "2018-08-16T00:00",
+   "utc": "2018-08-15T18:30Z",
+   "image": "frames/depth_12.png",
+   "data": "frames/depth_12.data.png",
+   "flooded_km2": 242.47
+  },
+  {
+   "index": 13,
+   "local": "2018-08-16T12:00",
+   "utc": "2018-08-16T06:30Z",
+   "image": "frames/depth_13.png",
+   "data": "frames/depth_13.data.png",
+   "flooded_km2": 292.3
+  },
+  {
+   "index": 14,
+   "local": "2018-08-17T00:00",
+   "utc": "2018-08-16T18:30Z",
+   "image": "frames/depth_14.png",
+   "data": "frames/depth_14.data.png",
+   "flooded_km2": 323.33
+  },
+  {
+   "index": 15,
+   "local": "2018-08-17T12:00",
+   "utc": "2018-08-17T06:30Z",
+   "image": "frames/depth_15.png",
+   "data": "frames/depth_15.data.png",
+   "flooded_km2": 325.0
+  },
+  {
+   "index": 16,
+   "local": "2018-08-18T00:00",
+   "utc": "2018-08-17T18:30Z",
+   "image": "frames/depth_16.png",
+   "data": "frames/depth_16.data.png",
+   "flooded_km2": 322.67
+  },
+  {
+   "index": 17,
+   "local": "2018-08-18T12:00",
+   "utc": "2018-08-18T06:30Z",
+   "image": "frames/depth_17.png",
+   "data": "frames/depth_17.data.png",
+   "flooded_km2": 304.46
+  },
+  {
+   "index": 18,
+   "local": "2018-08-19T00:00",
+   "utc": "2018-08-18T18:30Z",
+   "image": "frames/depth_18.png",
+   "data": "frames/depth_18.data.png",
+   "flooded_km2": 283.38
+  },
+  {
+   "index": 19,
+   "local": "2018-08-19T12:00",
+   "utc": "2018-08-19T06:30Z",
+   "image": "frames/depth_19.png",
+   "data": "frames/depth_19.data.png",
+   "flooded_km2": 261.7
+  },
+  {
+   "index": 20,
+   "local": "2018-08-20T00:00",
+   "utc": "2018-08-19T18:30Z",
+   "image": "frames/depth_20.png",
+   "data": "frames/depth_20.data.png",
+   "flooded_km2": 240.28
+  },
+  {
+   "index": 21,
+   "local": "2018-08-20T12:00",
+   "utc": "2018-08-20T06:30Z",
+   "image": "frames/depth_21.png",
+   "data": "frames/depth_21.data.png",
+   "flooded_km2": 220.57
+  },
+  {
+   "index": 22,
+   "local": "2018-08-21T00:00",
+   "utc": "2018-08-20T18:30Z",
+   "image": "frames/depth_22.png",
+   "data": "frames/depth_22.data.png",
+   "flooded_km2": 204.67
+  },
+  {
+   "index": 23,
+   "local": "2018-08-21T12:00",
+   "utc": "2018-08-21T06:30Z",
+   "image": "frames/depth_23.png",
+   "data": "frames/depth_23.data.png",
+   "flooded_km2": 190.07
+  }
+ ],
+ "max_depth": {
+  "image": "max_depth.png",
+  "data": "max_depth.data.png"
+ },
+ "observed": [
+  {
+   "id": "gfm_2018-08-21",
+   "label": "Copernicus GFM observed flood extent, Sentinel-1A, 21 Aug 2018 00:40 UTC (recession)",
+   "primary": true,
+   "local": "2018-08-21T06:10",
+   "utc": "2018-08-21T00:40Z",
+   "image": "observed/gfm_2018-08-21.png",
+   "not_scored_image": "observed/gfm_2018-08-21_not_scored.png",
+   "simulation_at_that_time": {
+    "image": "compare/gfm_2018-08-21_simulation.png",
+    "data": "compare/gfm_2018-08-21_simulation.data.png",
+    "agreement_image": "compare/gfm_2018-08-21_simulation_agreement.png"
+   },
+   "flat_fill": {
+    "image": "compare/gfm_2018-08-21_flat_fill.png",
+    "data": "compare/gfm_2018-08-21_flat_fill.data.png",
+    "agreement_image": "compare/gfm_2018-08-21_flat_fill_agreement.png"
+   }
+  },
+  {
+   "id": "gfm_2018-08-09",
+   "label": "Copernicus GFM observed flood extent, Sentinel-1A, 9 Aug 2018 00:40 UTC (onset of first wave)",
+   "primary": false,
+   "local": "2018-08-09T06:10",
+   "utc": "2018-08-09T00:40Z",
+   "image": "observed/gfm_2018-08-09.png",
+   "not_scored_image": "observed/gfm_2018-08-09_not_scored.png",
+   "simulation_at_that_time": {
+    "image": "compare/gfm_2018-08-09_simulation.png",
+    "data": "compare/gfm_2018-08-09_simulation.data.png",
+    "agreement_image": "compare/gfm_2018-08-09_simulation_agreement.png"
+   },
+   "flat_fill": {
+    "image": "compare/gfm_2018-08-09_flat_fill.png",
+    "data": "compare/gfm_2018-08-09_flat_fill.data.png",
+    "agreement_image": "compare/gfm_2018-08-09_flat_fill_agreement.png"
+   }
+  }
+ ],
+ "files": {
+  "gauges": "gauges.json",
+  "scores": "scores.json",
+  "scenarios": "scenarios.json"
+ },
+ "method": {
+  "hydraulics": "Two-dimensional local-inertial shallow-water scheme of Bates, Horritt and Fewtrell (2010), Journal of Hydrology 387, 33-45, doi:10.1016/j.jhydrol.2010.03.027; own implementation (ml/flood/solver.py). Adaptive time step, alpha = 0.7. Old discharge blended with in-line neighbour faces of comparable depth (de Almeida et al. 2012, theta = 0.9). Face discharge capped at Froude 1; per-cell outflow limiter.",
+  "rain_and_losses": "Rain on every cell; constant infiltration capacity by land cover with a finite soil store (not a curve number).",
+  "boundaries": "Gauge discharge added at the river cells where the river enters; prescribed lake or sea level downstream; normal-depth outflow on other dry-land edges.",
+  "baseline_for_comparison": "Flat fill: every cell lower than the gauge water level at the satellite time and connected to the gauge cell is flooded.",
+  "flood_threshold_m": 0.3
+ },
+ "sources": [
+  {
+   "name": "Copernicus DEM GLO-30 (surface model)",
+   "use": "terrain",
+   "licence": "Copernicus DEM licence: free for any use with attribution (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_E076_00_DEM/Copernicus_DSM_COG_10_N09_00_E076_00_DEM.tif",
+   "request_url": [
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_E076_00_DEM/Copernicus_DSM_COG_10_N09_00_E076_00_DEM.tif",
+    "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N10_00_E076_00_DEM/Copernicus_DSM_COG_10_N10_00_E076_00_DEM.tif"
+   ],
+   "fetched_utc": "2026-11-30T07:02:52Z",
+   "status": "ok"
+  },
+  {
+   "name": "ESA WorldCover 10 m 2021 v200",
+   "use": "roughness, infiltration, permanent water mask",
+   "licence": "CC BY 4.0",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif",
+   "request_url": [
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif"
+   ],
+   "fetched_utc": "2026-11-30T07:02:56Z",
+   "status": "ok"
+  },
+  {
+   "name": "OpenStreetMap waterways (Overpass API)",
+   "use": "channel network",
+   "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "request_url": [
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+   ],
+   "fetched_utc": "2026-11-30T07:40:36Z",
+   "status": "ok"
+  },
+  {
+   "name": "OpenStreetMap roads (Overpass API)",
+   "use": "road length cut",
+   "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "request_url": [
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter"
+   ],
+   "fetched_utc": "2026-11-30T07:49:25Z",
+   "status": "ok"
+  },
+  {
+   "name": "Google Open Buildings v3 (points)",
+   "use": "building counts",
+   "licence": "CC BY 4.0 / ODbL 1.0",
+   "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/3b1_buildings.csv.gz",
+   "request_url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/3b1_buildings.csv.gz",
+   "fetched_utc": "2026-11-30T07:15:43Z",
+   "status": "ok"
+  },
+  {
+   "name": "WorldPop 2020 constrained population, 100 m (IND)",
+   "use": "people affected (2020 population, not 2018)",
+   "licence": "CC BY 4.0",
+   "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/IND/ind_ppp_2020_constrained.tif",
+   "request_url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/IND/ind_ppp_2020_constrained.tif",
+   "fetched_utc": "2026-11-30T07:36:19Z",
+   "status": "ok"
+  },
+  {
+   "name": "Central Water Commission, Study Report: Kerala Floods of August 2018 (Sept 2018)",
+   "use": "Neeleeswaram 6-hourly discharge (inflow) and hourly stage (calibration and validation)",
+   "licence": "Government of India publication; reuse terms not stated (unverified). Only numbers read from two charts are stored.",
+   "url": "https://reliefweb.int/attachments/f840af0c-6634-38b3-80be-d92d9d5a7a6f/Rev-0.pdf",
+   "request_url": "https://reliefweb.int/attachments/f840af0c-6634-38b3-80be-d92d9d5a7a6f/Rev-0.pdf",
+   "fetched_utc": "2026-11-30T08:00:37Z",
+   "status": "ok"
+  },
+  {
+   "name": "INDOFLOODS v1 (Kuntla and Saharia, IIT Delhi), Zenodo record 14584655",
+   "use": "gauge metadata; 9-10 Aug daily discharge; Arangali discharge; recorded peak level",
+   "licence": "CC BY 4.0",
+   "url": "https://zenodo.org/api/records/14584655/files/floodevents_indofloods.csv/content",
+   "request_url": "https://zenodo.org/api/records/14584655/files/floodevents_indofloods.csv/content",
+   "fetched_utc": "2026-11-30T08:00:33Z",
+   "status": "ok"
+  },
+  {
+   "name": "IMD 0.25 degree daily gridded rainfall, 2018 (Pai et al. 2014)",
+   "use": "rain forcing",
+   "licence": "terms of use not found (unverified); downloaded without an account from the IMD Pune grid-data page",
+   "url": "https://www.imdpune.gov.in/cmpg/Griddata/rainfall.php",
+   "request_url": "https://www.imdpune.gov.in/cmpg/Griddata/rainfall.php",
+   "fetched_utc": "2026-11-30T08:00:56Z",
+   "status": "ok"
+  },
+  {
+   "name": "Copernicus Global Flood Monitoring (GFM) observed flood extent, Sentinel-1A 9 and 21 Aug 2018, WMS",
+   "use": "observed extent",
+   "licence": "WMS advertises no fees or access constraints; data licence unverified",
+   "url": "https://geoserver.gfm.eodc.eu/geoserver/gfm/wms?service=WMS&version=1.3.0&request=GetMap&layers=observed_flood_extent_group_layer&crs=EPSG%3A4326&bbox=9.93%2C76.15%2C10.31%2C76.52&width=1353&height=1401&format=image%2Fpng&transparent=true&time=2018-08-21",
+   "request_url": "https://geoserver.gfm.eodc.eu/geoserver/gfm/wms?service=WMS&version=1.3.0&request=GetMap&layers=observed_flood_extent_group_layer&crs=EPSG%3A4326&bbox=9.93%2C76.15%2C10.31%2C76.52&width=1353&height=1401&format=image%2Fpng&transparent=true&time=2018-08-21",
+   "fetched_utc": "2026-11-30T07:15:44Z",
+   "status": "ok"
+  },
+  {
+   "name": "Open-Meteo archive (ERA5-based)",
+   "use": "comparison only, not used as forcing",
+   "licence": "CC BY 4.0; free tier non-commercial",
+   "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.11&longitude=76.35&start_date=2018-08-07&end_date=2018-08-21&daily=precipitation_sum&timezone=Asia%2FKolkata",
+   "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.11&longitude=76.35&start_date=2018-08-07&end_date=2018-08-21&daily=precipitation_sum&timezone=Asia%2FKolkata",
+   "fetched_utc": "2026-11-30T07:02:44Z",
+   "status": "ok"
+  }
+ ],
+ "fetch_failures": [],
+ "assumptions": [
+  {
+   "item": "Terrain elevation",
+   "label": "measured, then adjusted (assumed)",
+   "detail": "Copernicus GLO-30 surface model, 30 m. On built-up and tree-cover pixels the surface is replaced by its morphological opening over 9 x 9 pixels to remove roofs and tree crowns; window chosen against six surveyed bank levels at Hat Yai gauges, then block-averaged to 90 m."
+  },
+  {
+   "item": "Vertical datum",
+   "label": "assumed",
+   "detail": "GLO-30 heights (EGM2008 geoid) are compared directly with gauge levels given above local mean sea level. No datum shift is applied; a constant offset of a few decimetres between the two is possible and unquantified."
+  },
+  {
+   "item": "Grid",
+   "label": "modelled",
+   "detail": "451 x 467 cells of 89.9 m x 90.0 m on a regular longitude/latitude grid."
+  },
+  {
+   "item": "Channel geometry",
+   "label": "assumed; two numbers calibrated",
+   "detail": "No surveyed cross-sections are open. Channel cells are OSM waterways; bed = local bank level (30th percentile of a 5 x 5 cell window) minus an assumed bankfull depth, made to fall monotonically downstream. Periyar: 250 m wide, 2.0 m deep; Chalakudy: 120 m wide, 4.0 m deep. Other waterways (width m, depth m): river 20/3.0, canal 15/3.0, stream 6/1.5, drain 4/1.5, ditch 3/1.0. Channels narrower than a cell are given a shallower equivalent depth d x (w/dx)^0.6 that carries the same bankfull flow. Lakes, lagoons and sea are 3 m deep."
+  },
+  {
+   "item": "Calibration",
+   "label": "calibrated",
+   "detail": "Two numbers: the assumed bankfull depth of the Periyar channel below the local bank level, and one Manning coefficient applied to all channel cells. Tuned against: Neeleeswaram stage on 14 Aug 2018, the day before the main flood wave, from the CWC hourly chart (2018-08-14 00:00 to 2018-08-15 00:00, 25 readings). Chosen: depth 2.0 m, channel n 0.035. Not used for tuning: satellite flood extent; any stage after the window (including the flood peak and its timing); all other gauges."
+  },
+  {
+   "item": "Manning roughness",
+   "label": "assumed",
+   "detail": "By ESA WorldCover class: Tree cover 0.100, Shrubland 0.070, Grassland 0.040, Cropland 0.040, Built-up 0.060, Bare / sparse vegetation 0.030, Snow and ice 0.030, Permanent water 0.030, Herbaceous wetland 0.060, Mangroves 0.100, Moss and lichen 0.040; channel cells 0.035 (calibrated)."
+  },
+  {
+   "item": "Infiltration loss",
+   "label": "assumed",
+   "detail": "Constant infiltration capacity by land cover until a finite soil store is full, then a lower percolation rate. (capacity mm/h, store mm, percolation mm/h): Tree cover 10/150/0.5, Shrubland 8/120/0.5, Grassland 6/100/0.5, Cropland 4/80/0.5, Built-up 1/10/0.1, Bare / sparse vegetation 3/50/0.3, Snow and ice 0/0/0, Permanent water 0/0/0, Herbaceous wetland 0.5/10/0, Mangroves 0.5/10/0, Moss and lichen 3/50/0.3. Not calibrated."
+  },
+  {
+   "item": "Rain",
+   "label": "measured (gridded gauge analysis), distribution within the day assumed",
+   "detail": "IMD 0.25 degree daily gridded rainfall for 2018 (15 land cells in or beside the domain), downloaded without an account from the IMD Pune grid-data page; IMD's terms of use for this file were not found and are unverified. IMD daily totals end at 08:30 IST; they are applied to the calendar day. Each day is spread evenly over 24 h; the spatial pattern is the event-total field, inverse-distance interpolated."
+  },
+  {
+   "item": "Inflow: Periyar at Neeleeswaram",
+   "label": "measured 14-20 Aug; measured daily anchors 9-10 Aug; assumed elsewhere",
+   "detail": "14 Aug 02:00 to 20 Aug 20:00: CWC 6-hourly discharge at the Neeleeswaram G&D site, read from the vector chart (Fig. 3) of the CWC study report (peak 8804 m3/s, 16 Aug 14:00). 9 and 10 Aug: INDOFLOODS daily values (4621 and 3310 m3/s; the second is the event volume minus the peak day), placed at 08:00. 8 Aug 00:00 (1500 m3/s), the straight line from 10 Aug to 14 Aug, and the exponential recession after 20 Aug 20:00 are assumptions: no observation was located for those hours."
+  },
+  {
+   "item": "Inflow: Chalakudy at Arangali",
+   "label": "assumed shape scaled to a measured value",
+   "detail": "Only the INDOFLOODS event summary is open for Arangali (peak level 9.18 m on 2018-08-16, daily discharge 1881 m3/s on 2018-08-15). The Chalakudy inflow is the Periyar hydrograph multiplied by 0.305, the ratio of the two INDOFLOODS daily discharges. Timing and shape are therefore assumed."
+  },
+  {
+   "item": "Downstream boundary",
+   "label": "assumed",
+   "detail": "Constant sea and backwater level of 0.6 m above the DEM datum (EGM2008), roughly mean high water at Kochi. Tide and surge are not modelled."
+  },
+  {
+   "item": "Other domain edges",
+   "label": "assumed",
+   "detail": "Dry-land edge cells drain at normal depth with a bed slope of 0.002. Rivers that cross the edge other than the listed inflows bring no water in, so tributaries from outside the domain are missing."
+  },
+  {
+   "item": "Drainage network, bridges, culverts, pumps, gates",
+   "label": "not represented",
+   "detail": "No open data. Urban drains, culverts under roads, bridge openings and pump stations are absent; embankments narrower than a cell are smoothed out."
+  },
+  {
+   "item": "Buildings",
+   "label": "measured (model-derived footprints)",
+   "detail": "Google Open Buildings v3 points with confidence >= 0.7: 1,151,201 in the domain. A building counts as flooded when the maximum depth in its cell reaches the threshold; floor levels are not known."
+  },
+  {
+   "item": "Roads",
+   "label": "measured",
+   "detail": "OSM highway classes motorway to residential: 10028 km in the domain. Road length counts as cut where the cell's maximum depth is 0.3 m or more; road embankment heights are not known."
+  },
+  {
+   "item": "People",
+   "label": "modelled (gridded estimate)",
+   "detail": "WorldPop 2020 constrained 100 m grid, 2,984,177 people in the domain; people in cells whose maximum depth is 0.3 m or more."
+  },
+  {
+   "item": "Flooded threshold",
+   "label": "assumed",
+   "detail": "A cell counts as flooded at 0.3 m or more above the original ground. Fixed before scoring."
+  },
+  {
+   "item": "Water depth maps",
+   "label": "modelled",
+   "detail": "All depth frames, the maximum-depth map and every what-if number are model output."
+  },
+  {
+   "item": "Observed flood extent",
+   "label": "measured (satellite-derived, preliminary)",
+   "detail": "Radar products miss water under roofs and tree canopy and can show false positives; they are a lower bound in built-up and vegetated areas."
+  }
+ ],
+ "attribution": "Copernicus DEM GLO-30 (c) DLR/Airbus, provided under Copernicus by the EU and ESA; ESA WorldCover 2021 (CC BY 4.0); (c) OpenStreetMap contributors (ODbL); Google Open Buildings v3 (CC BY 4.0); WorldPop (CC BY 4.0); Central Water Commission (India); INDOFLOODS, Kuntla and Saharia, IIT Delhi (CC BY 4.0); India Meteorological Department gridded rainfall; Copernicus GFM, contains modified Copernicus Sentinel data.",
+ "generated_utc": "2026-12-01T07:36Z"
+}

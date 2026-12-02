@@ -1,0 +1,179 @@
+{
+ "baseline_key": "baseline",
+ "metrics_note": "Every row is a full re-run of the same event with the same rain, inflow and downstream level. Flooded means maximum depth of 0.3 m or more above the original ground, outside permanent water.",
+ "scenarios": [
+  {
+   "id": "baseline",
+   "label": "No change (the event as simulated)",
+   "design": {},
+   "results": {
+    "flooded_area_km2": 334.54,
+    "flooded_area_over_1m_km2": 247.41,
+    "flood_volume_on_land_million_m3": 767.43,
+    "buildings_over_0p3m": 151257,
+    "buildings_over_1p0m": 92364,
+    "road_km_cut": 1506.1,
+    "major_road_km_cut": 378.1,
+    "people_in_water_over_0p3m": 593200
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": 0.0,
+    "flooded_area_over_1m_km2": 0.0,
+    "flood_volume_on_land_million_m3": 0.0,
+    "buildings_over_0p3m": 0,
+    "buildings_over_1p0m": 0,
+    "road_km_cut": 0.0,
+    "major_road_km_cut": 0.0,
+    "people_in_water_over_0p3m": 0
+   },
+   "mass_balance_error_pct_of_input": -2.8810405787224436e-12,
+   "max_depth": {
+    "image": "scenarios/baseline_max_depth.png",
+    "data": "scenarios/baseline_max_depth.data.png"
+   }
+  },
+  {
+   "id": "detention",
+   "label": "Detention basin on the low Periyar floodplain between Kalady and Aluva",
+   "design": {
+    "bbox": [
+     76.395,
+     10.105,
+     76.46,
+     10.175
+    ],
+    "max_ground_m": 8.0,
+    "depth_m": 3.0,
+    "pond_cells": 406,
+    "pond_area_km2": 3.2842351301559303,
+    "pond_volume_million_m3": 9.852705390467792,
+    "excavation_depth_m": 3.0,
+    "ground_level_limit_m": 8.0,
+    "mean_ground_level_m": 6.338282171728576
+   },
+   "results": {
+    "flooded_area_km2": 333.74,
+    "flooded_area_over_1m_km2": 247.03,
+    "flood_volume_on_land_million_m3": 765.66,
+    "buildings_over_0p3m": 150967,
+    "buildings_over_1p0m": 92185,
+    "road_km_cut": 1503.9,
+    "major_road_km_cut": 377.7,
+    "people_in_water_over_0p3m": 591900
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": -0.8,
+    "flooded_area_over_1m_km2": -0.38,
+    "flood_volume_on_land_million_m3": -1.77,
+    "buildings_over_0p3m": -290,
+    "buildings_over_1p0m": -179,
+    "road_km_cut": -2.2,
+    "major_road_km_cut": -0.4,
+    "people_in_water_over_0p3m": -1300
+   },
+   "mass_balance_error_pct_of_input": -1.3476342805424577e-12,
+   "max_depth": {
+    "image": "scenarios/detention_max_depth.png",
+    "data": "scenarios/detention_max_depth.data.png"
+   },
+   "change_map": {
+    "image": "scenarios/detention_change.png",
+    "data": "scenarios/detention_change.data.png"
+   }
+  },
+  {
+   "id": "channel",
+   "label": "Periyar, Mangalapuzha branch (Aluva to the backwater): bed lowered 1.5 m and widened by one cell",
+   "design": {
+    "river": "Periyar",
+    "reach_bbox": [
+     76.27,
+     10.105,
+     76.355,
+     10.17
+    ],
+    "deepen_m": 1.5,
+    "widen_cells": 1,
+    "reach_cells": 939,
+    "reach_length_km": 30.423600000000004,
+    "cells_added_by_widening": 471
+   },
+   "results": {
+    "flooded_area_km2": 329.41,
+    "flooded_area_over_1m_km2": 244.09,
+    "flood_volume_on_land_million_m3": 750.39,
+    "buildings_over_0p3m": 146011,
+    "buildings_over_1p0m": 89584,
+    "road_km_cut": 1467.0,
+    "major_road_km_cut": 368.8,
+    "people_in_water_over_0p3m": 580700
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": -5.13,
+    "flooded_area_over_1m_km2": -3.32,
+    "flood_volume_on_land_million_m3": -17.04,
+    "buildings_over_0p3m": -5246,
+    "buildings_over_1p0m": -2780,
+    "road_km_cut": -39.1,
+    "major_road_km_cut": -9.3,
+    "people_in_water_over_0p3m": -12500
+   },
+   "mass_balance_error_pct_of_input": 2.2387102452665773e-12,
+   "max_depth": {
+    "image": "scenarios/channel_max_depth.png",
+    "data": "scenarios/channel_max_depth.data.png"
+   },
+   "change_map": {
+    "image": "scenarios/channel_change.png",
+    "data": "scenarios/channel_change.data.png"
+   }
+  },
+  {
+   "id": "permeable",
+   "label": "Permeable ground across Aluva municipality and its southern suburbs (built-up cells only)",
+   "design": {
+    "bbox": [
+     76.33,
+     10.07,
+     76.38,
+     10.125
+    ],
+    "infil_mm_h": 8.0,
+    "storage_mm": 100.0,
+    "cells_changed": 1153,
+    "area_km2": 9.32690419967928,
+    "infiltration_mm_h": 8.0,
+    "added_storage_million_m3": 0.8394213779711351
+   },
+   "results": {
+    "flooded_area_km2": 334.54,
+    "flooded_area_over_1m_km2": 247.37,
+    "flood_volume_on_land_million_m3": 767.35,
+    "buildings_over_0p3m": 151257,
+    "buildings_over_1p0m": 92344,
+    "road_km_cut": 1506.1,
+    "major_road_km_cut": 378.1,
+    "people_in_water_over_0p3m": 593200
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": 0.0,
+    "flooded_area_over_1m_km2": -0.04,
+    "flood_volume_on_land_million_m3": -0.08,
+    "buildings_over_0p3m": 0,
+    "buildings_over_1p0m": -20,
+    "road_km_cut": 0.0,
+    "major_road_km_cut": 0.0,
+    "people_in_water_over_0p3m": 0
+   },
+   "mass_balance_error_pct_of_input": -3.828792725309987e-12,
+   "max_depth": {
+    "image": "scenarios/permeable_max_depth.png",
+    "data": "scenarios/permeable_max_depth.data.png"
+   },
+   "change_map": {
+    "image": "scenarios/permeable_change.png",
+    "data": "scenarios/permeable_change.data.png"
+   }
+  }
+ ]
+}

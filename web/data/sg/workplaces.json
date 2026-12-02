@@ -1,0 +1,842 @@
+{
+ "_source": "General Household Survey 2025, Singapore Department of Statistics: employed residents by planning area of workplace and usual mode of transport to work; and by planning area of workplace and region of residence.",
+ "_note": "live_in_area_share is estimated: workers from the same region are split across that region's areas in proportion to commuters, because the survey gives home region only.",
+ "_commute_note": "commute.km is estimated from the survey's travel-time bands (midpoints 8, 23, 38, 53 and 75 minutes), the area's split between car and public transport, the engine's speeds and waits, and 10 minutes of walking at the two ends of a public-transport trip.",
+ "areas": {
+  "ang_mo_kio": {
+   "workers": 49800,
+   "shares": {
+    "car": 0.3374,
+    "bus": 0.2209,
+    "mrt": 0.3926,
+    "walk": 0.0491,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0576
+  },
+  "bedok": {
+   "workers": 61100,
+   "shares": {
+    "car": 0.3221,
+    "bus": 0.2466,
+    "mrt": 0.3691,
+    "walk": 0.0621,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.1597
+  },
+  "bishan": {
+   "workers": 27900,
+   "shares": {
+    "car": 0.3597,
+    "bus": 0.1187,
+    "mrt": 0.4676,
+    "walk": 0.054,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.026
+  },
+  "boon_lay": {
+   "workers": 15100,
+   "shares": {
+    "car": 0.3758,
+    "bus": 0.2013,
+    "mrt": 0.4228,
+    "walk": 0.0,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "bukit_batok": {
+   "workers": 40500,
+   "shares": {
+    "car": 0.3499,
+    "bus": 0.2084,
+    "mrt": 0.3871,
+    "walk": 0.0546,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0929
+  },
+  "bukit_merah": {
+   "workers": 104600,
+   "shares": {
+    "car": 0.2725,
+    "bus": 0.1237,
+    "mrt": 0.571,
+    "walk": 0.0329,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0436
+  },
+  "bukit_panjang": {
+   "workers": 11600,
+   "shares": {
+    "car": 0.2281,
+    "bus": 0.2368,
+    "mrt": 0.3246,
+    "walk": 0.2105,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0971
+  },
+  "bukit_timah": {
+   "workers": 18000,
+   "shares": {
+    "car": 0.3257,
+    "bus": 0.1714,
+    "mrt": 0.4857,
+    "walk": 0.0171,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0185
+  },
+  "changi": {
+   "workers": 66000,
+   "shares": {
+    "car": 0.393,
+    "bus": 0.2792,
+    "mrt": 0.3247,
+    "walk": 0.003,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "choa_chu_kang": {
+   "workers": 14400,
+   "shares": {
+    "car": 0.2482,
+    "bus": 0.1986,
+    "mrt": 0.4184,
+    "walk": 0.1348,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.1231
+  },
+  "clementi": {
+   "workers": 37600,
+   "shares": {
+    "car": 0.378,
+    "bus": 0.1609,
+    "mrt": 0.4236,
+    "walk": 0.0375,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0549
+  },
+  "downtown_core": {
+   "workers": 329000,
+   "shares": {
+    "car": 0.2146,
+    "bus": 0.0695,
+    "mrt": 0.7101,
+    "walk": 0.0058,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "geylang": {
+   "workers": 124500,
+   "shares": {
+    "car": 0.3458,
+    "bus": 0.1505,
+    "mrt": 0.4679,
+    "walk": 0.0358,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0346
+  },
+  "hougang": {
+   "workers": 50600,
+   "shares": {
+    "car": 0.2355,
+    "bus": 0.2076,
+    "mrt": 0.4671,
+    "walk": 0.0898,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0994
+  },
+  "jurong_east": {
+   "workers": 61600,
+   "shares": {
+    "car": 0.3054,
+    "bus": 0.1708,
+    "mrt": 0.5025,
+    "walk": 0.0213,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0408
+  },
+  "jurong_west": {
+   "workers": 46900,
+   "shares": {
+    "car": 0.3065,
+    "bus": 0.2043,
+    "mrt": 0.4087,
+    "walk": 0.0804,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.1879
+  },
+  "kallang": {
+   "workers": 71500,
+   "shares": {
+    "car": 0.2665,
+    "bus": 0.1459,
+    "mrt": 0.5386,
+    "walk": 0.0491,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0316
+  },
+  "marine_parade": {
+   "workers": 12000,
+   "shares": {
+    "car": 0.2645,
+    "bus": 0.281,
+    "mrt": 0.4215,
+    "walk": 0.0331,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0122
+  },
+  "museum": {
+   "workers": 16200,
+   "shares": {
+    "car": 0.1801,
+    "bus": 0.0994,
+    "mrt": 0.7205,
+    "walk": 0.0,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "newton": {
+   "workers": 13400,
+   "shares": {
+    "car": 0.237,
+    "bus": 0.0963,
+    "mrt": 0.6593,
+    "walk": 0.0074,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "novena": {
+   "workers": 44600,
+   "shares": {
+    "car": 0.2584,
+    "bus": 0.0989,
+    "mrt": 0.6067,
+    "walk": 0.036,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0159
+  },
+  "orchard": {
+   "workers": 48000,
+   "shares": {
+    "car": 0.2029,
+    "bus": 0.1192,
+    "mrt": 0.6736,
+    "walk": 0.0042,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "outram": {
+   "workers": 37800,
+   "shares": {
+    "car": 0.2234,
+    "bus": 0.0904,
+    "mrt": 0.6702,
+    "walk": 0.016,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0036
+  },
+  "pasir_ris": {
+   "workers": 24900,
+   "shares": {
+    "car": 0.3029,
+    "bus": 0.3444,
+    "mrt": 0.2946,
+    "walk": 0.0581,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.1069
+  },
+  "paya_lebar": {
+   "workers": 13800,
+   "shares": {
+    "car": 0.4307,
+    "bus": 0.2774,
+    "mrt": 0.2847,
+    "walk": 0.0073,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "pioneer": {
+   "workers": 32800,
+   "shares": {
+    "car": 0.4334,
+    "bus": 0.1486,
+    "mrt": 0.4149,
+    "walk": 0.0031,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "punggol": {
+   "workers": 14000,
+   "shares": {
+    "car": 0.2074,
+    "bus": 0.1926,
+    "mrt": 0.4519,
+    "walk": 0.1481,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.1361
+  },
+  "queenstown": {
+   "workers": 157100,
+   "shares": {
+    "car": 0.2874,
+    "bus": 0.1123,
+    "mrt": 0.5818,
+    "walk": 0.0186,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0322
+  },
+  "rochor": {
+   "workers": 33500,
+   "shares": {
+    "car": 0.1982,
+    "bus": 0.1291,
+    "mrt": 0.6486,
+    "walk": 0.024,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "seletar": {
+   "workers": 6300,
+   "shares": {
+    "car": 0.4677,
+    "bus": 0.2742,
+    "mrt": 0.2581,
+    "walk": 0.0,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "sembawang": {
+   "workers": 36100,
+   "shares": {
+    "car": 0.3352,
+    "bus": 0.2407,
+    "mrt": 0.3696,
+    "walk": 0.0544,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.1039
+  },
+  "sengkang": {
+   "workers": 23400,
+   "shares": {
+    "car": 0.1718,
+    "bus": 0.2423,
+    "mrt": 0.3833,
+    "walk": 0.2026,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.2142
+  },
+  "serangoon": {
+   "workers": 36500,
+   "shares": {
+    "car": 0.3167,
+    "bus": 0.2028,
+    "mrt": 0.4028,
+    "walk": 0.0778,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0539
+  },
+  "singapore_river": {
+   "workers": 18100,
+   "shares": {
+    "car": 0.2802,
+    "bus": 0.0934,
+    "mrt": 0.6154,
+    "walk": 0.011,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "southern_islands": {
+   "workers": 7200,
+   "shares": {
+    "car": 0.2778,
+    "bus": 0.125,
+    "mrt": 0.5972,
+    "walk": 0.0,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "sungei_kadut": {
+   "workers": 15400,
+   "shares": {
+    "car": 0.4145,
+    "bus": 0.1711,
+    "mrt": 0.4079,
+    "walk": 0.0066,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "tampines": {
+   "workers": 87800,
+   "shares": {
+    "car": 0.2726,
+    "bus": 0.2494,
+    "mrt": 0.4095,
+    "walk": 0.0684,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.2087
+  },
+  "tanglin": {
+   "workers": 11900,
+   "shares": {
+    "car": 0.3,
+    "bus": 0.1,
+    "mrt": 0.5583,
+    "walk": 0.0417,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.007
+  },
+  "toa_payoh": {
+   "workers": 54800,
+   "shares": {
+    "car": 0.3161,
+    "bus": 0.159,
+    "mrt": 0.488,
+    "walk": 0.037,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0446
+  },
+  "tuas": {
+   "workers": 44100,
+   "shares": {
+    "car": 0.3995,
+    "bus": 0.1895,
+    "mrt": 0.411,
+    "walk": 0.0,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "western_islands": {
+   "workers": 11200,
+   "shares": {
+    "car": 0.537,
+    "bus": 0.1389,
+    "mrt": 0.3241,
+    "walk": 0.0,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "western_water_catchment": {
+   "workers": 29200,
+   "shares": {
+    "car": 0.3276,
+    "bus": 0.1621,
+    "mrt": 0.5069,
+    "walk": 0.0034,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.0
+  },
+  "woodlands": {
+   "workers": 50000,
+   "shares": {
+    "car": 0.3,
+    "bus": 0.1875,
+    "mrt": 0.4062,
+    "walk": 0.1062,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.2221
+  },
+  "yishun": {
+   "workers": 40500,
+   "shares": {
+    "car": 0.2824,
+    "bus": 0.228,
+    "mrt": 0.3653,
+    "walk": 0.1244,
+    "cycle": 0
+   },
+   "live_in_area_share": 0.2146
+  }
+ },
+ "commute": {
+  "ang_mo_kio": {
+   "minutes": 35.7,
+   "km": 9.95
+  },
+  "bedok": {
+   "minutes": 34.2,
+   "km": 9.8
+  },
+  "bishan": {
+   "minutes": 32.8,
+   "km": 9.21
+  },
+  "bukit_batok": {
+   "minutes": 37.8,
+   "km": 11.33
+  },
+  "bukit_merah": {
+   "minutes": 29.2,
+   "km": 7.05
+  },
+  "bukit_panjang": {
+   "minutes": 41.1,
+   "km": 12.87
+  },
+  "bukit_timah": {
+   "minutes": 29.9,
+   "km": 9.2
+  },
+  "choa_chu_kang": {
+   "minutes": 41.5,
+   "km": 12.96
+  },
+  "clementi": {
+   "minutes": 32.8,
+   "km": 9.5
+  },
+  "geylang": {
+   "minutes": 30.8,
+   "km": 7.76
+  },
+  "hougang": {
+   "minutes": 37.2,
+   "km": 11.21
+  },
+  "jurong_east": {
+   "minutes": 37.2,
+   "km": 10.76
+  },
+  "jurong_west": {
+   "minutes": 39.4,
+   "km": 11.83
+  },
+  "kallang": {
+   "minutes": 29.2,
+   "km": 6.94
+  },
+  "marine_parade": {
+   "minutes": 31.7,
+   "km": 9.08
+  },
+  "novena": {
+   "minutes": 28.6,
+   "km": 7.94
+  },
+  "outram": {
+   "minutes": 27.9,
+   "km": 5.57
+  },
+  "pasir_ris": {
+   "minutes": 37.7,
+   "km": 11.73
+  },
+  "punggol": {
+   "minutes": 41.6,
+   "km": 13.11
+  },
+  "queenstown": {
+   "minutes": 31.2,
+   "km": 8.1
+  },
+  "sembawang": {
+   "minutes": 44.6,
+   "km": 14.33
+  },
+  "sengkang": {
+   "minutes": 39.5,
+   "km": 12.15
+  },
+  "serangoon": {
+   "minutes": 34.7,
+   "km": 10.42
+  },
+  "tampines": {
+   "minutes": 37.1,
+   "km": 10.99
+  },
+  "tanglin": {
+   "minutes": 26.8,
+   "km": 7.84
+  },
+  "tengah": {
+   "minutes": 42.8,
+   "km": 14.26
+  },
+  "toa_payoh": {
+   "minutes": 31.4,
+   "km": 8.18
+  },
+  "woodlands": {
+   "minutes": 42.2,
+   "km": 13.01
+  },
+  "yishun": {
+   "minutes": 41.0,
+   "km": 12.5
+  }
+ },
+ "commute_km_island": 10.98,
+ "destinations_by_home_region": {
+  "Central Region": {
+   "ang_mo_kio": 0.0175,
+   "bedok": 0.02295,
+   "bishan": 0.01772,
+   "boon_lay": 0.00454,
+   "bukit_batok": 0.01386,
+   "bukit_merah": 0.07089,
+   "bukit_panjang": 0.00227,
+   "bukit_timah": 0.00932,
+   "changi": 0.01931,
+   "choa_chu_kang": 0.00295,
+   "clementi": 0.01272,
+   "downtown_core": 0.23086,
+   "geylang": 0.06862,
+   "hougang": 0.02886,
+   "jurong_east": 0.02,
+   "jurong_west": 0.00909,
+   "kallang": 0.04522,
+   "marine_parade": 0.00659,
+   "museum": 0.01022,
+   "newton": 0.00841,
+   "novena": 0.02818,
+   "orchard": 0.03113,
+   "outram": 0.02704,
+   "pasir_ris": 0.00454,
+   "paya_lebar": 0.00386,
+   "pioneer": 0.00863,
+   "punggol": 0.0025,
+   "queenstown": 0.09521,
+   "rochor": 0.01931,
+   "seletar": 0.00136,
+   "sembawang": 0.00613,
+   "sengkang": 0.00341,
+   "serangoon": 0.01022,
+   "singapore_river": 0.01136,
+   "southern_islands": 0.00386,
+   "sungei_kadut": 0.005,
+   "tampines": 0.03158,
+   "tanglin": 0.00863,
+   "toa_payoh": 0.03431,
+   "tuas": 0.01204,
+   "western_islands": 0.00295,
+   "western_water_catchment": 0.01,
+   "woodlands": 0.00954,
+   "yishun": 0.00727
+  },
+  "East Region": {
+   "ang_mo_kio": 0.01499,
+   "bedok": 0.07843,
+   "bishan": 0.00836,
+   "boon_lay": 0.00346,
+   "bukit_batok": 0.00721,
+   "bukit_merah": 0.04354,
+   "bukit_panjang": 0.00115,
+   "bukit_timah": 0.00577,
+   "changi": 0.08449,
+   "choa_chu_kang": 0.00202,
+   "clementi": 0.00836,
+   "downtown_core": 0.15686,
+   "geylang": 0.08103,
+   "hougang": 0.01586,
+   "jurong_east": 0.01182,
+   "jurong_west": 0.00634,
+   "kallang": 0.03489,
+   "marine_parade": 0.01355,
+   "museum": 0.00663,
+   "newton": 0.00433,
+   "novena": 0.01528,
+   "orchard": 0.01874,
+   "outram": 0.01442,
+   "pasir_ris": 0.03633,
+   "paya_lebar": 0.01096,
+   "pioneer": 0.0075,
+   "punggol": 0.00634,
+   "queenstown": 0.04902,
+   "rochor": 0.01932,
+   "seletar": 0.0049,
+   "sembawang": 0.00548,
+   "sengkang": 0.00692,
+   "serangoon": 0.01067,
+   "singapore_river": 0.01009,
+   "southern_islands": 0.00375,
+   "sungei_kadut": 0.0026,
+   "tampines": 0.12284,
+   "tanglin": 0.00433,
+   "toa_payoh": 0.02422,
+   "tuas": 0.00894,
+   "western_islands": 0.00288,
+   "western_water_catchment": 0.00865,
+   "woodlands": 0.00952,
+   "yishun": 0.00721
+  },
+  "North Region": {
+   "ang_mo_kio": 0.03887,
+   "bedok": 0.01926,
+   "bishan": 0.01376,
+   "boon_lay": 0.00654,
+   "bukit_batok": 0.01892,
+   "bukit_merah": 0.03646,
+   "bukit_panjang": 0.00482,
+   "bukit_timah": 0.00619,
+   "changi": 0.02305,
+   "choa_chu_kang": 0.00929,
+   "clementi": 0.01479,
+   "downtown_core": 0.11386,
+   "geylang": 0.04506,
+   "hougang": 0.01789,
+   "jurong_east": 0.02477,
+   "jurong_west": 0.01376,
+   "kallang": 0.02855,
+   "marine_parade": 0.00378,
+   "museum": 0.00516,
+   "newton": 0.00516,
+   "novena": 0.02442,
+   "orchard": 0.02718,
+   "outram": 0.01651,
+   "pasir_ris": 0.00688,
+   "paya_lebar": 0.00585,
+   "pioneer": 0.01342,
+   "punggol": 0.00344,
+   "queenstown": 0.05986,
+   "rochor": 0.01238,
+   "seletar": 0.00447,
+   "sembawang": 0.06364,
+   "sengkang": 0.00585,
+   "serangoon": 0.01995,
+   "singapore_river": 0.00826,
+   "southern_islands": 0.00275,
+   "sungei_kadut": 0.0172,
+   "tampines": 0.01858,
+   "tanglin": 0.00585,
+   "toa_payoh": 0.02442,
+   "tuas": 0.01961,
+   "western_islands": 0.00447,
+   "western_water_catchment": 0.01479,
+   "woodlands": 0.08841,
+   "yishun": 0.08187
+  },
+  "North-East Region": {
+   "ang_mo_kio": 0.03871,
+   "bedok": 0.02595,
+   "bishan": 0.01853,
+   "boon_lay": 0.00288,
+   "bukit_batok": 0.01174,
+   "bukit_merah": 0.04592,
+   "bukit_panjang": 0.00185,
+   "bukit_timah": 0.00659,
+   "changi": 0.03254,
+   "choa_chu_kang": 0.00185,
+   "clementi": 0.01009,
+   "downtown_core": 0.16186,
+   "geylang": 0.07249,
+   "hougang": 0.04592,
+   "jurong_east": 0.01689,
+   "jurong_west": 0.00906,
+   "kallang": 0.04119,
+   "marine_parade": 0.00453,
+   "museum": 0.00886,
+   "newton": 0.00783,
+   "novena": 0.02348,
+   "orchard": 0.02533,
+   "outram": 0.01812,
+   "pasir_ris": 0.01277,
+   "paya_lebar": 0.0103,
+   "pioneer": 0.00741,
+   "punggol": 0.01853,
+   "queenstown": 0.06322,
+   "rochor": 0.01792,
+   "seletar": 0.00453,
+   "sembawang": 0.01297,
+   "sengkang": 0.0346,
+   "serangoon": 0.03624,
+   "singapore_river": 0.00927,
+   "southern_islands": 0.00391,
+   "sungei_kadut": 0.00535,
+   "tampines": 0.04304,
+   "tanglin": 0.00453,
+   "toa_payoh": 0.03171,
+   "tuas": 0.00988,
+   "western_islands": 0.00288,
+   "western_water_catchment": 0.00947,
+   "woodlands": 0.01462,
+   "yishun": 0.01462
+  },
+  "West Region": {
+   "ang_mo_kio": 0.01392,
+   "bedok": 0.01147,
+   "bishan": 0.0086,
+   "boon_lay": 0.01761,
+   "bukit_batok": 0.04259,
+   "bukit_merah": 0.05221,
+   "bukit_panjang": 0.01597,
+   "bukit_timah": 0.01392,
+   "changi": 0.01167,
+   "choa_chu_kang": 0.01822,
+   "clementi": 0.04054,
+   "downtown_core": 0.12531,
+   "geylang": 0.03665,
+   "hougang": 0.01003,
+   "jurong_east": 0.06818,
+   "jurong_west": 0.06572,
+   "kallang": 0.02273,
+   "marine_parade": 0.00246,
+   "museum": 0.00717,
+   "newton": 0.00594,
+   "novena": 0.0172,
+   "orchard": 0.01577,
+   "outram": 0.01515,
+   "pasir_ris": 0.0043,
+   "paya_lebar": 0.00328,
+   "pioneer": 0.0387,
+   "punggol": 0.00143,
+   "queenstown": 0.10238,
+   "rochor": 0.01229,
+   "seletar": 0.00102,
+   "sembawang": 0.01392,
+   "sengkang": 0.00225,
+   "serangoon": 0.01003,
+   "singapore_river": 0.00553,
+   "southern_islands": 0.00307,
+   "sungei_kadut": 0.00942,
+   "tampines": 0.01065,
+   "tanglin": 0.00553,
+   "toa_payoh": 0.01822,
+   "tuas": 0.0516,
+   "western_islands": 0.01269,
+   "western_water_catchment": 0.02641,
+   "woodlands": 0.02007,
+   "yishun": 0.00819
+  }
+ }
+}

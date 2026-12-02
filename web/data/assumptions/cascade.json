@@ -1,0 +1,30 @@
+{
+  "_note": "Settings for the chain from a flood to food and to what people do. Each value says whether it was read at a source or is an assumption.",
+  "cropland_exposure_factor": {
+    "low": 1.0, "value": 1.5, "high": 2.5,
+    "basis": "assumed",
+    "why": "Land cover is known for the whole area, not cell by cell. Fields sit on low ground, so they are taken to flood somewhat more than land in general."
+  },
+  "rice_dies_after_days_under_water": {
+    "low": 3, "value": 7, "high": 14,
+    "basis": "quoted from a search summary of the sources; the papers were not read in full",
+    "why": "Most rice varieties die within about a week of complete submergence; one review gives 3 days; varieties with the Sub1 gene last up to about two weeks.",
+    "sources": [
+      { "title": "Submergence tolerant rice: SUB1's journey from landrace to modern cultivar (Rice, 2010)", "url": "https://link.springer.com/article/10.1007/s12284-010-9048-5" },
+      { "title": "Review on flooding stress in rice (PMC)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4243076" }
+    ]
+  },
+  "household_food_stock_days": {
+    "low": 2, "value": 3, "high": 7,
+    "basis": "assumed",
+    "why": "How many days a household cut off by water can eat from what is in the home before it runs short. No local survey figure was found."
+  },
+  "state_for_price_response": { "India": "Kerala" },
+  "reported": {
+    "hatyai_2025": [
+      { "what": "Area flooded in Hat Yai district", "value": 52731, "unit": "rai", "km2": 84.37, "as_of": "2025-11-28", "source": "GISTDA satellite analysis, reported by Thairath", "url": "https://en.thairath.co.th/scoop/infographic/2897818", "basis": "quoted from a search summary; the page was not read in full", "comparable_to": "peak flooded area in the model, which covers a larger rectangle than the district" }
+    ],
+    "periyar_2018": []
+  },
+  "not_found": "No reported figure for cropland lost or local food prices was found for either flood at the scale of the modelled area, so the crop and price steps are not scored."
+}

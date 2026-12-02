@@ -1,0 +1,95 @@
+{
+ "measuredAt": "2026-11-30",
+ "what": "188 hard planning instructions (indirect wording, several changes in one sentence, negations, mixed languages). A reading counts only if the tool and every argument match exactly.",
+ "readers": [
+  {
+   "id": "hard_keyword",
+   "name": "Keyword reader (no model, the fallback in the app)",
+   "reader": "Keyword reader (keywordCalls)",
+   "n": 188,
+   "exact": 66,
+   "exactRate": 0.3511,
+   "invalidJson": 0,
+   "medianMs": 0.0
+  },
+  {
+   "id": "hard_baseline",
+   "name": "Small trained classifier (baseline)",
+   "reader": "Classic baseline (intent_baseline.json)",
+   "n": 188,
+   "exact": 95,
+   "exactRate": 0.5053,
+   "invalidJson": 0,
+   "medianMs": 0.08556252578273416
+  },
+  {
+   "id": "gemma_hard",
+   "name": "Gemma (ml/chat-intent)",
+   "reader": "Model model",
+   "n": 188,
+   "exact": 98,
+   "exactRate": 0.5213,
+   "invalidJson": 3,
+   "medianMs": 631.6363539663143
+  },
+  {
+   "id": "gemini_live",
+   "name": "Gemini (the reader the live chat uses first)",
+   "reader": "Deployed chat route (Gemini first)",
+   "n": 188,
+   "exact": 135,
+   "exactRate": 0.7181,
+   "exactCaseSensitive": 61,
+   "invalidJson": 0,
+   "medianMs": 2639,
+   "byCategory": {
+    "indirect": [
+     14,
+     14
+    ],
+    "typos_sms": [
+     9,
+     16
+    ],
+    "singlish": [
+     11,
+     16
+    ],
+    "multi_step": [
+     9,
+     15
+    ],
+    "reference": [
+     6,
+     17
+    ],
+    "numbers": [
+     9,
+     20
+    ],
+    "dates": [
+     12,
+     16
+    ],
+    "no_call": [
+     18,
+     18
+    ],
+    "place_names": [
+     15,
+     17
+    ],
+    "new_road_vs_road": [
+     14,
+     21
+    ],
+    "shocks": [
+     18,
+     18
+    ]
+   },
+   "note": "Measured through the deployed chat route, safety screen in front. Place names are compared without regard to capital letters, because this reader keeps the capitals the person typed and the expected readings are lower case; compared as written it scores 61 of 188. The other three readers already write lower case, so their scores do not change."
+  }
+ ],
+ "weakest": "Gemini is weakest on sentences that point back at an earlier change (6 of 17) and on quantities (9 of 20)."
+}

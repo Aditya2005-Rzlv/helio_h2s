@@ -1,0 +1,13 @@
+# Fine-tuning and model evaluation (train.py, evaluate.py --model). Install into a separate
+# environment so the scikit-learn one stays small:
+#   uv venv .venv-train --python 3.11 && uv pip install --python .venv-train/bin/python -r requirements-train.txt
+# Not installed or tested on this machine yet. transformers is pinned to the version Google's
+# Gemma 3 270M conversion notebook pins (the only version seen documented as working for this
+# model end to end); the others are lower bounds.
+torch>=2.6
+transformers==4.56.1
+accelerate>=1.0
+peft>=0.17
+huggingface_hub>=0.34
+sentencepiece
+protobuf

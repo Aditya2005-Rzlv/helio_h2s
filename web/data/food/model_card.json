@@ -1,0 +1,255 @@
+{
+ "builtAt": "2026-11-17",
+ "target": "Foodgrain yield change (%) versus the district's own trend over the 10 previous crop years (Theil-Sen), clipped to ±100.",
+ "panel": {
+  "districtYears": 13306,
+  "districts": 689,
+  "firstYear": 2003,
+  "lastYear": 2024
+ },
+ "leaveOneYearOut": {
+  "helios": {
+   "n": 13306,
+   "mae": 15.773706486004677,
+   "rho": 0.35347220193596357,
+   "tercile_gap": -18.3422959167665
+  },
+  "reference": {
+   "n": 13306,
+   "mae": 16.145214585239984,
+   "rho": 0.3029739678794495,
+   "tercile_gap": -15.50337820965477
+  },
+  "sameFeaturesAsReference": {
+   "n": 13306,
+   "mae": 16.181139800485038,
+   "rho": 0.2969597625278638,
+   "tercile_gap": -15.320296456646528
+  },
+  "predictZeroMae": 17.01683338169225,
+  "rhoGainCi90": [
+   0.028315101014140063,
+   0.07478236045635347
+  ],
+  "yearsHeliosBetter": 19,
+  "years": 22
+ },
+ "forward": {
+  "helios": {
+   "n": 10622,
+   "mae": 15.855486567090363,
+   "rho": 0.33022750913240567,
+   "tercile_gap": -17.663822215076504
+  },
+  "predictZeroMae": 16.634058060369014,
+  "firstYear": 2008,
+  "lastYear": 2024,
+  "perYear": [
+   {
+    "year": 2008,
+    "rho": 0.306868011924239,
+    "mae": 16.875554453056125,
+    "n": 561
+   },
+   {
+    "year": 2009,
+    "rho": 0.28427665015905323,
+    "mae": 16.459732486389417,
+    "n": 577
+   },
+   {
+    "year": 2010,
+    "rho": 0.23330251482219763,
+    "mae": 17.407114606138492,
+    "n": 583
+   },
+   {
+    "year": 2011,
+    "rho": 0.4056539230167621,
+    "mae": 18.214219850552546,
+    "n": 590
+   },
+   {
+    "year": 2012,
+    "rho": 0.4393897323843993,
+    "mae": 18.70244052267863,
+    "n": 595
+   },
+   {
+    "year": 2013,
+    "rho": 0.17643626081839192,
+    "mae": 17.469862460920112,
+    "n": 603
+   },
+   {
+    "year": 2014,
+    "rho": 0.3956091843927743,
+    "mae": 17.946003350740565,
+    "n": 613
+   },
+   {
+    "year": 2015,
+    "rho": 0.32690655988782663,
+    "mae": 17.14488171839203,
+    "n": 620
+   },
+   {
+    "year": 2016,
+    "rho": 0.3940893284102756,
+    "mae": 19.45981718143546,
+    "n": 621
+   },
+   {
+    "year": 2017,
+    "rho": 0.32138327178296633,
+    "mae": 14.202816271887327,
+    "n": 631
+   },
+   {
+    "year": 2018,
+    "rho": 0.37257677003380435,
+    "mae": 13.321847673426998,
+    "n": 640
+   },
+   {
+    "year": 2019,
+    "rho": 0.20904185143420992,
+    "mae": 14.194457308075426,
+    "n": 646
+   },
+   {
+    "year": 2020,
+    "rho": 0.21624813473409787,
+    "mae": 13.948241858968501,
+    "n": 652
+   },
+   {
+    "year": 2021,
+    "rho": 0.3242347208896555,
+    "mae": 14.9546786501996,
+    "n": 656
+   },
+   {
+    "year": 2022,
+    "rho": 0.28133589780410795,
+    "mae": 14.163204422177811,
+    "n": 683
+   },
+   {
+    "year": 2023,
+    "rho": 0.24651417446810325,
+    "mae": 13.862936338745017,
+    "n": 685
+   },
+   {
+    "year": 2024,
+    "rho": 0.1105848010763974,
+    "mae": 12.685517767378027,
+    "n": 666
+   }
+  ]
+ },
+ "rangeCoverage": {
+  "forward": 0.825,
+  "beforeCalibration": 0.657,
+  "wideningPp": 5.7,
+  "target": 0.8
+ },
+ "features": {
+  "fromReference": [
+   "jjas_anomaly_pct",
+   "ond_anomaly_pct",
+   "main_anom_pct",
+   "dry_spells",
+   "onset_day",
+   "tmax_jjas_anom",
+   "tmax_febmar_anom",
+   "oni_jja_son",
+   "prev_year_ydev",
+   "irrigated_share",
+   "simpson_div",
+   "top_crop_share",
+   "small_marginal_share",
+   "gw_stress_idx",
+   "state_code",
+   "main_season_ond",
+   "lat",
+   "lon"
+  ],
+  "addedByHelios": [
+   "prev2_year_ydev",
+   "prev_main_anom_pct",
+   "tmax_marmay_anom",
+   "rainfed_share",
+   "jjas_normal_mm",
+   "millets_share",
+   "pulses_share",
+   "rabi_share",
+   "nbr_main_anom",
+   "nbr_dry_spells",
+   "state_main_anom",
+   "anom_x_rainfed",
+   "deficit_depth",
+   "excess_depth",
+   "heat_x_rabi"
+  ],
+  "perFold": [
+   "d_mean_dev",
+   "d_sd_dev",
+   "d_sens",
+   "d_n"
+  ]
+ },
+ "caveats": [
+  "Skill is modest. A rank correlation near 0.3 means the model orders districts better than chance, not that it predicts a district's harvest.",
+  "The model answers 'how do yields respond to a given season's weather'. Before the season, the weather itself is a scenario, not a forecast.",
+  "Leave-one-year-out trains on later years, so it flatters every model. The forward test (train on the past only) is the one to trust.",
+  "The district's crop mix and crop diversity are taken from the crop statistics, which are published after the season.",
+  "The low-high ranges from the model alone were too narrow; they are widened using past forecast errors so that about 8 in 10 outcomes fall inside.",
+  "22 districts created after the 2011 census have no population figure in the source data; they show a harvest forecast where one exists but no household results.",
+  "Yield statistics have gaps and revisions; 64 of 753 districts have too little history to model and show no forecast.",
+  "The comparison model's predictions are the ones its authors published; we did not retrain it."
+ ],
+ "sources": [
+  {
+   "name": "DES / UPAG Area-Production-Yield",
+   "what": "District crop area, production and yield, 1997-2025",
+   "licence": "Government of India open data"
+  },
+  {
+   "name": "IMD gridded rainfall and temperature (0.25°)",
+   "what": "Seasonal rainfall anomaly, dry spells, onset, maximum temperature, 2000-2025",
+   "licence": "India Meteorological Department"
+  },
+  {
+   "name": "NOAA CPC Oceanic Niño Index",
+   "what": "ENSO phase by year",
+   "licence": "US Government public domain"
+  },
+  {
+   "name": "Census 2011 and national population projections",
+   "what": "Population, rural share, children under five",
+   "licence": "Government of India open data"
+  },
+  {
+   "name": "NFHS-4, NFHS-5, NFHS-6 district fact sheets",
+   "what": "Child stunting, underweight, wasting",
+   "licence": "Government of India open data"
+  },
+  {
+   "name": "PDS monthly offtake; FCI stock position",
+   "what": "Ration grain distributed; central pool stock",
+   "licence": "Government of India open data"
+  },
+  {
+   "name": "Agricultural Census; CGWB",
+   "what": "Farm size, irrigation, groundwater stress",
+   "licence": "Government of India open data"
+  },
+  {
+   "name": "AnnaDrishti (Team Sangam)",
+   "what": "The processed tables above were taken from this project's public repository; the target definition and 18 base features follow it so both models can be scored on identical rows",
+   "licence": "Code MIT; data under the licences above"
+  }
+ ]
+}

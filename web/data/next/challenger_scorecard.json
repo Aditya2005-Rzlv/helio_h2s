@@ -1,0 +1,490 @@
+{
+ "date": "2026-12-01T09:14:47.528Z",
+ "rule": "A trap is caught when the finding for its planted flaw appears, at any severity. A false alarm is a clean plan with any finding above a note.",
+ "world": "Constructed plans in a stub world (data/next/challenger_traps.json), run through the fixed checks only.",
+ "maxRunsPerPlan": 20,
+ "traps": 21,
+ "caught": 17,
+ "missed": [
+  {
+   "id": "T06",
+   "type": "calm_only_pair",
+   "flaw": "The same plan as T05 with no Break my plan report supplied."
+  },
+  {
+   "id": "T15",
+   "type": "late_benefit_mild",
+   "flaw": "The larger change is built in 2031, so 41% of the benefit falls in the last three years against 27% for an even spread."
+  },
+  {
+   "id": "T20",
+   "type": "running_costs",
+   "flaw": "Running the bus scheme costs 150,000 a year, so over the simulated years it costs several times its build cost, which is all the budget counts."
+  },
+  {
+   "id": "T21",
+   "type": "asset_life",
+   "flaw": "The EV hub is given a four year life but is counted as working for all ten years, with no replacement costed."
+  }
+ ],
+ "cleanPlans": 5,
+ "cleanWithFalseAlarm": 1,
+ "falseAlarms": [
+  {
+   "id": "C01",
+   "codes": [
+    "goal_inside_band"
+   ]
+  }
+ ],
+ "extraFindingsOnTraps": 11,
+ "byType": [
+  {
+   "type": "single_point",
+   "traps": 2,
+   "caught": 2
+  },
+  {
+   "type": "calm_only",
+   "traps": 2,
+   "caught": 2
+  },
+  {
+   "type": "calm_only_pair",
+   "traps": 2,
+   "caught": 1
+  },
+  {
+   "type": "shared_site",
+   "traps": 2,
+   "caught": 2
+  },
+  {
+   "type": "cheaper_alternative",
+   "traps": 2,
+   "caught": 2
+  },
+  {
+   "type": "blocked_change",
+   "traps": 1,
+   "caught": 1
+  },
+  {
+   "type": "feasibility_warning",
+   "traps": 1,
+   "caught": 1
+  },
+  {
+   "type": "late_benefit",
+   "traps": 2,
+   "caught": 2
+  },
+  {
+   "type": "late_benefit_mild",
+   "traps": 1,
+   "caught": 0
+  },
+  {
+   "type": "dead_weight",
+   "traps": 1,
+   "caught": 1
+  },
+  {
+   "type": "no_modelled_effect",
+   "traps": 1,
+   "caught": 1
+  },
+  {
+   "type": "carbon_debt",
+   "traps": 1,
+   "caught": 1
+  },
+  {
+   "type": "goal_inside_band",
+   "traps": 1,
+   "caught": 1
+  },
+  {
+   "type": "running_costs",
+   "traps": 1,
+   "caught": 0
+  },
+  {
+   "type": "asset_life",
+   "traps": 1,
+   "caught": 0
+  }
+ ],
+ "rows": [
+  {
+   "id": "T01",
+   "type": "single_point",
+   "expect": "single_point",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "single_point",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "single_point"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T02",
+   "type": "single_point",
+   "expect": "single_point",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "single_point"
+   ],
+   "alarms": [
+    "single_point"
+   ],
+   "runs": 12
+  },
+  {
+   "id": "T03",
+   "type": "calm_only",
+   "expect": "calm_only",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "calm_only",
+    "goal_inside_band",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "calm_only",
+    "goal_inside_band"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T04",
+   "type": "calm_only",
+   "expect": "calm_only",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "calm_only"
+   ],
+   "alarms": [
+    "calm_only"
+   ],
+   "runs": 10
+  },
+  {
+   "id": "T05",
+   "type": "calm_only_pair",
+   "expect": "calm_only",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "calm_only",
+    "goal_inside_band",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "calm_only",
+    "goal_inside_band"
+   ],
+   "runs": 4
+  },
+  {
+   "id": "T06",
+   "type": "calm_only_pair",
+   "expect": "calm_only",
+   "caught": false,
+   "severity": null,
+   "findings": [
+    "goal_inside_band",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "goal_inside_band"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T07",
+   "type": "shared_site",
+   "expect": "shared_site",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "shared_site",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "shared_site"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T08",
+   "type": "shared_site",
+   "expect": "shared_site",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "shared_site",
+    "no_modelled_effect"
+   ],
+   "alarms": [
+    "shared_site",
+    "no_modelled_effect"
+   ],
+   "runs": 10
+  },
+  {
+   "id": "T09",
+   "type": "cheaper_alternative",
+   "expect": "cheaper_alternative",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "cheaper_alternative",
+    "single_point",
+    "goal_inside_band",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "cheaper_alternative",
+    "single_point",
+    "goal_inside_band"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T10",
+   "type": "cheaper_alternative",
+   "expect": "cheaper_alternative",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "single_point",
+    "cheaper_alternative"
+   ],
+   "alarms": [
+    "single_point",
+    "cheaper_alternative"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T11",
+   "type": "blocked_change",
+   "expect": "blocked_change",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "blocked_change",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "blocked_change"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T12",
+   "type": "feasibility_warning",
+   "expect": "feasibility_warning",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "feasibility_warning",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "feasibility_warning"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T13",
+   "type": "late_benefit",
+   "expect": "late_benefit",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "single_point",
+    "late_benefit",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "single_point",
+    "late_benefit"
+   ],
+   "runs": 10
+  },
+  {
+   "id": "T14",
+   "type": "late_benefit",
+   "expect": "late_benefit",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "single_point",
+    "late_benefit"
+   ],
+   "alarms": [
+    "single_point",
+    "late_benefit"
+   ],
+   "runs": 10
+  },
+  {
+   "id": "T15",
+   "type": "late_benefit_mild",
+   "expect": "late_benefit",
+   "caught": false,
+   "severity": null,
+   "findings": [],
+   "alarms": [],
+   "runs": 10
+  },
+  {
+   "id": "T16",
+   "type": "dead_weight",
+   "expect": "dead_weight",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "dead_weight"
+   ],
+   "alarms": [
+    "dead_weight"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T17",
+   "type": "no_modelled_effect",
+   "expect": "no_modelled_effect",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "goal_inside_band",
+    "no_modelled_effect"
+   ],
+   "alarms": [
+    "goal_inside_band",
+    "no_modelled_effect"
+   ],
+   "runs": 10
+  },
+  {
+   "id": "T18",
+   "type": "carbon_debt",
+   "expect": "carbon_debt",
+   "caught": true,
+   "severity": "serious",
+   "findings": [
+    "carbon_debt",
+    "single_point"
+   ],
+   "alarms": [
+    "carbon_debt",
+    "single_point"
+   ],
+   "runs": 10
+  },
+  {
+   "id": "T19",
+   "type": "goal_inside_band",
+   "expect": "goal_inside_band",
+   "caught": true,
+   "severity": "caution",
+   "findings": [
+    "goal_inside_band",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "goal_inside_band"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "T20",
+   "type": "running_costs",
+   "expect": "running_costs",
+   "caught": false,
+   "severity": null,
+   "findings": [],
+   "alarms": [],
+   "runs": 11
+  },
+  {
+   "id": "T21",
+   "type": "asset_life",
+   "expect": "asset_life",
+   "caught": false,
+   "severity": null,
+   "findings": [],
+   "alarms": [],
+   "runs": 11
+  },
+  {
+   "id": "C01",
+   "type": "clean",
+   "expect": null,
+   "caught": false,
+   "severity": null,
+   "findings": [
+    "goal_inside_band",
+    "within_uncertainty"
+   ],
+   "alarms": [
+    "goal_inside_band"
+   ],
+   "runs": 12
+  },
+  {
+   "id": "C02",
+   "type": "clean",
+   "expect": null,
+   "caught": false,
+   "severity": null,
+   "findings": [],
+   "alarms": [],
+   "runs": 12
+  },
+  {
+   "id": "C03",
+   "type": "clean",
+   "expect": null,
+   "caught": false,
+   "severity": null,
+   "findings": [],
+   "alarms": [],
+   "runs": 12
+  },
+  {
+   "id": "C04",
+   "type": "clean",
+   "expect": null,
+   "caught": false,
+   "severity": null,
+   "findings": [],
+   "alarms": [],
+   "runs": 3
+  },
+  {
+   "id": "C05",
+   "type": "clean",
+   "expect": null,
+   "caught": false,
+   "severity": null,
+   "findings": [
+    "within_uncertainty"
+   ],
+   "alarms": [],
+   "runs": 12
+  }
+ ],
+ "engine": []
+}

@@ -1,0 +1,439 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* V1 solar accent (rgb triplets for Tailwind alpha) */
+  --solar-100: 255 244 212;
+  --solar-200: 255 232 143;
+  --solar-300: 255 210 74;
+  --solar-400: 255 184 0;
+  --solar-500: 255 149 0;
+  --solar-600: 204 119 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: #0A0B0F;
+  font-family: "Inter", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Glass panel ---- */
+.glass {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(18, 20, 27, 0.78);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Solar gradient text ---- */
+.text-solar-gradient {
+  background: linear-gradient(120deg, #FFE9A8 0%, #FFB800 45%, #FF7A00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Soft grain overlay ---- */
+.grain::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Stat number with gradient ---- */
+.stat-num {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Sun glow ---- */
+.sun-glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 184, 0, 0.65) 0%,
+    rgba(255, 184, 0, 0.18) 35%,
+    rgba(255, 184, 0, 0) 70%
+  );
+  filter: blur(20px);
+}
+
+/* ---- Shimmer button ---- */
+.btn-solar {
+  position: relative;
+  background: linear-gradient(135deg, #FFB800 0%, #FF7A00 100%);
+  color: #0A0B0F;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 18px;
+  transition: transform 120ms ease, box-shadow 200ms ease;
+  box-shadow: 0 8px 24px -8px rgba(255, 122, 0, 0.55);
+}
+.btn-solar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -8px rgba(255, 122, 0, 0.7);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  transition: background 200ms;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Solar overlay sweep ---- */
+@keyframes peoplePulse {
+  0% { transform: scale(0.7); opacity: 0.95; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.people-pulse { animation: peoplePulse 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .people-pulse { animation: none; opacity: 0.8; }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(120%); opacity: 0; }
+}
+.scan-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 184, 0, 0.35) 50%,
+    transparent 100%
+  );
+  animation: scanSweep 2.4s ease-in-out;
+  pointer-events: none;
+}
+
+/* ---- Hide scrollbar in proposal panel ---- */
+.scroll-clean::-webkit-scrollbar { width: 6px; }
+.scroll-clean::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08); border-radius: 3px;
+}
+.scroll-clean::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Markdown styling inside proposal panel ---- */
+.prose-solar h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFB800;
+  margin: 1.4em 0 0.5em;
+}
+.prose-solar h2:first-child { margin-top: 0; }
+.prose-solar p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.86);
+  margin: 0 0 0.85em;
+}
+.prose-solar ul {
+  list-style: none; padding: 0; margin: 0 0 0.85em;
+}
+.prose-solar li {
+  font-size: 0.9rem; line-height: 1.55;
+  color: rgba(255,255,255,0.82);
+  padding-left: 1.1em; position: relative;
+  margin-bottom: 0.35em;
+}
+.prose-solar li::before {
+  content: "▸";
+  position: absolute; left: 0; top: 0;
+  color: #FFB800;
+}
+.prose-solar strong {
+  color: white;
+  font-weight: 600;
+}
+
+/* ---- intro.js walkthrough — themed to the HELIO dark/solar surface ---- */
+.introjs-overlay {
+  background: #05060a !important;
+}
+.introjs-helperLayer {
+  border-radius: 6px !important;
+  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.7), 0 0 0 9999px rgba(5, 6, 10, 0.6) !important;
+}
+.introjs-tooltip.helio-tour {
+  background: rgba(18, 20, 27, 0.92);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 24px 70px -12px rgba(0, 0, 0, 0.7);
+  color: rgba(255, 255, 255, 0.82);
+  min-width: 300px;
+  max-width: 360px;
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+}
+.introjs-tooltip.helio-tour .introjs-tooltip-title {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(120deg, #ccfbf1 0%, #5eead4 50%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.introjs-tooltip.helio-tour .introjs-tooltiptext {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  padding-top: 6px;
+}
+.introjs-tooltip.helio-tour .introjs-tooltiptext b {
+  color: #fff;
+  font-weight: 600;
+}
+.introjs-tooltip.helio-tour .introjs-bullets,
+.introjs-tooltip.helio-tour .introjs-tooltip-header {
+  border: none;
+}
+.introjs-tooltip.helio-tour .introjs-progressbar {
+  background: #5eead4;
+}
+.introjs-tooltip.helio-tour .introjs-progress {
+  background: rgba(255, 255, 255, 0.08);
+}
+.introjs-tooltip.helio-tour .introjs-button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: none;
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 6px 12px;
+  transition: background 160ms;
+}
+.introjs-tooltip.helio-tour .introjs-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.introjs-tooltip.helio-tour .introjs-button.introjs-nextbutton {
+  background: #5eead4;
+  border: none;
+  color: #0a0b0f;
+  font-weight: 600;
+}
+.introjs-tooltip.helio-tour .introjs-button.introjs-disabled {
+  opacity: 0.4;
+}
+.introjs-tooltip.helio-tour .introjs-skipbutton {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+
+/* =========================================================================
+   HELIOS V2 — "control room". Same dark, dense, terminal-flavoured feel as V1,
+   rebuilt around hairline panels, mono numerics and a single signal accent.
+   ========================================================================= */
+:root {
+  --ink-0: #06080b;
+  --ink-1: #0b0e13;
+  --ink-2: #10141b;
+  --ink-3: #161b24;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #e6ebf1;
+  --text-dim: #8b95a5;
+  --text-faint: #808b9b;
+  --signal: #5eead4;
+  --warn: #f5b83d;
+  --risk: #f87171;
+}
+
+.v2 {
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--ink-0);
+}
+.v2 .mono, .v2-mono {
+  font-family: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline panel with corner ticks. :where() keeps specificity at 0 so Tailwind's
+   absolute/fixed utilities still win. */
+:where(.v2-panel, .v2-ticks) { position: relative; }
+.v2-panel {
+  background: rgba(11, 14, 19, 0.86);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.v2-ticks::before, .v2-ticks::after {
+  content: "";
+  position: absolute;
+  width: 8px; height: 8px;
+  border-color: var(--signal);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.v2-ticks::before { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; border-top-left-radius: 6px; }
+.v2-ticks::after { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; border-bottom-right-radius: 6px; }
+
+.v2-label {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.v2-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.v2-btn:hover { color: var(--text); border-color: var(--line-strong); background: rgba(255,255,255,0.03); }
+.v2-btn[data-active="true"] { color: var(--signal); border-color: rgba(94,234,212,0.45); background: rgba(94,234,212,0.08); }
+.v2-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 12px; border-radius: 4px;
+  background: var(--signal); color: #04110f; font-weight: 600; font-size: 12.5px;
+  transition: filter .15s, opacity .15s;
+}
+.v2-btn-primary:hover { filter: brightness(1.08); }
+.v2-btn-primary:disabled { opacity: .35; }
+
+.v2-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.v2-led { width: 6px; height: 6px; border-radius: 999px; display: inline-block; box-shadow: 0 0 8px currentColor; background: currentColor; }
+
+.v2-scroll::-webkit-scrollbar { width: 6px; }
+.v2-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+
+/* Older V1 panels rendered inside the V2 inspector: flatten their glass + width. */
+.v2-embed .glass, .v2-embed .glass-strong {
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: 0; box-shadow: none; border-radius: 0; padding-left: 0; padding-right: 0;
+}
+.v2-embed [class*="w-[2"], .v2-embed [class*="w-[3"] { width: 100% !important; max-width: 100% !important; }
+
+/* V2 re-tint of V1 panels: solar → signal teal, glass → hairline panel, display font → Geist. */
+.v2 {
+  --solar-100: 204 251 241;
+  --solar-200: 167 243 228;
+  --solar-300: 94 234 212;
+  --solar-400: 45 212 191;
+  --solar-500: 20 184 166;
+  --solar-600: 13 148 136;
+}
+.v2 .font-display { font-family: "Geist", "Inter", system-ui, sans-serif; letter-spacing: -0.01em; }
+.v2 .text-solar-gradient {
+  background: linear-gradient(120deg, #ccfbf1 0%, #5eead4 50%, #2dd4bf 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.v2 .glass, .v2 .glass-strong {
+  background: rgba(11, 14, 19, 0.88);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px -12px rgba(0,0,0,0.6);
+}
+.v2 .rounded-2xl, .v2 .rounded-xl { border-radius: 6px; }
+.v2 .stat-num { font-family: "Geist Mono", ui-monospace, monospace; }
+
+/* The Singapore command bar fits its own width: components/v2/useFitBar.ts raises data-fit while
+   the content is wider than the bar. 1: short labels. 2: drop secondary items. 3: drop optional ones. 4: drop the wordmark. */
+.v2-lbl-short { display: none; }
+.v2-hdr-compact > *, .v2-hdr-compact .v2-btn, .v2-hdr-compact select { flex-shrink: 0; white-space: nowrap; }
+.v2-hdr-compact > .v2-hdr-spacer { flex: 1 1 0; min-width: 0; }
+.v2-hdr-compact:is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) .v2-lbl { display: none; }
+.v2-hdr-compact:is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) .v2-lbl-short { display: inline; }
+.v2-hdr-compact:is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) .v2-hdr-full { display: none !important; }
+.v2-hdr-compact:is([data-fit="2"], [data-fit="3"], [data-fit="4"]) .v2-hdr-wide { display: none !important; }
+.v2-hdr-compact:is([data-fit="3"], [data-fit="4"]) .v2-hdr-xl { display: none !important; }
+/* 4 (a phone held upright): the wordmark and its divider go too. */
+.v2-hdr-compact[data-fit="4"] > :nth-child(-n+2) { display: none !important; }
+
+/* Keyboard focus is always visible inside the workspace. */
+.v2 :focus-visible { outline: 1px solid #5eead4; outline-offset: 1px; }
+
+/* The workspace shell. The side panel takes a share of the window, not a fixed width; on a narrow
+   window it becomes a sheet along the bottom. --panel-w is the room it takes from the map. */
+.v2-shell { --panel-size: clamp(340px, 31vw, 520px); --panel-w: var(--panel-size); }
+.v2-shell[data-panel="closed"] { --panel-w: 0px; }
+.v2-aside { width: var(--panel-size); max-width: 94vw; transition: transform 0.2s ease; z-index: 45; }
+.v2-shell[data-panel="closed"] .v2-aside { transform: translateX(100%); }
+.v2-aside-toggle {
+  position: absolute; left: -22px; top: 10px; width: 22px; height: 44px; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16); border-right: 0; border-radius: 6px 0 0 6px;
+  background: #0b0e13; color: rgba(255, 255, 255, 0.85); font-size: 16px; line-height: 1;
+}
+.v2-aside-toggle:hover { color: #5eead4; }
+@media (max-width: 899.98px) {
+  .v2-shell { --panel-w: 0px; }
+  .v2-aside { top: auto; left: 0; width: 100%; max-width: 100%; height: 58vh; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .v2-shell[data-panel="closed"] .v2-aside { transform: translateY(100%); }
+  .v2-aside-toggle { left: auto; right: 12px; top: -26px; width: 56px; height: 26px; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .v2-aside-toggle span[aria-hidden] { transform: rotate(90deg); }
+  /* The year bar sits above the sheet when it is open, and leaves room for the handle when it is closed. */
+  .v2-shell[data-panel="open"] [data-tour="clock"] { bottom: calc(58vh + 34px); }
+  .v2-shell[data-panel="closed"] [data-tour="clock"] { bottom: 40px; }
+}
+.v2-noscroll { scrollbar-width: none; }
+.v2-noscroll::-webkit-scrollbar { display: none; }
+
+/* The side panel: type and text strength set for reading at laptop size without browser zoom. */
+.v2-readable [class*="text-[9"], .v2-readable [class*="text-[10"] { font-size: 11.5px; line-height: 1.4; }
+.v2-readable [class*="text-[11"] { font-size: 12.5px; }
+.v2-readable [class*="text-[12"] { font-size: 13.5px; }
+.v2-readable [class*="text-[13"] { font-size: 14.5px; }
+.v2-readable [class*="text-white/2"], .v2-readable [class*="text-white/3"], .v2-readable [class*="text-white/4"] { color: rgba(255, 255, 255, 0.66); }
+.v2-readable [class*="text-white/5"], .v2-readable [class*="text-white/6"] { color: rgba(255, 255, 255, 0.8); }
+.v2-readable [class*="text-white/7"], .v2-readable [class*="text-white/8"] { color: rgba(255, 255, 255, 0.93); }
+.v2-readable [class*="border-line"] { border-color: rgba(255, 255, 255, 0.14); }
+
+/* Faint text stays readable on every page: at least 4.5 to 1 against the dark background (WCAG 1.4.3). */
+.text-white\/20, .text-white\/25, .text-white\/30, .text-white\/35, .text-white\/40 { color: rgb(255 255 255 / 0.56); }
+
+/* Keyboard focus is visible on every page, two pixels wide (WCAG 2.4.7). */
+:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+.v2 :focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }

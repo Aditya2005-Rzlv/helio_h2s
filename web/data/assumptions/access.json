@@ -1,0 +1,63 @@
+{
+  "_note": "Parameters of the access model (lib/compass/world/access.ts): how long it takes residents to reach a bus stop or a rail station, in minutes weighted the way travellers weigh them. Values labelled 'assumed' are planning values awaiting a reviewed source; none has been fitted.",
+  "walk_weight": {
+    "value": 1.31,
+    "label": "literature-derived",
+    "source": "Walk to rail in ride-minute equivalents: 22.83 / 17.39 cents per minute, Singapore stated-choice study for the Land Transport Authority, 2015 data (Hess, Murphy, Le and Leong 2017, Table 12)."
+  },
+  "wait_weight": {
+    "value": 1.41,
+    "label": "literature-derived",
+    "source": "Wait for a bus: 15.06 / 10.67 cents per minute (Hess et al. 2017, Table 12)."
+  },
+  "detour_factor": {
+    "value": 1.3,
+    "label": "assumed",
+    "source": "Ratio of walking-path length to straight-line distance on a street grid."
+  },
+  "transfer_penalty_min": {
+    "value": 3.9,
+    "label": "literature-derived",
+    "source": "A change of vehicle: 68.16 cents / 17.39 cents per minute for rail (Hess et al. 2017, Table 12)."
+  },
+  "cell_size_m": {
+    "value": 100,
+    "label": "assumed",
+    "source": "Grid on which residents are grouped; a modelling resolution, not a behavioural value."
+  },
+  "resident_placement": {
+    "label": "assumed",
+    "source": "Public-housing residents (the census share for the area) are spread over the blocks marked as public housing, and everyone else over the other buildings, in proportion to footprint area x height. Use of the other buildings is not in the data, so offices and shops also receive private-housing residents. Jobs are spread over the buildings that are not public housing."
+  },
+  "walk_weight_bus": {
+    "value": 1.5,
+    "label": "literature-derived",
+    "source": "Walk to a bus stop: 15.96 / 10.67 cents per minute (Hess et al. 2017, Table 12)."
+  },
+  "walk_choice": {
+    "constant": 4.704,
+    "per_metre": -0.0049,
+    "label": "literature-derived",
+    "source": "Binary logit of walking against a feeder service for Singapore MRT users, 646 observations (Wibowo and Olszewski 2005, Table 3). Constant 4.1712 plus half the male term (1.0663); crossings, steps and traffic conflicts set to zero because they are not mapped."
+  },
+  "trips_per_commuter": {
+    "value": 2,
+    "label": "assumed",
+    "source": "One trip to work or school and one back each weekday. Other trips by the same residents are not counted."
+  },
+  "shelter_factor": {
+    "value": 1.6,
+    "label": "literature-derived, provisional",
+    "source": "People accept a walk about 1.6 to 1.77 times longer under shade (Bangkok stated-preference study, read from its abstract only). The lower figure is used: a sheltered stretch of a walk is weighted 1/1.6 of an open one. To be replaced when a measured value for covered walkways is available."
+  },
+  "shelter_reach_m": {
+    "value": 75,
+    "label": "assumed",
+    "source": "A straight walk to a stop or station counts as sheltered where it passes within this distance of the sheltered line; walking paths are not mapped."
+  },
+  "shelter_full_cover": {
+    "value": 0.5,
+    "label": "assumed",
+    "source": "A line whose shade or rain cover is at least this much counts as fully sheltered; less counts in proportion."
+  }
+}

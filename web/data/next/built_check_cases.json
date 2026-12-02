@@ -1,0 +1,16 @@
+{
+  "readme": "Labelled test set for the 'Was it built?' photo check. These entries are PLACEHOLDERS: no photos ship with the repo. The team must add real site photos (taken by the team or with permission) under data/next/built_check_photos/ using the file names below, and correct expectedVerdict to what a person standing at the site would say. Then run: GEMINI_API_KEY=... npx tsx scripts/eval-built-check.ts",
+  "cases": [
+    { "id": "trees-built", "file": "trees-built.jpg", "kind": "trees", "expectedVerdict": "built", "note": "PLACEHOLDER. Daylight photo looking along a footpath with an established row of trees on one side." },
+    { "id": "trees-missing", "file": "trees-missing.jpg", "kind": "trees", "expectedVerdict": "not_visible", "note": "PLACEHOLDER. Daylight photo of an open footpath or road verge with no trees or planting." },
+    { "id": "solar-built", "file": "solar-built.jpg", "kind": "solar", "expectedVerdict": "built", "note": "PLACEHOLDER. Car park canopy or low roof with the solar panel surface clearly visible." },
+    { "id": "solar-missing", "file": "solar-missing.jpg", "kind": "solar", "expectedVerdict": "not_visible", "note": "PLACEHOLDER. Bare flat roof or open-air car park with no panels." },
+    { "id": "walkway-built", "file": "walkway-built.jpg", "kind": "covered_walkway", "expectedVerdict": "built", "note": "PLACEHOLDER. Finished roofed walkway, photographed from one end." },
+    { "id": "walkway-under-construction", "file": "walkway-under-construction.jpg", "kind": "covered_walkway", "expectedVerdict": "partly_built", "note": "PLACEHOLDER. Walkway posts or frame up, roof incomplete, hoarding or barriers visible." },
+    { "id": "ev-built", "file": "ev-built.jpg", "kind": "ev_charging", "expectedVerdict": "built", "note": "PLACEHOLDER. Charging pedestals with marked EV bays." },
+    { "id": "cycle-missing", "file": "cycle-missing.jpg", "kind": "cycle_lane", "expectedVerdict": "not_visible", "note": "PLACEHOLDER. Ordinary road and footpath with no cycle lane markings." },
+    { "id": "bus-stop-built", "file": "bus-stop-built.jpg", "kind": "bus_stop", "expectedVerdict": "built", "note": "PLACEHOLDER. Bus stop shelter with its pole or sign in view." },
+    { "id": "night-photo", "file": "night-photo.jpg", "kind": "trees", "expectedVerdict": "cannot_judge", "note": "PLACEHOLDER. Very dark night photo of a street; a correct check refuses to judge." },
+    { "id": "indoor-photo", "file": "indoor-photo.jpg", "kind": "solar", "expectedVerdict": "cannot_judge", "note": "PLACEHOLDER. Photo taken inside an office or of a document; not a site photo." }
+  ]
+}

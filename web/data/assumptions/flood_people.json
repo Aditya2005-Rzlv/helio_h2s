@@ -1,0 +1,49 @@
+{
+  "_note": "How people in a flooded block respond to a warning and to the water itself. The share of warned people who leave comes from a household survey; the other numbers are assumed. They set the shape of the response (more lead time, more people out before the water) and should be replaced when a local survey is available.",
+  "response": {
+    "max_share_leaving_when_warned": 0.49,
+    "lead_time_scale_hours": 8,
+    "_label": "Most who leave when warned: measured, 40% of households evacuated where 82% were warned (Mondal 2021, 377 floodplain households in Bangladesh). The lead-time scale is assumed. Of people a warning reaches, the share out before the water is max x (1 - exp(-lead / scale)): 0.31 of them with about 8 hours, 0.47 with 24 hours."
+  },
+  "channels": {
+    "none": {
+      "label": "No official warning",
+      "reach": 0
+    },
+    "broadcast": {
+      "label": "Sirens, radio and social media",
+      "reach": 0.5
+    },
+    "phone": {
+      "label": "Phone alert to every handset",
+      "reach": 0.75
+    },
+    "door": {
+      "label": "Phone alert plus door-to-door",
+      "reach": 0.9
+    },
+    "_label": "assumed reach of each channel (share of residents who get and understand the warning)"
+  },
+  "self_evacuation": {
+    "max_share_wading_out": {
+      "Thailand": 0.1,
+      "India": 1.0,
+      "DEFAULT": 0.5
+    },
+    "time_scale_hours": 6,
+    "_label": "Only people with no floor above the water walk out through it. How many of them do differs by country and is set from one flood each: Hat Yai 2025 for Thailand (most people stayed and asked for help) and the Periyar flood of 2018 for India (most people left for relief camps). Elsewhere the middle value is assumed. Once water is at the door (0.3 m), they leave on foot while it stays shallow enough."
+  },
+  "upper_floor_share": {
+    "Thailand": 0.55,
+    "India": 0.4,
+    "DEFAULT": 0.5,
+    "_label": "assumed share of people in a block with a floor above 1 m of water to wait on"
+  },
+  "people_per_boat_trip": 8,
+  "share_of_evacuees_using_public_shelter": {
+    "Thailand": 0.25,
+    "India": 0.93,
+    "DEFAULT": 0.5
+  },
+  "_capacity_label": "Boat capacity is assumed. The share of people out of their homes who use a public shelter is set from one flood each (Hat Yai 2025: 10,600 in shelters; Periyar 2018: 361,695 in relief camps; data/backtests/observed.json), so those two figures no longer test the model. Elsewhere the middle value is assumed."
+}

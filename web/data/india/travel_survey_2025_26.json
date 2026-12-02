@@ -1,0 +1,2758 @@
+{
+ "_source": "Derived from the unit-level records of the National Household Travel Survey 2025-26 (NSS 80th round), Ministry of Statistics and Programme Implementation, Government of India. Urban sector only. Weighted with the survey multipliers. Aggregates only; no household records are kept here.",
+ "_method": "Mode shares count each usual trip to work or education once and each other trip recorded for the reference day once. Distances, door-to-door times and costs come from the trips that record them (trips to a workplace that is not fixed, and trips for other purposes). Car includes taxis and app cabs; auto is auto-rickshaws and e-rickshaws; rail is metro, suburban rail, monorail and tram; cycle includes cycle rickshaws. A city is the urban part of its district, and Delhi is the urban part of the whole territory. Usual trips to work and education record their duration but not their distance; in trip_km_all their distance is estimated as the median distance of urban trips by the same mode that took about as long.",
+ "_check": {
+  "what": "Urban workers aged 15 and over by main mode to work, percent: this file's reading of the records against the published factsheet.",
+  "from_records": {
+   "walk": 13.3,
+   "cycle": 5.9,
+   "two_wheeler": 52.0,
+   "car": 5.6,
+   "auto": 8.6,
+   "bus": 9.0,
+   "metro_rail": 4.9
+  },
+  "factsheet": {
+   "walk": 13.5,
+   "cycle": 5.8,
+   "two_wheeler": 52.3,
+   "car": 5.7,
+   "auto": 8.8,
+   "bus": 9.2,
+   "metro_rail": 5.0
+  }
+ },
+ "cities": {
+  "delhi-ncr": {
+   "name": "Delhi",
+   "sample": {
+    "households": 6904,
+    "trips_to_work": 5474,
+    "trips_to_education": 3086,
+    "other_trips": 3024,
+    "trips_with_distance": 3286
+   },
+   "mode_share": {
+    "car": 0.0726,
+    "motorcycle": 0.2612,
+    "auto": 0.2204,
+    "bus": 0.0979,
+    "rail": 0.0874,
+    "walk": 0.2156,
+    "cycle": 0.045
+   },
+   "mode_share_work": {
+    "car": 0.1009,
+    "motorcycle": 0.4213,
+    "auto": 0.1589,
+    "bus": 0.0689,
+    "rail": 0.1424,
+    "walk": 0.0719,
+    "cycle": 0.0358
+   },
+   "mode_share_education": {
+    "car": 0.0145,
+    "motorcycle": 0.0538,
+    "auto": 0.1548,
+    "bus": 0.224,
+    "rail": 0.0462,
+    "walk": 0.4359,
+    "cycle": 0.0709
+   },
+   "mode_share_other": {
+    "car": 0.0824,
+    "motorcycle": 0.1933,
+    "auto": 0.3958,
+    "bus": 0.0195,
+    "rail": 0.0332,
+    "walk": 0.2415,
+    "cycle": 0.0344
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.229,
+     0.565,
+     0.096,
+     0.043,
+     0.067
+    ],
+    "median": 2.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.219,
+     0.324,
+     0.2,
+     0.062,
+     0.195
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 753,
+     "share": {
+      "car": 0.015,
+      "motorcycle": 0.091,
+      "auto": 0.127,
+      "bus": 0.0,
+      "rail": 0.0,
+      "walk": 0.729,
+      "cycle": 0.037
+     }
+    },
+    {
+     "km": 3,
+     "n": 1842,
+     "share": {
+      "car": 0.058,
+      "motorcycle": 0.217,
+      "auto": 0.556,
+      "bus": 0.009,
+      "rail": 0.002,
+      "walk": 0.109,
+      "cycle": 0.049
+     }
+    },
+    {
+     "km": 6,
+     "n": 313,
+     "share": {
+      "car": 0.19,
+      "motorcycle": 0.266,
+      "auto": 0.386,
+      "bus": 0.041,
+      "rail": 0.056,
+      "walk": 0.048,
+      "cycle": 0.013
+     }
+    },
+    {
+     "km": 10,
+     "n": 153,
+     "share": {
+      "car": 0.325,
+      "motorcycle": 0.339,
+      "auto": 0.148,
+      "bus": 0.08,
+      "rail": 0.101,
+      "walk": 0.006,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 225,
+     "share": {
+      "car": 0.208,
+      "motorcycle": 0.258,
+      "auto": 0.08,
+      "bus": 0.113,
+      "rail": 0.335,
+      "walk": 0.005,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.0824,
+    "motorcycle": 0.2008,
+    "auto": 0.3922,
+    "bus": 0.02,
+    "rail": 0.0333,
+    "walk": 0.2337,
+    "cycle": 0.0375
+   },
+   "door_to_door": {
+    "car": {
+     "n": 279,
+     "km_median": 5.0,
+     "minutes_median": 30.0,
+     "kmh_median": 12.0
+    },
+    "motorcycle": {
+     "n": 697,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 12.0
+    },
+    "auto": {
+     "n": 1254,
+     "km_median": 3.0,
+     "minutes_median": 20.0,
+     "kmh_median": 8.0
+    },
+    "bus": {
+     "n": 75,
+     "km_median": 10.0,
+     "minutes_median": 50.0,
+     "kmh_median": 12.0
+    },
+    "rail": {
+     "n": 109,
+     "km_median": 15.0,
+     "minutes_median": 60.0,
+     "kmh_median": 16.5
+    },
+    "walk": {
+     "n": 737,
+     "km_median": 1.0,
+     "minutes_median": 15.0,
+     "kmh_median": 4.0
+    },
+    "cycle": {
+     "n": 135,
+     "km_median": 2.0,
+     "minutes_median": 15.0,
+     "kmh_median": 8.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 263,
+     "fixed_inr": 71.5,
+     "per_km_inr": 12.96,
+     "median_inr": 100.0
+    },
+    "motorcycle": {
+     "n": 675,
+     "fixed_inr": 0.0,
+     "per_km_inr": 12.05,
+     "median_inr": 20.0
+    },
+    "auto": {
+     "n": 1253,
+     "fixed_inr": 5.6,
+     "per_km_inr": 8.47,
+     "median_inr": 20.0
+    },
+    "bus": {
+     "n": 69,
+     "fixed_inr": 3.0,
+     "per_km_inr": 2.85,
+     "median_inr": 25.0
+    },
+    "rail": {
+     "n": 104,
+     "fixed_inr": 35.6,
+     "per_km_inr": 3.2,
+     "median_inr": 60.0
+    }
+   },
+   "households_owning": {
+    "car": 0.166,
+    "motorcycle": 0.594,
+    "bicycle": 0.127
+   },
+   "minutes_to_work_mean": 34.8
+  },
+  "mumbai": {
+   "name": "Mumbai",
+   "sample": {
+    "households": 4577,
+    "trips_to_work": 4458,
+    "trips_to_education": 2372,
+    "other_trips": 1645,
+    "trips_with_distance": 1725
+   },
+   "mode_share": {
+    "car": 0.0751,
+    "motorcycle": 0.1623,
+    "auto": 0.1389,
+    "bus": 0.1605,
+    "rail": 0.2668,
+    "walk": 0.1897,
+    "cycle": 0.0067
+   },
+   "mode_share_work": {
+    "car": 0.0925,
+    "motorcycle": 0.2536,
+    "auto": 0.0555,
+    "bus": 0.1043,
+    "rail": 0.3784,
+    "walk": 0.107,
+    "cycle": 0.0086
+   },
+   "mode_share_education": {
+    "car": 0.0224,
+    "motorcycle": 0.0423,
+    "auto": 0.1342,
+    "bus": 0.3281,
+    "rail": 0.159,
+    "walk": 0.3086,
+    "cycle": 0.0053
+   },
+   "mode_share_other": {
+    "car": 0.1039,
+    "motorcycle": 0.0847,
+    "auto": 0.376,
+    "bus": 0.0714,
+    "rail": 0.1152,
+    "walk": 0.2451,
+    "cycle": 0.0037
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.24,
+     0.402,
+     0.203,
+     0.066,
+     0.089
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.181,
+     0.206,
+     0.248,
+     0.147,
+     0.218
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 424,
+     "share": {
+      "car": 0.011,
+      "motorcycle": 0.02,
+      "auto": 0.153,
+      "bus": 0.0,
+      "rail": 0.0,
+      "walk": 0.814,
+      "cycle": 0.002
+     }
+    },
+    {
+     "km": 3,
+     "n": 690,
+     "share": {
+      "car": 0.106,
+      "motorcycle": 0.107,
+      "auto": 0.573,
+      "bus": 0.077,
+      "rail": 0.02,
+      "walk": 0.102,
+      "cycle": 0.015
+     }
+    },
+    {
+     "km": 6,
+     "n": 350,
+     "share": {
+      "car": 0.159,
+      "motorcycle": 0.092,
+      "auto": 0.447,
+      "bus": 0.138,
+      "rail": 0.164,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 10,
+     "n": 105,
+     "share": {
+      "car": 0.118,
+      "motorcycle": 0.207,
+      "auto": 0.032,
+      "bus": 0.274,
+      "rail": 0.362,
+      "walk": 0.008,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 156,
+     "share": {
+      "car": 0.175,
+      "motorcycle": 0.133,
+      "auto": 0.033,
+      "bus": 0.009,
+      "rail": 0.642,
+      "walk": 0.0,
+      "cycle": 0.008
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.1007,
+    "motorcycle": 0.0922,
+    "auto": 0.3625,
+    "bus": 0.078,
+    "rail": 0.1223,
+    "walk": 0.2371,
+    "cycle": 0.0073
+   },
+   "door_to_door": {
+    "car": {
+     "n": 180,
+     "km_median": 5.0,
+     "minutes_median": 28.0,
+     "kmh_median": 10.0
+    },
+    "motorcycle": {
+     "n": 158,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "auto": {
+     "n": 637,
+     "km_median": 3.0,
+     "minutes_median": 25.0,
+     "kmh_median": 8.0
+    },
+    "bus": {
+     "n": 134,
+     "km_median": 5.0,
+     "minutes_median": 30.0,
+     "kmh_median": 10.7
+    },
+    "rail": {
+     "n": 195,
+     "km_median": 13.0,
+     "minutes_median": 40.0,
+     "kmh_median": 18.0
+    },
+    "walk": {
+     "n": 413,
+     "km_median": 1.0,
+     "minutes_median": 15.0,
+     "kmh_median": 4.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 165,
+     "fixed_inr": 6.3,
+     "per_km_inr": 17.85,
+     "median_inr": 80.0
+    },
+    "motorcycle": {
+     "n": 149,
+     "fixed_inr": 18.7,
+     "per_km_inr": 11.87,
+     "median_inr": 60.0
+    },
+    "auto": {
+     "n": 637,
+     "fixed_inr": 30.0,
+     "per_km_inr": 9.05,
+     "median_inr": 60.0
+    },
+    "bus": {
+     "n": 132,
+     "fixed_inr": 13.9,
+     "per_km_inr": 5.2,
+     "median_inr": 40.0
+    },
+    "rail": {
+     "n": 180,
+     "fixed_inr": 32.1,
+     "per_km_inr": 1.78,
+     "median_inr": 50.0
+    }
+   },
+   "households_owning": {
+    "car": 0.119,
+    "motorcycle": 0.403,
+    "bicycle": 0.066
+   },
+   "minutes_to_work_mean": 33.9
+  },
+  "bengaluru": {
+   "name": "Bengaluru",
+   "sample": {
+    "households": 3500,
+    "trips_to_work": 3093,
+    "trips_to_education": 1131,
+    "other_trips": 1738,
+    "trips_with_distance": 1886
+   },
+   "mode_share": {
+    "car": 0.0576,
+    "motorcycle": 0.3693,
+    "auto": 0.0886,
+    "bus": 0.231,
+    "rail": 0.017,
+    "walk": 0.22,
+    "cycle": 0.0165
+   },
+   "mode_share_work": {
+    "car": 0.0662,
+    "motorcycle": 0.5044,
+    "auto": 0.0196,
+    "bus": 0.1877,
+    "rail": 0.02,
+    "walk": 0.188,
+    "cycle": 0.0141
+   },
+   "mode_share_education": {
+    "car": 0.0009,
+    "motorcycle": 0.1195,
+    "auto": 0.0291,
+    "bus": 0.5102,
+    "rail": 0.0152,
+    "walk": 0.2967,
+    "cycle": 0.0284
+   },
+   "mode_share_other": {
+    "car": 0.0764,
+    "motorcycle": 0.2971,
+    "auto": 0.2327,
+    "bus": 0.14,
+    "rail": 0.0133,
+    "walk": 0.227,
+    "cycle": 0.0135
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.187,
+     0.483,
+     0.164,
+     0.077,
+     0.089
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.187,
+     0.326,
+     0.234,
+     0.093,
+     0.16
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 407,
+     "share": {
+      "car": 0.004,
+      "motorcycle": 0.052,
+      "auto": 0.024,
+      "bus": 0.027,
+      "rail": 0.0,
+      "walk": 0.884,
+      "cycle": 0.01
+     }
+    },
+    {
+     "km": 3,
+     "n": 929,
+     "share": {
+      "car": 0.032,
+      "motorcycle": 0.332,
+      "auto": 0.341,
+      "bus": 0.146,
+      "rail": 0.011,
+      "walk": 0.119,
+      "cycle": 0.019
+     }
+    },
+    {
+     "km": 6,
+     "n": 257,
+     "share": {
+      "car": 0.178,
+      "motorcycle": 0.334,
+      "auto": 0.296,
+      "bus": 0.18,
+      "rail": 0.003,
+      "walk": 0.0,
+      "cycle": 0.01
+     }
+    },
+    {
+     "km": 10,
+     "n": 130,
+     "share": {
+      "car": 0.256,
+      "motorcycle": 0.443,
+      "auto": 0.112,
+      "bus": 0.168,
+      "rail": 0.016,
+      "walk": 0.0,
+      "cycle": 0.005
+     }
+    },
+    {
+     "km": 18,
+     "n": 163,
+     "share": {
+      "car": 0.224,
+      "motorcycle": 0.456,
+      "auto": 0.055,
+      "bus": 0.201,
+      "rail": 0.06,
+      "walk": 0.004,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.0847,
+    "motorcycle": 0.2995,
+    "auto": 0.2313,
+    "bus": 0.1357,
+    "rail": 0.0124,
+    "walk": 0.2235,
+    "cycle": 0.013
+   },
+   "door_to_door": {
+    "car": {
+     "n": 139,
+     "km_median": 8.0,
+     "minutes_median": 30.0,
+     "kmh_median": 17.0
+    },
+    "motorcycle": {
+     "n": 585,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 13.5
+    },
+    "auto": {
+     "n": 393,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 249,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "walk": {
+     "n": 480,
+     "km_median": 1.0,
+     "minutes_median": 20.0,
+     "kmh_median": 3.4
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 120,
+     "fixed_inr": 53.5,
+     "per_km_inr": 10.02,
+     "median_inr": 95.0
+    },
+    "motorcycle": {
+     "n": 512,
+     "fixed_inr": 16.2,
+     "per_km_inr": 2.84,
+     "median_inr": 25.0
+    },
+    "auto": {
+     "n": 391,
+     "fixed_inr": 30.0,
+     "per_km_inr": 6.89,
+     "median_inr": 40.0
+    },
+    "bus": {
+     "n": 86,
+     "fixed_inr": 25.9,
+     "per_km_inr": 1.56,
+     "median_inr": 20.0
+    }
+   },
+   "households_owning": {
+    "car": 0.148,
+    "motorcycle": 0.654,
+    "bicycle": 0.051
+   },
+   "minutes_to_work_mean": 28.4
+  },
+  "chennai": {
+   "name": "Chennai",
+   "sample": {
+    "households": 2560,
+    "trips_to_work": 2471,
+    "trips_to_education": 884,
+    "other_trips": 2714,
+    "trips_with_distance": 2821
+   },
+   "mode_share": {
+    "car": 0.0456,
+    "motorcycle": 0.5091,
+    "auto": 0.068,
+    "bus": 0.1815,
+    "rail": 0.02,
+    "walk": 0.1192,
+    "cycle": 0.0567
+   },
+   "mode_share_work": {
+    "car": 0.0431,
+    "motorcycle": 0.6684,
+    "auto": 0.0151,
+    "bus": 0.1444,
+    "rail": 0.0314,
+    "walk": 0.0727,
+    "cycle": 0.025
+   },
+   "mode_share_education": {
+    "car": 0.012,
+    "motorcycle": 0.1648,
+    "auto": 0.1252,
+    "bus": 0.3397,
+    "rail": 0.0194,
+    "walk": 0.1959,
+    "cycle": 0.143
+   },
+   "mode_share_other": {
+    "car": 0.059,
+    "motorcycle": 0.4815,
+    "auto": 0.0961,
+    "bus": 0.162,
+    "rail": 0.0099,
+    "walk": 0.1351,
+    "cycle": 0.0563
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.157,
+     0.477,
+     0.223,
+     0.081,
+     0.061
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.133,
+     0.378,
+     0.274,
+     0.086,
+     0.129
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 460,
+     "share": {
+      "car": 0.02,
+      "motorcycle": 0.243,
+      "auto": 0.008,
+      "bus": 0.011,
+      "rail": 0.0,
+      "walk": 0.612,
+      "cycle": 0.105
+     }
+    },
+    {
+     "km": 3,
+     "n": 1330,
+     "share": {
+      "car": 0.028,
+      "motorcycle": 0.59,
+      "auto": 0.119,
+      "bus": 0.11,
+      "rail": 0.0,
+      "walk": 0.07,
+      "cycle": 0.083
+     }
+    },
+    {
+     "km": 6,
+     "n": 629,
+     "share": {
+      "car": 0.082,
+      "motorcycle": 0.526,
+      "auto": 0.115,
+      "bus": 0.271,
+      "rail": 0.003,
+      "walk": 0.0,
+      "cycle": 0.002
+     }
+    },
+    {
+     "km": 10,
+     "n": 235,
+     "share": {
+      "car": 0.15,
+      "motorcycle": 0.406,
+      "auto": 0.08,
+      "bus": 0.335,
+      "rail": 0.03,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 167,
+     "share": {
+      "car": 0.167,
+      "motorcycle": 0.364,
+      "auto": 0.037,
+      "bus": 0.315,
+      "rail": 0.11,
+      "walk": 0.005,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.0573,
+    "motorcycle": 0.4924,
+    "auto": 0.0925,
+    "bus": 0.1612,
+    "rail": 0.0099,
+    "walk": 0.1299,
+    "cycle": 0.0567
+   },
+   "door_to_door": {
+    "car": {
+     "n": 169,
+     "km_median": 7.0,
+     "minutes_median": 30.0,
+     "kmh_median": 15.0
+    },
+    "motorcycle": {
+     "n": 1406,
+     "km_median": 3.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "auto": {
+     "n": 257,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 428,
+     "km_median": 5.0,
+     "minutes_median": 30.0,
+     "kmh_median": 12.0
+    },
+    "walk": {
+     "n": 382,
+     "km_median": 1.0,
+     "minutes_median": 20.0,
+     "kmh_median": 4.0
+    },
+    "cycle": {
+     "n": 152,
+     "km_median": 2.0,
+     "minutes_median": 20.0,
+     "kmh_median": 6.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 156,
+     "fixed_inr": 21.3,
+     "per_km_inr": 7.38,
+     "median_inr": 65.0
+    },
+    "motorcycle": {
+     "n": 1361,
+     "fixed_inr": 3.1,
+     "per_km_inr": 4.73,
+     "median_inr": 16.0
+    },
+    "auto": {
+     "n": 257,
+     "fixed_inr": 44.2,
+     "per_km_inr": 14.43,
+     "median_inr": 80.0
+    },
+    "bus": {
+     "n": 284,
+     "fixed_inr": 0.0,
+     "per_km_inr": 3.77,
+     "median_inr": 12.0
+    }
+   },
+   "households_owning": {
+    "car": 0.123,
+    "motorcycle": 0.752,
+    "bicycle": 0.172
+   },
+   "minutes_to_work_mean": 29.0
+  },
+  "hyderabad": {
+   "name": "Hyderabad",
+   "sample": {
+    "households": 3200,
+    "trips_to_work": 2371,
+    "trips_to_education": 1492,
+    "other_trips": 2354,
+    "trips_with_distance": 2524
+   },
+   "mode_share": {
+    "car": 0.0842,
+    "motorcycle": 0.4118,
+    "auto": 0.1516,
+    "bus": 0.1931,
+    "rail": 0.0138,
+    "walk": 0.1334,
+    "cycle": 0.012
+   },
+   "mode_share_work": {
+    "car": 0.0813,
+    "motorcycle": 0.6466,
+    "auto": 0.0579,
+    "bus": 0.1244,
+    "rail": 0.0244,
+    "walk": 0.0619,
+    "cycle": 0.0035
+   },
+   "mode_share_education": {
+    "car": 0.0073,
+    "motorcycle": 0.1414,
+    "auto": 0.0944,
+    "bus": 0.4975,
+    "rail": 0.0071,
+    "walk": 0.2104,
+    "cycle": 0.0419
+   },
+   "mode_share_other": {
+    "car": 0.1366,
+    "motorcycle": 0.3491,
+    "auto": 0.2826,
+    "bus": 0.0669,
+    "rail": 0.0075,
+    "walk": 0.156,
+    "cycle": 0.0014
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.168,
+     0.4,
+     0.183,
+     0.111,
+     0.138
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.144,
+     0.303,
+     0.255,
+     0.116,
+     0.182
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 364,
+     "share": {
+      "car": 0.024,
+      "motorcycle": 0.196,
+      "auto": 0.049,
+      "bus": 0.006,
+      "rail": 0.0,
+      "walk": 0.725,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 3,
+     "n": 1064,
+     "share": {
+      "car": 0.069,
+      "motorcycle": 0.436,
+      "auto": 0.378,
+      "bus": 0.041,
+      "rail": 0.004,
+      "walk": 0.069,
+      "cycle": 0.002
+     }
+    },
+    {
+     "km": 6,
+     "n": 503,
+     "share": {
+      "car": 0.085,
+      "motorcycle": 0.462,
+      "auto": 0.342,
+      "bus": 0.096,
+      "rail": 0.01,
+      "walk": 0.0,
+      "cycle": 0.004
+     }
+    },
+    {
+     "km": 10,
+     "n": 248,
+     "share": {
+      "car": 0.179,
+      "motorcycle": 0.352,
+      "auto": 0.365,
+      "bus": 0.091,
+      "rail": 0.012,
+      "walk": 0.002,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 345,
+     "share": {
+      "car": 0.455,
+      "motorcycle": 0.22,
+      "auto": 0.139,
+      "bus": 0.169,
+      "rail": 0.017,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.1299,
+    "motorcycle": 0.3614,
+    "auto": 0.2818,
+    "bus": 0.0685,
+    "rail": 0.0071,
+    "walk": 0.1498,
+    "cycle": 0.0017
+   },
+   "door_to_door": {
+    "car": {
+     "n": 348,
+     "km_median": 12.0,
+     "minutes_median": 40.0,
+     "kmh_median": 22.8
+    },
+    "motorcycle": {
+     "n": 971,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 12.0
+    },
+    "auto": {
+     "n": 685,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 190,
+     "km_median": 8.0,
+     "minutes_median": 30.0,
+     "kmh_median": 15.0
+    },
+    "walk": {
+     "n": 309,
+     "km_median": 1.0,
+     "minutes_median": 10.0,
+     "kmh_median": 6.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 246,
+     "fixed_inr": 36.3,
+     "per_km_inr": 6.76,
+     "median_inr": 80.0
+    },
+    "motorcycle": {
+     "n": 945,
+     "fixed_inr": 1.7,
+     "per_km_inr": 5.12,
+     "median_inr": 20.0
+    },
+    "auto": {
+     "n": 683,
+     "fixed_inr": 22.5,
+     "per_km_inr": 4.64,
+     "median_inr": 30.0
+    },
+    "bus": {
+     "n": 90,
+     "fixed_inr": 24.7,
+     "per_km_inr": 2.33,
+     "median_inr": 40.0
+    }
+   },
+   "households_owning": {
+    "car": 0.13,
+    "motorcycle": 0.673,
+    "bicycle": 0.064
+   },
+   "minutes_to_work_mean": 29.6
+  },
+  "kolkata": {
+   "name": "Kolkata",
+   "sample": {
+    "households": 1760,
+    "trips_to_work": 1167,
+    "trips_to_education": 588,
+    "other_trips": 1333,
+    "trips_with_distance": 1426
+   },
+   "mode_share": {
+    "car": 0.0878,
+    "motorcycle": 0.1793,
+    "auto": 0.2055,
+    "bus": 0.2357,
+    "rail": 0.0839,
+    "walk": 0.1177,
+    "cycle": 0.0901
+   },
+   "mode_share_work": {
+    "car": 0.089,
+    "motorcycle": 0.2295,
+    "auto": 0.1,
+    "bus": 0.2794,
+    "rail": 0.1176,
+    "walk": 0.0868,
+    "cycle": 0.0978
+   },
+   "mode_share_education": {
+    "car": 0.0181,
+    "motorcycle": 0.1074,
+    "auto": 0.2039,
+    "bus": 0.3555,
+    "rail": 0.0591,
+    "walk": 0.182,
+    "cycle": 0.0739
+   },
+   "mode_share_other": {
+    "car": 0.1169,
+    "motorcycle": 0.1673,
+    "auto": 0.2968,
+    "bus": 0.1463,
+    "rail": 0.0657,
+    "walk": 0.1165,
+    "cycle": 0.0906
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.182,
+     0.433,
+     0.205,
+     0.115,
+     0.065
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.154,
+     0.337,
+     0.203,
+     0.128,
+     0.178
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 261,
+     "share": {
+      "car": 0.0,
+      "motorcycle": 0.13,
+      "auto": 0.173,
+      "bus": 0.008,
+      "rail": 0.0,
+      "walk": 0.474,
+      "cycle": 0.215
+     }
+    },
+    {
+     "km": 3,
+     "n": 604,
+     "share": {
+      "car": 0.034,
+      "motorcycle": 0.177,
+      "auto": 0.482,
+      "bus": 0.107,
+      "rail": 0.011,
+      "walk": 0.066,
+      "cycle": 0.124
+     }
+    },
+    {
+     "km": 6,
+     "n": 299,
+     "share": {
+      "car": 0.241,
+      "motorcycle": 0.21,
+      "auto": 0.217,
+      "bus": 0.255,
+      "rail": 0.071,
+      "walk": 0.0,
+      "cycle": 0.006
+     }
+    },
+    {
+     "km": 10,
+     "n": 167,
+     "share": {
+      "car": 0.253,
+      "motorcycle": 0.176,
+      "auto": 0.006,
+      "bus": 0.402,
+      "rail": 0.148,
+      "walk": 0.0,
+      "cycle": 0.015
+     }
+    },
+    {
+     "km": 18,
+     "n": 95,
+     "share": {
+      "car": 0.312,
+      "motorcycle": 0.131,
+      "auto": 0.0,
+      "bus": 0.123,
+      "rail": 0.434,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.1134,
+    "motorcycle": 0.172,
+    "auto": 0.2854,
+    "bus": 0.1543,
+    "rail": 0.0647,
+    "walk": 0.1147,
+    "cycle": 0.0955
+   },
+   "door_to_door": {
+    "car": {
+     "n": 169,
+     "km_median": 8.0,
+     "minutes_median": 35.0,
+     "kmh_median": 14.0
+    },
+    "motorcycle": {
+     "n": 238,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "auto": {
+     "n": 389,
+     "km_median": 3.0,
+     "minutes_median": 20.0,
+     "kmh_median": 9.0
+    },
+    "bus": {
+     "n": 220,
+     "km_median": 7.0,
+     "minutes_median": 30.0,
+     "kmh_median": 12.0
+    },
+    "rail": {
+     "n": 98,
+     "km_median": 11.0,
+     "minutes_median": 45.0,
+     "kmh_median": 18.0
+    },
+    "walk": {
+     "n": 171,
+     "km_median": 1.0,
+     "minutes_median": 15.0,
+     "kmh_median": 4.8
+    },
+    "cycle": {
+     "n": 141,
+     "km_median": 2.0,
+     "minutes_median": 15.0,
+     "kmh_median": 7.5
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 160,
+     "fixed_inr": 101.3,
+     "per_km_inr": 11.95,
+     "median_inr": 180.0
+    },
+    "motorcycle": {
+     "n": 235,
+     "fixed_inr": 0.0,
+     "per_km_inr": 12.79,
+     "median_inr": 20.0
+    },
+    "auto": {
+     "n": 389,
+     "fixed_inr": 5.9,
+     "per_km_inr": 6.41,
+     "median_inr": 20.0
+    },
+    "bus": {
+     "n": 213,
+     "fixed_inr": 12.4,
+     "per_km_inr": 1.85,
+     "median_inr": 15.0
+    },
+    "rail": {
+     "n": 84,
+     "fixed_inr": 22.6,
+     "per_km_inr": 1.98,
+     "median_inr": 35.0
+    }
+   },
+   "households_owning": {
+    "car": 0.089,
+    "motorcycle": 0.295,
+    "bicycle": 0.245
+   },
+   "minutes_to_work_mean": 34.9
+  },
+  "pune": {
+   "name": "Pune",
+   "sample": {
+    "households": 2160,
+    "trips_to_work": 1622,
+    "trips_to_education": 790,
+    "other_trips": 575,
+    "trips_with_distance": 634
+   },
+   "mode_share": {
+    "car": 0.0505,
+    "motorcycle": 0.498,
+    "auto": 0.0736,
+    "bus": 0.2241,
+    "rail": 0.0202,
+    "walk": 0.1219,
+    "cycle": 0.0118
+   },
+   "mode_share_work": {
+    "car": 0.0556,
+    "motorcycle": 0.5873,
+    "auto": 0.0566,
+    "bus": 0.1644,
+    "rail": 0.0157,
+    "walk": 0.1112,
+    "cycle": 0.0092
+   },
+   "mode_share_education": {
+    "car": 0.0089,
+    "motorcycle": 0.2698,
+    "auto": 0.0997,
+    "bus": 0.4398,
+    "rail": 0.0222,
+    "walk": 0.1435,
+    "cycle": 0.016
+   },
+   "mode_share_other": {
+    "car": 0.0911,
+    "motorcycle": 0.552,
+    "auto": 0.0863,
+    "bus": 0.1045,
+    "rail": 0.0297,
+    "walk": 0.1232,
+    "cycle": 0.0134
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.128,
+     0.457,
+     0.129,
+     0.089,
+     0.196
+    ],
+    "median": 4.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.105,
+     0.336,
+     0.281,
+     0.085,
+     0.192
+    ],
+    "covered": 0.999
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 69,
+     "share": {
+      "car": 0.036,
+      "motorcycle": 0.586,
+      "auto": 0.032,
+      "bus": 0.019,
+      "rail": 0.0,
+      "walk": 0.304,
+      "cycle": 0.023
+     }
+    },
+    {
+     "km": 3,
+     "n": 244,
+     "share": {
+      "car": 0.007,
+      "motorcycle": 0.635,
+      "auto": 0.141,
+      "bus": 0.034,
+      "rail": 0.0,
+      "walk": 0.163,
+      "cycle": 0.019
+     }
+    },
+    {
+     "km": 6,
+     "n": 103,
+     "share": {
+      "car": 0.15,
+      "motorcycle": 0.454,
+      "auto": 0.122,
+      "bus": 0.209,
+      "rail": 0.0,
+      "walk": 0.065,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 10,
+     "n": 74,
+     "share": {
+      "car": 0.146,
+      "motorcycle": 0.554,
+      "auto": 0.067,
+      "bus": 0.216,
+      "rail": 0.0,
+      "walk": 0.017,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 144,
+     "share": {
+      "car": 0.232,
+      "motorcycle": 0.371,
+      "auto": 0.0,
+      "bus": 0.251,
+      "rail": 0.146,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.0857,
+    "motorcycle": 0.5464,
+    "auto": 0.0902,
+    "bus": 0.1134,
+    "rail": 0.0287,
+    "walk": 0.1237,
+    "cycle": 0.0118
+   },
+   "door_to_door": {
+    "car": {
+     "n": 78,
+     "km_median": 18.0,
+     "minutes_median": 55.0,
+     "kmh_median": 21.8
+    },
+    "motorcycle": {
+     "n": 328,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 88,
+     "km_median": 13.0,
+     "minutes_median": 40.0,
+     "kmh_median": 18.0
+    },
+    "walk": {
+     "n": 67,
+     "km_median": 2.0,
+     "minutes_median": 20.0,
+     "kmh_median": 6.0
+    }
+   },
+   "cost": {
+    "motorcycle": {
+     "n": 305,
+     "fixed_inr": 10.0,
+     "per_km_inr": 8.28,
+     "median_inr": 25.0
+    },
+    "bus": {
+     "n": 75,
+     "fixed_inr": 31.5,
+     "per_km_inr": 2.62,
+     "median_inr": 40.0
+    }
+   },
+   "households_owning": {
+    "car": 0.143,
+    "motorcycle": 0.62,
+    "bicycle": 0.08
+   },
+   "minutes_to_work_mean": 29.8
+  },
+  "ahmedabad": {
+   "name": "Ahmedabad",
+   "sample": {
+    "households": 2560,
+    "trips_to_work": 2396,
+    "trips_to_education": 1104,
+    "other_trips": 990,
+    "trips_with_distance": 1062
+   },
+   "mode_share": {
+    "car": 0.0583,
+    "motorcycle": 0.4936,
+    "auto": 0.1334,
+    "bus": 0.1425,
+    "rail": 0.0089,
+    "walk": 0.1296,
+    "cycle": 0.0338
+   },
+   "mode_share_work": {
+    "car": 0.0727,
+    "motorcycle": 0.5965,
+    "auto": 0.1355,
+    "bus": 0.0886,
+    "rail": 0.0047,
+    "walk": 0.0736,
+    "cycle": 0.0286
+   },
+   "mode_share_education": {
+    "car": 0.0197,
+    "motorcycle": 0.2472,
+    "auto": 0.0999,
+    "bus": 0.3761,
+    "rail": 0.0265,
+    "walk": 0.1714,
+    "cycle": 0.0592
+   },
+   "mode_share_other": {
+    "car": 0.0646,
+    "motorcycle": 0.5073,
+    "auto": 0.1646,
+    "bus": 0.0222,
+    "rail": 0.0,
+    "walk": 0.2221,
+    "cycle": 0.0192
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.136,
+     0.589,
+     0.143,
+     0.057,
+     0.075
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.11,
+     0.463,
+     0.256,
+     0.052,
+     0.119
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 155,
+     "share": {
+      "car": 0.013,
+      "motorcycle": 0.209,
+      "auto": 0.044,
+      "bus": 0.0,
+      "rail": 0.0,
+      "walk": 0.695,
+      "cycle": 0.039
+     }
+    },
+    {
+     "km": 3,
+     "n": 629,
+     "share": {
+      "car": 0.037,
+      "motorcycle": 0.551,
+      "auto": 0.174,
+      "bus": 0.004,
+      "rail": 0.0,
+      "walk": 0.198,
+      "cycle": 0.036
+     }
+    },
+    {
+     "km": 6,
+     "n": 156,
+     "share": {
+      "car": 0.081,
+      "motorcycle": 0.572,
+      "auto": 0.297,
+      "bus": 0.051,
+      "rail": 0.0,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 10,
+     "n": 60,
+     "share": {
+      "car": 0.087,
+      "motorcycle": 0.679,
+      "auto": 0.138,
+      "bus": 0.086,
+      "rail": 0.0,
+      "walk": 0.01,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 62,
+     "share": {
+      "car": 0.267,
+      "motorcycle": 0.353,
+      "auto": 0.115,
+      "bus": 0.175,
+      "rail": 0.0,
+      "walk": 0.0,
+      "cycle": 0.091
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.0596,
+    "motorcycle": 0.5003,
+    "auto": 0.1674,
+    "bus": 0.0278,
+    "rail": 0.0,
+    "walk": 0.2117,
+    "cycle": 0.0332
+   },
+   "door_to_door": {
+    "car": {
+     "n": 66,
+     "km_median": 5.0,
+     "minutes_median": 20.0,
+     "kmh_median": 18.0
+    },
+    "motorcycle": {
+     "n": 521,
+     "km_median": 3.0,
+     "minutes_median": 10.0,
+     "kmh_median": 16.8
+    },
+    "auto": {
+     "n": 184,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 12.0
+    },
+    "walk": {
+     "n": 236,
+     "km_median": 2.0,
+     "minutes_median": 15.0,
+     "kmh_median": 6.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 61,
+     "fixed_inr": 31.8,
+     "per_km_inr": 5.52,
+     "median_inr": 80.0
+    },
+    "motorcycle": {
+     "n": 513,
+     "fixed_inr": 3.9,
+     "per_km_inr": 2.7,
+     "median_inr": 10.0
+    },
+    "auto": {
+     "n": 184,
+     "fixed_inr": 0.0,
+     "per_km_inr": 7.5,
+     "median_inr": 20.0
+    }
+   },
+   "households_owning": {
+    "car": 0.139,
+    "motorcycle": 0.711,
+    "bicycle": 0.105
+   },
+   "minutes_to_work_mean": 24.3
+  },
+  "jaipur": {
+   "name": "Jaipur",
+   "sample": {
+    "households": 1360,
+    "trips_to_work": 1304,
+    "trips_to_education": 698,
+    "other_trips": 955,
+    "trips_with_distance": 1121
+   },
+   "mode_share": {
+    "car": 0.1039,
+    "motorcycle": 0.4252,
+    "auto": 0.1769,
+    "bus": 0.1578,
+    "rail": 0.0009,
+    "walk": 0.1189,
+    "cycle": 0.0164
+   },
+   "mode_share_work": {
+    "car": 0.1326,
+    "motorcycle": 0.6132,
+    "auto": 0.129,
+    "bus": 0.0479,
+    "rail": 0.0014,
+    "walk": 0.0645,
+    "cycle": 0.0113
+   },
+   "mode_share_education": {
+    "car": 0.0156,
+    "motorcycle": 0.1826,
+    "auto": 0.1182,
+    "bus": 0.4625,
+    "rail": 0.0011,
+    "walk": 0.1906,
+    "cycle": 0.0293
+   },
+   "mode_share_other": {
+    "car": 0.1274,
+    "motorcycle": 0.3499,
+    "auto": 0.2786,
+    "bus": 0.0904,
+    "rail": 0.0,
+    "walk": 0.1396,
+    "cycle": 0.0141
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.102,
+     0.361,
+     0.26,
+     0.123,
+     0.153
+    ],
+    "median": 5.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.102,
+     0.294,
+     0.315,
+     0.12,
+     0.169
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 119,
+     "share": {
+      "car": 0.0,
+      "motorcycle": 0.175,
+      "auto": 0.005,
+      "bus": 0.0,
+      "rail": 0.0,
+      "walk": 0.769,
+      "cycle": 0.05
+     }
+    },
+    {
+     "km": 3,
+     "n": 409,
+     "share": {
+      "car": 0.041,
+      "motorcycle": 0.415,
+      "auto": 0.383,
+      "bus": 0.011,
+      "rail": 0.0,
+      "walk": 0.134,
+      "cycle": 0.017
+     }
+    },
+    {
+     "km": 6,
+     "n": 275,
+     "share": {
+      "car": 0.152,
+      "motorcycle": 0.4,
+      "auto": 0.326,
+      "bus": 0.104,
+      "rail": 0.0,
+      "walk": 0.0,
+      "cycle": 0.018
+     }
+    },
+    {
+     "km": 10,
+     "n": 142,
+     "share": {
+      "car": 0.273,
+      "motorcycle": 0.356,
+      "auto": 0.256,
+      "bus": 0.116,
+      "rail": 0.0,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 176,
+     "share": {
+      "car": 0.251,
+      "motorcycle": 0.35,
+      "auto": 0.07,
+      "bus": 0.33,
+      "rail": 0.0,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.1265,
+    "motorcycle": 0.3692,
+    "auto": 0.2661,
+    "bus": 0.0956,
+    "rail": 0.0,
+    "walk": 0.1269,
+    "cycle": 0.0157
+   },
+   "door_to_door": {
+    "car": {
+     "n": 159,
+     "km_median": 10.0,
+     "minutes_median": 30.0,
+     "kmh_median": 20.0
+    },
+    "motorcycle": {
+     "n": 433,
+     "km_median": 5.0,
+     "minutes_median": 20.0,
+     "kmh_median": 16.0
+    },
+    "auto": {
+     "n": 267,
+     "km_median": 4.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 92,
+     "km_median": 15.0,
+     "minutes_median": 45.0,
+     "kmh_median": 18.0
+    },
+    "walk": {
+     "n": 151,
+     "km_median": 1.0,
+     "minutes_median": 15.0,
+     "kmh_median": 4.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 139,
+     "fixed_inr": 34.1,
+     "per_km_inr": 8.39,
+     "median_inr": 80.0
+    },
+    "motorcycle": {
+     "n": 415,
+     "fixed_inr": 12.9,
+     "per_km_inr": 3.54,
+     "median_inr": 20.0
+    },
+    "auto": {
+     "n": 267,
+     "fixed_inr": 3.1,
+     "per_km_inr": 5.38,
+     "median_inr": 20.0
+    },
+    "bus": {
+     "n": 74,
+     "fixed_inr": 20.1,
+     "per_km_inr": 1.19,
+     "median_inr": 30.0
+    }
+   },
+   "households_owning": {
+    "car": 0.277,
+    "motorcycle": 0.717,
+    "bicycle": 0.091
+   },
+   "minutes_to_work_mean": 29.8
+  },
+  "kochi": {
+   "name": "Kochi",
+   "sample": {
+    "households": 1180,
+    "trips_to_work": 881,
+    "trips_to_education": 399,
+    "other_trips": 1179,
+    "trips_with_distance": 1314
+   },
+   "mode_share": {
+    "car": 0.1537,
+    "motorcycle": 0.4549,
+    "auto": 0.06,
+    "bus": 0.233,
+    "rail": 0.0083,
+    "walk": 0.0573,
+    "cycle": 0.0327
+   },
+   "mode_share_work": {
+    "car": 0.0923,
+    "motorcycle": 0.6186,
+    "auto": 0.0185,
+    "bus": 0.1804,
+    "rail": 0.0117,
+    "walk": 0.0629,
+    "cycle": 0.0156
+   },
+   "mode_share_education": {
+    "car": 0.0345,
+    "motorcycle": 0.1221,
+    "auto": 0.0883,
+    "bus": 0.6259,
+    "rail": 0.0136,
+    "walk": 0.0486,
+    "cycle": 0.067
+   },
+   "mode_share_other": {
+    "car": 0.2406,
+    "motorcycle": 0.448,
+    "auto": 0.0812,
+    "bus": 0.1366,
+    "rail": 0.0039,
+    "walk": 0.0562,
+    "cycle": 0.0336
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.1,
+     0.427,
+     0.184,
+     0.125,
+     0.164
+    ],
+    "median": 4.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.083,
+     0.38,
+     0.239,
+     0.113,
+     0.185
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 134,
+     "share": {
+      "car": 0.049,
+      "motorcycle": 0.407,
+      "auto": 0.03,
+      "bus": 0.027,
+      "rail": 0.0,
+      "walk": 0.401,
+      "cycle": 0.085
+     }
+    },
+    {
+     "km": 3,
+     "n": 527,
+     "share": {
+      "car": 0.105,
+      "motorcycle": 0.557,
+      "auto": 0.119,
+      "bus": 0.123,
+      "rail": 0.0,
+      "walk": 0.04,
+      "cycle": 0.056
+     }
+    },
+    {
+     "km": 6,
+     "n": 254,
+     "share": {
+      "car": 0.222,
+      "motorcycle": 0.491,
+      "auto": 0.065,
+      "bus": 0.19,
+      "rail": 0.009,
+      "walk": 0.0,
+      "cycle": 0.023
+     }
+    },
+    {
+     "km": 10,
+     "n": 172,
+     "share": {
+      "car": 0.371,
+      "motorcycle": 0.362,
+      "auto": 0.043,
+      "bus": 0.207,
+      "rail": 0.017,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    },
+    {
+     "km": 18,
+     "n": 227,
+     "share": {
+      "car": 0.513,
+      "motorcycle": 0.282,
+      "auto": 0.023,
+      "bus": 0.18,
+      "rail": 0.003,
+      "walk": 0.0,
+      "cycle": 0.0
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.221,
+    "motorcycle": 0.4604,
+    "auto": 0.0749,
+    "bus": 0.1456,
+    "rail": 0.0043,
+    "walk": 0.0573,
+    "cycle": 0.0365
+   },
+   "door_to_door": {
+    "car": {
+     "n": 280,
+     "km_median": 11.0,
+     "minutes_median": 30.0,
+     "kmh_median": 21.3
+    },
+    "motorcycle": {
+     "n": 595,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 18.0
+    },
+    "auto": {
+     "n": 90,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 210,
+     "km_median": 6.0,
+     "minutes_median": 25.0,
+     "kmh_median": 12.0
+    },
+    "walk": {
+     "n": 80,
+     "km_median": 1.0,
+     "minutes_median": 15.0,
+     "kmh_median": 4.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 236,
+     "fixed_inr": 8.5,
+     "per_km_inr": 10.65,
+     "median_inr": 100.0
+    },
+    "motorcycle": {
+     "n": 553,
+     "fixed_inr": 0.2,
+     "per_km_inr": 3.19,
+     "median_inr": 11.0
+    },
+    "auto": {
+     "n": 85,
+     "fixed_inr": 14.1,
+     "per_km_inr": 15.01,
+     "median_inr": 50.0
+    },
+    "bus": {
+     "n": 193,
+     "fixed_inr": 1.2,
+     "per_km_inr": 3.39,
+     "median_inr": 15.0
+    }
+   },
+   "households_owning": {
+    "car": 0.298,
+    "motorcycle": 0.656,
+    "bicycle": 0.176
+   },
+   "minutes_to_work_mean": 27.3
+  },
+  "india_default": {
+   "name": "Urban India",
+   "sample": {
+    "households": 207254,
+    "trips_to_work": 168533,
+    "trips_to_education": 114976,
+    "other_trips": 230126,
+    "trips_with_distance": 254315
+   },
+   "mode_share": {
+    "car": 0.0491,
+    "motorcycle": 0.3573,
+    "auto": 0.154,
+    "bus": 0.1403,
+    "rail": 0.0251,
+    "walk": 0.2072,
+    "cycle": 0.0668
+   },
+   "mode_share_work": {
+    "car": 0.0569,
+    "motorcycle": 0.5231,
+    "auto": 0.0865,
+    "bus": 0.0903,
+    "rail": 0.0496,
+    "walk": 0.1341,
+    "cycle": 0.0595
+   },
+   "mode_share_education": {
+    "car": 0.0094,
+    "motorcycle": 0.1133,
+    "auto": 0.1403,
+    "bus": 0.335,
+    "rail": 0.0189,
+    "walk": 0.2906,
+    "cycle": 0.0924
+   },
+   "mode_share_other": {
+    "car": 0.063,
+    "motorcycle": 0.3478,
+    "auto": 0.2154,
+    "bus": 0.0816,
+    "rail": 0.0086,
+    "walk": 0.2238,
+    "cycle": 0.0597
+   },
+   "trip_km": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.221,
+     0.462,
+     0.159,
+     0.061,
+     0.096
+    ],
+    "median": 3.0
+   },
+   "trip_km_all": {
+    "km": [
+     1,
+     3,
+     6,
+     10,
+     18
+    ],
+    "share": [
+     0.205,
+     0.404,
+     0.208,
+     0.069,
+     0.115
+    ],
+    "covered": 1.0
+   },
+   "mode_share_by_km": [
+    {
+     "km": 1,
+     "n": 61453,
+     "share": {
+      "car": 0.004,
+      "motorcycle": 0.14,
+      "auto": 0.057,
+      "bus": 0.004,
+      "rail": 0.0,
+      "walk": 0.722,
+      "cycle": 0.074
+     }
+    },
+    {
+     "km": 3,
+     "n": 115318,
+     "share": {
+      "car": 0.032,
+      "motorcycle": 0.419,
+      "auto": 0.286,
+      "bus": 0.038,
+      "rail": 0.001,
+      "walk": 0.13,
+      "cycle": 0.095
+     }
+    },
+    {
+     "km": 6,
+     "n": 37334,
+     "share": {
+      "car": 0.087,
+      "motorcycle": 0.472,
+      "auto": 0.285,
+      "bus": 0.106,
+      "rail": 0.008,
+      "walk": 0.005,
+      "cycle": 0.036
+     }
+    },
+    {
+     "km": 10,
+     "n": 13942,
+     "share": {
+      "car": 0.145,
+      "motorcycle": 0.435,
+      "auto": 0.193,
+      "bus": 0.191,
+      "rail": 0.021,
+      "walk": 0.004,
+      "cycle": 0.011
+     }
+    },
+    {
+     "km": 18,
+     "n": 26268,
+     "share": {
+      "car": 0.227,
+      "motorcycle": 0.288,
+      "auto": 0.063,
+      "bus": 0.354,
+      "rail": 0.059,
+      "walk": 0.006,
+      "cycle": 0.003
+     }
+    }
+   ],
+   "mode_share_distance_trips": {
+    "car": 0.06,
+    "motorcycle": 0.354,
+    "auto": 0.2082,
+    "bus": 0.0809,
+    "rail": 0.0086,
+    "walk": 0.2214,
+    "cycle": 0.067
+   },
+   "door_to_door": {
+    "car": {
+     "n": 17978,
+     "km_median": 9.0,
+     "minutes_median": 30.0,
+     "kmh_median": 20.0
+    },
+    "motorcycle": {
+     "n": 86324,
+     "km_median": 3.0,
+     "minutes_median": 15.0,
+     "kmh_median": 14.0
+    },
+    "auto": {
+     "n": 50761,
+     "km_median": 3.0,
+     "minutes_median": 20.0,
+     "kmh_median": 12.0
+    },
+    "bus": {
+     "n": 18318,
+     "km_median": 10.0,
+     "minutes_median": 30.0,
+     "kmh_median": 20.0
+    },
+    "rail": {
+     "n": 1419,
+     "km_median": 19.0,
+     "minutes_median": 50.0,
+     "kmh_median": 22.4
+    },
+    "walk": {
+     "n": 61850,
+     "km_median": 1.0,
+     "minutes_median": 15.0,
+     "kmh_median": 4.0
+    },
+    "cycle": {
+     "n": 17665,
+     "km_median": 2.0,
+     "minutes_median": 15.0,
+     "kmh_median": 8.0
+    }
+   },
+   "cost": {
+    "car": {
+     "n": 14224,
+     "fixed_inr": 34.3,
+     "per_km_inr": 9.9,
+     "median_inr": 84.0
+    },
+    "motorcycle": {
+     "n": 82656,
+     "fixed_inr": 10.2,
+     "per_km_inr": 3.07,
+     "median_inr": 18.0
+    },
+    "auto": {
+     "n": 50522,
+     "fixed_inr": 12.6,
+     "per_km_inr": 5.5,
+     "median_inr": 20.0
+    },
+    "bus": {
+     "n": 12821,
+     "fixed_inr": 10.3,
+     "per_km_inr": 2.17,
+     "median_inr": 22.0
+    },
+    "rail": {
+     "n": 1103,
+     "fixed_inr": 31.5,
+     "per_km_inr": 0.98,
+     "median_inr": 35.0
+    }
+   },
+   "households_owning": {
+    "car": 0.129,
+    "motorcycle": 0.625,
+    "bicycle": 0.225
+   },
+   "minutes_to_work_mean": 26.8
+  }
+ },
+ "ten_cities": {
+  "door_to_door": {
+   "car": {
+    "n": 1867,
+    "km_median": 8.0,
+    "minutes_median": 30.0,
+    "kmh_median": 18.0
+   },
+   "motorcycle": {
+    "n": 5932,
+    "km_median": 3.0,
+    "minutes_median": 15.0,
+    "kmh_median": 12.0
+   },
+   "auto": {
+    "n": 4208,
+    "km_median": 3.0,
+    "minutes_median": 20.0,
+    "kmh_median": 10.0
+   },
+   "bus": {
+    "n": 1716,
+    "km_median": 6.0,
+    "minutes_median": 30.0,
+    "kmh_median": 12.0
+   },
+   "rail": {
+    "n": 479,
+    "km_median": 15.0,
+    "minutes_median": 45.0,
+    "kmh_median": 18.0
+   },
+   "walk": {
+    "n": 3026,
+    "km_median": 1.0,
+    "minutes_median": 15.0,
+    "kmh_median": 4.0
+   },
+   "cycle": {
+    "n": 571,
+    "km_median": 2.0,
+    "minutes_median": 15.0,
+    "kmh_median": 6.7
+   }
+  },
+  "cost": {
+   "car": {
+    "n": 1602,
+    "fixed_inr": 41.8,
+    "per_km_inr": 10.38,
+    "median_inr": 100.0
+   },
+   "motorcycle": {
+    "n": 5663,
+    "fixed_inr": 3.7,
+    "per_km_inr": 5.48,
+    "median_inr": 20.0
+   },
+   "auto": {
+    "n": 4198,
+    "fixed_inr": 18.3,
+    "per_km_inr": 7.66,
+    "median_inr": 30.0
+   },
+   "bus": {
+    "n": 1240,
+    "fixed_inr": 10.4,
+    "per_km_inr": 2.8,
+    "median_inr": 20.0
+   },
+   "rail": {
+    "n": 436,
+    "fixed_inr": 28.5,
+    "per_km_inr": 2.0,
+    "median_inr": 50.0
+   }
+  },
+  "minutes_by_km": {
+   "car": [
+    {
+     "km": 1,
+     "n": 58,
+     "minutes_median": 10.0
+    },
+    {
+     "km": 3,
+     "n": 450,
+     "minutes_median": 15.0
+    },
+    {
+     "km": 6,
+     "n": 455,
+     "minutes_median": 25.0
+    },
+    {
+     "km": 10,
+     "n": 358,
+     "minutes_median": 35.0
+    },
+    {
+     "km": 18,
+     "n": 546,
+     "minutes_median": 70.0
+    }
+   ],
+   "motorcycle": [
+    {
+     "km": 1,
+     "n": 441,
+     "minutes_median": 10.0
+    },
+    {
+     "km": 3,
+     "n": 3188,
+     "minutes_median": 15.0
+    },
+    {
+     "km": 6,
+     "n": 1246,
+     "minutes_median": 25.0
+    },
+    {
+     "km": 10,
+     "n": 546,
+     "minutes_median": 30.0
+    },
+    {
+     "km": 18,
+     "n": 511,
+     "minutes_median": 60.0
+    }
+   ],
+   "auto": [
+    {
+     "km": 1,
+     "n": 252,
+     "minutes_median": 10.0
+    },
+    {
+     "km": 3,
+     "n": 2870,
+     "minutes_median": 15.0
+    },
+    {
+     "km": 6,
+     "n": 815,
+     "minutes_median": 30.0
+    },
+    {
+     "km": 10,
+     "n": 180,
+     "minutes_median": 30.0
+    },
+    {
+     "km": 18,
+     "n": 91,
+     "minutes_median": 45.0
+    }
+   ],
+   "bus": [
+    {
+     "km": 1,
+     "n": 22,
+     "minutes_median": null
+    },
+    {
+     "km": 3,
+     "n": 553,
+     "minutes_median": 20.0
+    },
+    {
+     "km": 6,
+     "n": 493,
+     "minutes_median": 30.0
+    },
+    {
+     "km": 10,
+     "n": 297,
+     "minutes_median": 40.0
+    },
+    {
+     "km": 18,
+     "n": 351,
+     "minutes_median": 80.0
+    }
+   ],
+   "rail": [
+    {
+     "km": 1,
+     "n": 0,
+     "minutes_median": null
+    },
+    {
+     "km": 3,
+     "n": 32,
+     "minutes_median": 20.0
+    },
+    {
+     "km": 6,
+     "n": 96,
+     "minutes_median": 30.0
+    },
+    {
+     "km": 10,
+     "n": 96,
+     "minutes_median": 40.0
+    },
+    {
+     "km": 18,
+     "n": 255,
+     "minutes_median": 60.0
+    }
+   ],
+   "walk": [
+    {
+     "km": 1,
+     "n": 2203,
+     "minutes_median": 15.0
+    },
+    {
+     "km": 3,
+     "n": 804,
+     "minutes_median": 20.0
+    },
+    {
+     "km": 6,
+     "n": 11,
+     "minutes_median": null
+    },
+    {
+     "km": 10,
+     "n": 5,
+     "minutes_median": null
+    },
+    {
+     "km": 18,
+     "n": 3,
+     "minutes_median": null
+    }
+   ],
+   "cycle": [
+    {
+     "km": 1,
+     "n": 170,
+     "minutes_median": 10.0
+    },
+    {
+     "km": 3,
+     "n": 371,
+     "minutes_median": 20.0
+    },
+    {
+     "km": 6,
+     "n": 23,
+     "minutes_median": null
+    },
+    {
+     "km": 10,
+     "n": 4,
+     "minutes_median": null
+    },
+    {
+     "km": 18,
+     "n": 3,
+     "minutes_median": null
+    }
+   ]
+  }
+ }
+}

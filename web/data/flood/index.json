@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "kind": "planning model output (not a warning service)",
+ "format_doc": "heliosv2/ml/flood/README.md",
+ "cases": [
+  {
+   "id": "hatyai_2025",
+   "name": "Hat Yai, lower U-Tapao basin, Thailand: flood of 19-27 November 2025",
+   "country": "TH",
+   "status": "ready",
+   "path": "hatyai_2025/",
+   "meta": "hatyai_2025/meta.json",
+   "bounds": [
+    100.35,
+    6.915,
+    100.56,
+    7.2
+   ],
+   "centre": [
+    100.455,
+    7.0575
+   ],
+   "time": {
+    "start": {
+     "local": "2025-11-18T00:00",
+     "utc": "2025-11-17T17:00Z"
+    },
+    "end": {
+     "local": "2025-11-28T00:00",
+     "utc": "2025-11-27T17:00Z"
+    },
+    "utc_offset_hours": 7.0
+   },
+   "frame_count": 21,
+   "headline": {
+    "satellite": "EOS-RS Flood Proxy Map, Sentinel-1, 23 Nov 2025 23:03 UTC",
+    "simulation_csi": 0.234,
+    "flat_fill_csi": 0.194
+   }
+  },
+  {
+   "id": "periyar_2018",
+   "name": "Lower Periyar, Kerala (Aluva to Kochi), India: flood of August 2018",
+   "country": "IN",
+   "status": "ready",
+   "path": "periyar_2018/",
+   "meta": "periyar_2018/meta.json",
+   "bounds": [
+    76.15,
+    9.93,
+    76.52,
+    10.31
+   ],
+   "centre": [
+    76.335,
+    10.12
+   ],
+   "time": {
+    "start": {
+     "local": "2018-08-08T00:00",
+     "utc": "2018-08-07T18:30Z"
+    },
+    "end": {
+     "local": "2018-08-21T12:00",
+     "utc": "2018-08-21T06:30Z"
+    },
+    "utc_offset_hours": 5.5
+   },
+   "frame_count": 24,
+   "headline": {
+    "satellite": "Copernicus GFM observed flood extent, Sentinel-1A, 21 Aug 2018 00:40 UTC (recession)",
+    "simulation_csi": 0.155,
+    "flat_fill_csi": 0.078
+   }
+  }
+ ]
+}

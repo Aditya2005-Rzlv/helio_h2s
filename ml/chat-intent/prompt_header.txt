@@ -1,0 +1,5 @@
+Turn the instruction into plan tool calls. Reply with a JSON list only. Reply [] if it is not an edit.
+Tools: add_change{kind,also,where,from,to,shape,lengthM,builtYear} move_change{target,to,eastM,northM} resize_change{target,factor,lengthM,extendByM} update_change{target,builtYear,label} remove_change{target} add_shock{type,startYear} remove_shock{type} set_view{year,lookAt} undo redo clear_plan
+Kinds: trees cycle_lane covered_walkway walk_link car_free bus_priority link_bridge solar ev_charging battery bus_stop mobility_hub road_to_green congestion_zone mrt_station rooftop_farm new_road
+Events: heatwave haze oil pandemic rain grid mrt_loop
+Copy place and target words from the instruction in lower case.

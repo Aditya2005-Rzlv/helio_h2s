@@ -1,0 +1,25 @@
+{
+  "_note": "Recent announcements and events a planner can put into the model with one click. Each one was read at the source named; the settings are how the model represents it.",
+  "events": [
+    {
+      "id": "sg_fares_dec_2026",
+      "city": "singapore",
+      "headline": "Bus and train fares rise 7% from 26 December 2026",
+      "detail": "The Public Transport Council's 2026 fare review: adult card fares go up 12 to 13 cents a journey. Monthly passes stay the same.",
+      "date": "2026-09-29",
+      "source": "The Star, reprinting The Straits Times",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/09/29/bus-train-fares-in-singapore-to-rise-by-up-to-13-cents-for-adults-from-dec-26-due-to-higher-energy-prices",
+      "action": { "type": "fare_change", "percent": 7, "year": 2027 }
+    },
+    {
+      "id": "sg_haze_2026",
+      "city": "singapore",
+      "headline": "Haze: air quality forecast to reach the unhealthy range, September 2026",
+      "detail": "The National Environment Agency's haze update for 9 September 2026 forecast a 24-hour PSI in the high moderate to low unhealthy range.",
+      "date": "2026-09-09",
+      "source": "National Environment Agency",
+      "url": "https://www.nea.gov.sg/media/news/advisories/index/haze-situation-update-09-september-2026",
+      "action": { "type": "shock", "shock": { "type": "haze", "durationYears": 3, "psi": 110, "daysPerYear": 30 }, "year": 2026, "setting": "Modelled as PSI 110 on 30 days a year for three years. The number of days is an assumed setting." }
+    }
+  ]
+}

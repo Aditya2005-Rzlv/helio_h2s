@@ -1,0 +1,11 @@
+.gcloudignore
+.git
+node_modules/
+.next/
+.next-*/
+.env*
+!.env.example
+*.txt
+!.env.production
+
+!data/demo_data/*-proposal.txt

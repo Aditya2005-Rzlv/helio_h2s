@@ -1,0 +1,16 @@
+# Upload only what engine/Dockerfile copies (build context = repo root)
+*
+!engine/
+engine/**/.venv/
+engine/**/__pycache__/
+engine/tests/
+engine/evals/
+engine/ingest/
+!web/
+web/*
+!web/data/
+web/data/*
+!web/data/assumptions/
+!web/data/lta_frequencies.json
+!Dockerfile
+engine/data/**/*.log

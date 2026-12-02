@@ -1,0 +1,433 @@
+{
+ "summary": "Extent skill is scored cell by cell against the satellite product on the satellite date, for the simulation and for the flat-fill baseline, on the same mask. Hit rate = hits / observed flooded; false-alarm ratio = false alarms / predicted flooded; critical success index = hits / (hits + misses + false alarms).",
+ "extent": {
+  "eos_rs_2025-11-23": {
+   "label": "EOS-RS Flood Proxy Map, Sentinel-1, 23 Nov 2025 23:03 UTC",
+   "primary": true,
+   "satellite_time_local": "2025-11-24 06:03",
+   "flood_depth_threshold_m": 0.3,
+   "mask": "cells inside the satellite product, not flagged by its exclusion mask, not permanent water (ESA WorldCover water, GFM reference water where available, prescribed-level lake/sea cells)",
+   "flat_fill_level_m": 7.9,
+   "flat_fill_level_source": "X.44: interpolated from the recorded series",
+   "simulation": {
+    "hits": 11706,
+    "misses": 12425,
+    "false_alarms": 25980,
+    "hit_rate": 0.485,
+    "false_alarm_ratio": 0.689,
+    "critical_success_index": 0.234,
+    "bias_ratio": 1.562,
+    "observed_km2": 86.83,
+    "predicted_km2": 135.61,
+    "mask_km2": 625.58
+   },
+   "flat_fill": {
+    "hits": 12752,
+    "misses": 11379,
+    "false_alarms": 41531,
+    "hit_rate": 0.528,
+    "false_alarm_ratio": 0.765,
+    "critical_success_index": 0.194,
+    "bias_ratio": 2.25,
+    "observed_km2": 86.83,
+    "predicted_km2": 195.34,
+    "mask_km2": 625.58
+   },
+   "flat_fill_any_depth": {
+    "hits": 13211,
+    "misses": 10920,
+    "false_alarms": 42825,
+    "hit_rate": 0.547,
+    "false_alarm_ratio": 0.764,
+    "critical_success_index": 0.197,
+    "bias_ratio": 2.322,
+    "observed_km2": 86.83,
+    "predicted_km2": 201.64,
+    "mask_km2": 625.58
+   },
+   "open_ground_only": {
+    "note": "same scores restricted to grassland, cropland, bare ground and herbaceous wetland, where C-band radar can see standing water; built-up and tree-covered cells are left out",
+    "simulation": {
+     "hits": 8259,
+     "misses": 2571,
+     "false_alarms": 7441,
+     "hit_rate": 0.763,
+     "false_alarm_ratio": 0.474,
+     "critical_success_index": 0.452,
+     "bias_ratio": 1.45,
+     "observed_km2": 38.97,
+     "predicted_km2": 56.5,
+     "mask_km2": 113.55
+    },
+    "flat_fill": {
+     "hits": 8301,
+     "misses": 2529,
+     "false_alarms": 10717,
+     "hit_rate": 0.766,
+     "false_alarm_ratio": 0.564,
+     "critical_success_index": 0.385,
+     "bias_ratio": 1.756,
+     "observed_km2": 38.97,
+     "predicted_km2": 68.44,
+     "mask_km2": 113.55
+    }
+   }
+  },
+  "gfm_2025-11-23": {
+   "label": "Copernicus GFM observed flood extent, Sentinel-1, 23 Nov 2025",
+   "primary": false,
+   "satellite_time_local": "2025-11-24 06:03",
+   "flood_depth_threshold_m": 0.3,
+   "mask": "cells inside the satellite product, not flagged by its exclusion mask, not permanent water (ESA WorldCover water, GFM reference water where available, prescribed-level lake/sea cells)",
+   "flat_fill_level_m": 7.9,
+   "flat_fill_level_source": "X.44: interpolated from the recorded series",
+   "simulation": {
+    "hits": 627,
+    "misses": 40,
+    "false_alarms": 14355,
+    "hit_rate": 0.94,
+    "false_alarm_ratio": 0.958,
+    "critical_success_index": 0.042,
+    "bias_ratio": 22.462,
+    "observed_km2": 2.4,
+    "predicted_km2": 53.91,
+    "mask_km2": 107.84
+   },
+   "flat_fill": {
+    "hits": 552,
+    "misses": 115,
+    "false_alarms": 17706,
+    "hit_rate": 0.828,
+    "false_alarm_ratio": 0.97,
+    "critical_success_index": 0.03,
+    "bias_ratio": 27.373,
+    "observed_km2": 2.4,
+    "predicted_km2": 65.7,
+    "mask_km2": 107.84
+   },
+   "flat_fill_any_depth": {
+    "hits": 553,
+    "misses": 114,
+    "false_alarms": 18047,
+    "hit_rate": 0.829,
+    "false_alarm_ratio": 0.97,
+    "critical_success_index": 0.03,
+    "bias_ratio": 27.886,
+    "observed_km2": 2.4,
+    "predicted_km2": 66.93,
+    "mask_km2": 107.84
+   },
+   "open_ground_only": {
+    "note": "same scores restricted to grassland, cropland, bare ground and herbaceous wetland, where C-band radar can see standing water; built-up and tree-covered cells are left out",
+    "simulation": {
+     "hits": 625,
+     "misses": 40,
+     "false_alarms": 10722,
+     "hit_rate": 0.94,
+     "false_alarm_ratio": 0.945,
+     "critical_success_index": 0.055,
+     "bias_ratio": 17.063,
+     "observed_km2": 2.39,
+     "predicted_km2": 40.83,
+     "mask_km2": 59.7
+    },
+    "flat_fill": {
+     "hits": 550,
+     "misses": 115,
+     "false_alarms": 12103,
+     "hit_rate": 0.827,
+     "false_alarm_ratio": 0.957,
+     "critical_success_index": 0.043,
+     "bias_ratio": 19.027,
+     "observed_km2": 2.39,
+     "predicted_km2": 45.53,
+     "mask_km2": 59.7
+    }
+   }
+  }
+ },
+ "gauges": {
+  "X.44": {
+   "role": "validation (peak) / calibration (pre-flood rise only)",
+   "observed_peak_m": 9.97,
+   "observed_peak_time": "2025-11-25 10:00",
+   "simulated_peak_m": 8.01,
+   "simulated_peak_time": "2025-11-24 22:50",
+   "peak_error_m": -1.96,
+   "peak_timing_error_h": -11.2,
+   "rmse_m": 1.31,
+   "mean_error_m": -1.02,
+   "n_compared": 230,
+   "model_bed_level_m": -2.22,
+   "model_ground_level_m": 3.04,
+   "bank_level_m": 7.15,
+   "observed_peak_over_bank_m": 2.82,
+   "simulated_peak_over_bank_m": 0.86
+  },
+  "X.90": {
+   "role": "inflow boundary",
+   "observed_peak_m": 12.18,
+   "observed_peak_time": "2025-11-24 23:00",
+   "simulated_peak_m": 10.82,
+   "simulated_peak_time": "2025-11-24 21:10",
+   "peak_error_m": -1.36,
+   "peak_timing_error_h": -1.8,
+   "rmse_m": 1.66,
+   "mean_error_m": -1.62,
+   "n_compared": 171,
+   "model_bed_level_m": -1.71,
+   "model_ground_level_m": 5.0,
+   "bank_level_m": 9.34,
+   "observed_peak_over_bank_m": 2.84,
+   "simulated_peak_over_bank_m": 1.48
+  },
+  "X.181": {
+   "role": "validation",
+   "observed_peak_m": 5.42,
+   "observed_peak_time": "2025-11-25 11:00",
+   "simulated_peak_m": 4.87,
+   "simulated_peak_time": "2025-11-25 00:50",
+   "peak_error_m": -0.55,
+   "peak_timing_error_h": -10.2,
+   "rmse_m": 0.67,
+   "mean_error_m": -0.45,
+   "n_compared": 229,
+   "model_bed_level_m": -5.17,
+   "model_ground_level_m": 2.14,
+   "bank_level_m": 5.0,
+   "observed_peak_over_bank_m": 0.42,
+   "simulated_peak_over_bank_m": -0.13
+  },
+  "ONE037": {
+   "role": "validation",
+   "observed_peak_m": 2.93,
+   "observed_peak_time": "2025-11-25 18:50",
+   "simulated_peak_m": 2.62,
+   "simulated_peak_time": "2025-11-26 03:00",
+   "peak_error_m": -0.31,
+   "peak_timing_error_h": 8.2,
+   "rmse_m": 0.18,
+   "mean_error_m": 0.16,
+   "n_compared": 1365,
+   "model_bed_level_m": -7.27,
+   "model_ground_level_m": 0.5,
+   "bank_level_m": 0.836,
+   "observed_peak_over_bank_m": 2.09,
+   "simulated_peak_over_bank_m": 1.78
+  },
+  "SLA007": {
+   "role": "validation",
+   "observed_peak_m": 3.11,
+   "observed_peak_time": "2025-11-26 05:00",
+   "simulated_peak_m": 4.61,
+   "simulated_peak_time": "2025-11-25 02:10",
+   "peak_error_m": 1.5,
+   "peak_timing_error_h": -26.8,
+   "rmse_m": 1.0,
+   "mean_error_m": 0.81,
+   "n_compared": 1160,
+   "model_bed_level_m": -0.24,
+   "model_ground_level_m": 1.18,
+   "bank_level_m": 1.592,
+   "observed_peak_over_bank_m": 1.52,
+   "simulated_peak_over_bank_m": 3.02
+  },
+  "X.174": {
+   "role": "context (Khlong Wa tributary)",
+   "observed_peak_m": 11.82,
+   "observed_peak_time": "2025-11-25 08:00",
+   "simulated_peak_m": 9.9,
+   "simulated_peak_time": "2025-11-21 23:50",
+   "peak_error_m": -1.92,
+   "peak_timing_error_h": -80.2,
+   "rmse_m": 2.01,
+   "mean_error_m": 0.39,
+   "n_compared": 207,
+   "model_bed_level_m": 7.76,
+   "model_ground_level_m": 10.68,
+   "bank_level_m": 8.88,
+   "observed_peak_over_bank_m": 2.94,
+   "simulated_peak_over_bank_m": 1.02
+  }
+ },
+ "reported_depths_and_impacts": [
+  {
+   "statement": "RID gauge X.44 (Ban Hat Yai Nai) peaked at 9.97 m MSL at 10:00 on 25 Nov 2025, 2.82 m above its 7.15 m bank level.",
+   "kind": "measured (gauge)",
+   "url": "https://api-v3.thaiwater.net/api/v1/thaiwater30/public/waterlevel_graph?station_type=tele_waterlevel&station_id=2591&start_date=2025-11-16&end_date=2025-11-30"
+  },
+  {
+   "statement": "GISTDA satellite map reported on 25 Nov 2025: over 50,000 rai (about 80 km2) flooded, more than 150,000 people affected, over 536 km of transport routes affected; worst zones 2-3 m deep, some places over 4 m.",
+   "kind": "press report of an agency map, not surveyed",
+   "url": "https://en.thairath.co.th/scoop/infographic/2897818"
+  },
+  {
+   "statement": "Some areas of Hat Yai were under more than 3 m of water.",
+   "kind": "press report",
+   "url": "https://www.nationthailand.com/sustaination/40058760"
+  }
+ ],
+ "calibration": {
+  "what_was_tuned": "Two numbers: the assumed bankfull depth of the U-Tapao channel below the local bank level, and one Manning coefficient applied to all channel cells.",
+  "tuned_against": "X.44 stage while the U-Tapao was still inside its banks (below 7.15 m MSL), before any overbank flow",
+  "window_local": [
+   "2025-11-19 00:00",
+   "2025-11-21 12:00"
+  ],
+  "n_observations": 58,
+  "not_used_for_tuning": "satellite flood extent; any stage after the window (including the flood peak and its timing); all other gauges",
+  "trials": [
+   {
+    "depth_m": 4.0,
+    "channel_n": 0.03,
+    "rmse_m": 1.107,
+    "mean_error_m": 1.058,
+    "wall_s": 150.0
+   },
+   {
+    "depth_m": 4.0,
+    "channel_n": 0.04,
+    "rmse_m": 1.303,
+    "mean_error_m": 1.252,
+    "wall_s": 145.8
+   },
+   {
+    "depth_m": 5.5,
+    "channel_n": 0.03,
+    "rmse_m": 0.995,
+    "mean_error_m": 0.916,
+    "wall_s": 143.6
+   },
+   {
+    "depth_m": 5.5,
+    "channel_n": 0.04,
+    "rmse_m": 1.175,
+    "mean_error_m": 1.118,
+    "wall_s": 142.2
+   },
+   {
+    "depth_m": 7.0,
+    "channel_n": 0.03,
+    "rmse_m": 0.46,
+    "mean_error_m": 0.174,
+    "wall_s": 142.7
+   },
+   {
+    "depth_m": 7.0,
+    "channel_n": 0.04,
+    "rmse_m": 0.543,
+    "mean_error_m": 0.38,
+    "wall_s": 142.7
+   },
+   {
+    "depth_m": 8.5,
+    "channel_n": 0.03,
+    "rmse_m": 0.585,
+    "mean_error_m": -0.41,
+    "wall_s": 147.2
+   },
+   {
+    "depth_m": 8.5,
+    "channel_n": 0.04,
+    "rmse_m": 0.438,
+    "mean_error_m": -0.224,
+    "wall_s": 143.0
+   }
+  ],
+  "chosen": {
+   "depth_m": 8.5,
+   "channel_n": 0.04,
+   "rmse_m": 0.438,
+   "mean_error_m": -0.224,
+   "wall_s": 143.0
+  }
+ },
+ "mass_balance": {
+  "baseline": {
+   "rain": 851337914.2,
+   "infiltration": 126506018.9,
+   "inflow": 809281573.7,
+   "boundary_level_net_out": 846103780.4,
+   "edge_out": 378699787.5,
+   "clipped": 0.0,
+   "initial_storage": 393984974.2,
+   "final_storage": 703294875.2,
+   "error_m3": -1.2814998626708984e-05,
+   "error_pct_of_input": -7.716998818859582e-13
+  },
+  "detention": {
+   "rain": 851337914.2,
+   "infiltration": 126510029.0,
+   "inflow": 809281573.7,
+   "boundary_level_net_out": 836991867.7,
+   "edge_out": 378699762.4,
+   "clipped": 0.0,
+   "initial_storage": 393984974.2,
+   "final_storage": 712402803.0,
+   "error_m3": -6.854534149169922e-06,
+   "error_pct_of_input": -4.127697042678983e-13
+  },
+  "channel": {
+   "rain": 851337914.2,
+   "infiltration": 126017843.5,
+   "inflow": 809281573.7,
+   "boundary_level_net_out": 844150598.5,
+   "edge_out": 378700043.7,
+   "clipped": 0.0,
+   "initial_storage": 394175193.0,
+   "final_storage": 705926195.2,
+   "error_m3": -1.8775463104248047e-05,
+   "error_pct_of_input": -1.1306300595163773e-12
+  },
+  "permeable": {
+   "rain": 851337914.2,
+   "infiltration": 127898775.0,
+   "inflow": 809281573.7,
+   "boundary_level_net_out": 844711387.7,
+   "edge_out": 378699666.9,
+   "clipped": 0.0,
+   "initial_storage": 393984974.2,
+   "final_storage": 703294632.6,
+   "error_m3": -2.2232532501220703e-05,
+   "error_pct_of_input": -1.3388095625384404e-12
+  }
+ },
+ "run_statistics": {
+  "baseline": {
+   "time_steps": 235338,
+   "wall_seconds": 438.7,
+   "channel_surface_roughness_p95_m": {
+    "max_over_frames": 0.841,
+    "median_over_frames": 0.018,
+    "note": "95th percentile, over main-river cells deeper than 1 m, of |water level - mean of the 3 x 3 neighbourhood|; values of a few centimetres mean no cell-to-cell oscillation"
+   }
+  },
+  "detention": {
+   "time_steps": 235337,
+   "wall_seconds": 446.2
+  },
+  "channel": {
+   "time_steps": 235337,
+   "wall_seconds": 438.5
+  },
+  "permeable": {
+   "time_steps": 235337,
+   "wall_seconds": 440.0
+  }
+ },
+ "comparison_with_reported_impacts": {
+  "note": "The reported figures are for the whole event as mapped by GISTDA and are not limited to this model domain, so this is an order-of-magnitude check only.",
+  "flooded_area_km2": {
+   "simulated_over_0p3m_in_domain": 172.14,
+   "reported": 80.0
+  },
+  "people": {
+   "simulated_in_water_over_0p3m": 97600,
+   "reported_affected": 150000
+  },
+  "road_km": {
+   "simulated_cut": 800.7,
+   "reported_affected": 536
+  }
+ }
+}

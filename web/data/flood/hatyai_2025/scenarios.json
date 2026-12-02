@@ -1,0 +1,173 @@
+{
+ "baseline_key": "baseline",
+ "metrics_note": "Every row is a full re-run of the same event with the same rain, inflow and downstream level. Flooded means maximum depth of 0.3 m or more above the original ground, outside permanent water.",
+ "scenarios": [
+  {
+   "id": "baseline",
+   "label": "No change (the event as simulated)",
+   "design": {},
+   "results": {
+    "flooded_area_km2": 172.14,
+    "flooded_area_over_1m_km2": 105.57,
+    "flood_volume_on_land_million_m3": 260.63,
+    "buildings_over_0p3m": 42279,
+    "buildings_over_1p0m": 16781,
+    "road_km_cut": 800.7,
+    "major_road_km_cut": 173.9,
+    "people_in_water_over_0p3m": 97600
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": 0.0,
+    "flooded_area_over_1m_km2": 0.0,
+    "flood_volume_on_land_million_m3": 0.0,
+    "buildings_over_0p3m": 0,
+    "buildings_over_1p0m": 0,
+    "road_km_cut": 0.0,
+    "major_road_km_cut": 0.0,
+    "people_in_water_over_0p3m": 0
+   },
+   "mass_balance_error_pct_of_input": -7.716998818859582e-13,
+   "max_depth": {
+    "image": "scenarios/baseline_max_depth.png",
+    "data": "scenarios/baseline_max_depth.data.png"
+   }
+  },
+  {
+   "id": "detention",
+   "label": "Detention basin on the U-Tapao floodplain between gauge X.90 and the city",
+   "design": {
+    "bbox": [
+     100.4447,
+     6.94,
+     100.466,
+     6.975
+    ],
+    "max_ground_m": 8.0,
+    "depth_m": 3.0,
+    "pond_cells": 972,
+    "pond_area_km2": 3.497706325437922,
+    "pond_volume_million_m3": 10.493118976313767,
+    "excavation_depth_m": 3.0,
+    "ground_level_limit_m": 8.0,
+    "mean_ground_level_m": 6.439937872896469
+   },
+   "results": {
+    "flooded_area_km2": 171.53,
+    "flooded_area_over_1m_km2": 104.94,
+    "flood_volume_on_land_million_m3": 258.46,
+    "buildings_over_0p3m": 42173,
+    "buildings_over_1p0m": 16763,
+    "road_km_cut": 798.3,
+    "major_road_km_cut": 174.3,
+    "people_in_water_over_0p3m": 97700
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": -0.61,
+    "flooded_area_over_1m_km2": -0.63,
+    "flood_volume_on_land_million_m3": -2.17,
+    "buildings_over_0p3m": -106,
+    "buildings_over_1p0m": -18,
+    "road_km_cut": -2.4,
+    "major_road_km_cut": 0.4,
+    "people_in_water_over_0p3m": 100
+   },
+   "mass_balance_error_pct_of_input": -4.127697042678983e-13,
+   "max_depth": {
+    "image": "scenarios/detention_max_depth.png",
+    "data": "scenarios/detention_max_depth.data.png"
+   },
+   "change_map": {
+    "image": "scenarios/detention_change.png",
+    "data": "scenarios/detention_change.data.png"
+   }
+  },
+  {
+   "id": "channel",
+   "label": "Khlong R.1 (Khlong Phuminat Damri) bypass: bed lowered 1.5 m and widened by one cell along its full length in the domain",
+   "design": {
+    "river": "Khlong R.1",
+    "deepen_m": 1.5,
+    "widen_cells": 1,
+    "reach_cells": 421,
+    "reach_length_km": 25.26,
+    "cells_added_by_widening": 741
+   },
+   "results": {
+    "flooded_area_km2": 156.82,
+    "flooded_area_over_1m_km2": 90.7,
+    "flood_volume_on_land_million_m3": 218.24,
+    "buildings_over_0p3m": 32707,
+    "buildings_over_1p0m": 10982,
+    "road_km_cut": 660.3,
+    "major_road_km_cut": 137.7,
+    "people_in_water_over_0p3m": 74600
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": -15.32,
+    "flooded_area_over_1m_km2": -14.87,
+    "flood_volume_on_land_million_m3": -42.39,
+    "buildings_over_0p3m": -9572,
+    "buildings_over_1p0m": -5799,
+    "road_km_cut": -140.4,
+    "major_road_km_cut": -36.2,
+    "people_in_water_over_0p3m": -23000
+   },
+   "mass_balance_error_pct_of_input": -1.1306300595163773e-12,
+   "max_depth": {
+    "image": "scenarios/channel_max_depth.png",
+    "data": "scenarios/channel_max_depth.data.png"
+   },
+   "change_map": {
+    "image": "scenarios/channel_change.png",
+    "data": "scenarios/channel_change.data.png"
+   }
+  },
+  {
+   "id": "permeable",
+   "label": "Permeable ground across the Hat Yai municipal core (built-up cells only)",
+   "design": {
+    "bbox": [
+     100.455,
+     6.985,
+     100.495,
+     7.03
+    ],
+    "infil_mm_h": 8.0,
+    "storage_mm": 100.0,
+    "cells_changed": 4396,
+    "area_km2": 15.81884465702171,
+    "infiltration_mm_h": 8.0,
+    "added_storage_million_m3": 1.423696019131954
+   },
+   "results": {
+    "flooded_area_km2": 172.14,
+    "flooded_area_over_1m_km2": 105.57,
+    "flood_volume_on_land_million_m3": 260.63,
+    "buildings_over_0p3m": 42279,
+    "buildings_over_1p0m": 16781,
+    "road_km_cut": 800.7,
+    "major_road_km_cut": 173.9,
+    "people_in_water_over_0p3m": 97600
+   },
+   "change_from_baseline": {
+    "flooded_area_km2": 0.0,
+    "flooded_area_over_1m_km2": 0.0,
+    "flood_volume_on_land_million_m3": 0.0,
+    "buildings_over_0p3m": 0,
+    "buildings_over_1p0m": 0,
+    "road_km_cut": 0.0,
+    "major_road_km_cut": 0.0,
+    "people_in_water_over_0p3m": 0
+   },
+   "mass_balance_error_pct_of_input": -1.3388095625384404e-12,
+   "max_depth": {
+    "image": "scenarios/permeable_max_depth.png",
+    "data": "scenarios/permeable_max_depth.data.png"
+   },
+   "change_map": {
+    "image": "scenarios/permeable_change.png",
+    "data": "scenarios/permeable_change.data.png"
+   }
+  }
+ ]
+}

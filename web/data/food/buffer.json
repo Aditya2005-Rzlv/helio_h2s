@@ -1,0 +1,9 @@
+{
+ "asOf": "2026-09-01",
+ "riceMt": 39.05,
+ "wheatMt": 47.99,
+ "totalMt": 87.05,
+ "normMt": 41.12,
+ "source": "Food Corporation of India stock position, via Dataful (dataful.in/datasets/14292), accessed 2026-10-17",
+ "normSource": "DFPD buffer norms (2015), incl. strategic reserve"
+}

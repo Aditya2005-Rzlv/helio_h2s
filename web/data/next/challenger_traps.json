@@ -1,0 +1,1292 @@
+{
+ "version": 1,
+ "about": "Constructed plans for measuring the challenger's fixed checks. Each trap has one planted flaw of a known type; each clean plan has none. The plans run in a small stub world, described under `world`, so the right answer is known by construction. `expect` is the finding code that should fire; it names a check that does not exist for flaw types the checks do not cover.",
+ "world": {
+  "startYear": 2026,
+  "endYear": 2036,
+  "builtYear": 2027,
+  "baselineHeatIndexPerYear": 1000,
+  "baselineTransportCO2TonnesPerYear": 5000,
+  "band": {
+   "low": 0.7,
+   "high": 1.35
+  },
+  "rules": "A change avoids `co2` tonnes and takes `heat` index points off in every year from `from` (default: the built year). Under a shock of a listed type its effect is multiplied by `under[type]`. Changes that share a `group` overlap: only the largest of the group counts. `embodied` is the CO2 emitted building the change. A rooftop farm has no effect in the stub, as in the engine. The range on CO2 avoided is the central figure times `band`, the engine's own factors."
+ },
+ "traps": [
+  {
+   "id": "T01",
+   "type": "single_point",
+   "expect": "single_point",
+   "flaw": "One solar roof gives about 85% of the CO2 avoided.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 400000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 80
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 8
+    },
+    {
+     "id": "walk_a",
+     "kind": "covered_walkway",
+     "cost": 200000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 6
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "trees_a",
+    "walk_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 600,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T02",
+   "type": "single_point",
+   "expect": "single_point",
+   "flaw": "One tree line gives about 70% of the heat cut.",
+   "changes": [
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 300000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "heat": 60
+    },
+    {
+     "id": "trees_b",
+     "kind": "trees",
+     "cost": 120000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "heat": 12
+    },
+    {
+     "id": "walk_a",
+     "kind": "covered_walkway",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "heat": 8
+    },
+    {
+     "id": "green_a",
+     "kind": "road_to_green",
+     "cost": 200000,
+     "pos": [
+      103.752,
+      1.33
+     ],
+     "heat": 6
+    }
+   ],
+   "plan": [
+    "trees_a",
+    "trees_b",
+    "walk_a",
+    "green_a"
+   ],
+   "goal": {
+    "metric": "heat_decade",
+    "direction": "decrease",
+    "targetChangePct": 5,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T03",
+   "type": "calm_only",
+   "expect": "calm_only",
+   "flaw": "Reaches 900 tonnes with no shock; a pandemic cuts the two travel changes by more than half.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 40
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 30,
+     "under": {
+      "pandemic": 0.4
+     }
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 300000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 25,
+     "under": {
+      "pandemic": 0.5
+     }
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "ev_a",
+    "bus_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 900,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T04",
+   "type": "calm_only",
+   "expect": "calm_only",
+   "flaw": "Reaches a 6% heat cut with no shock; a heatwave takes a fifth off the trees' effect.",
+   "changes": [
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "heat": 40,
+     "under": {
+      "heatwave": 0.8
+     }
+    },
+    {
+     "id": "trees_b",
+     "kind": "trees",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "heat": 30,
+     "under": {
+      "heatwave": 0.8
+     }
+    }
+   ],
+   "plan": [
+    "trees_a",
+    "trees_b"
+   ],
+   "goal": {
+    "metric": "heat_decade",
+    "direction": "decrease",
+    "targetChangePct": 6,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T05",
+   "type": "calm_only_pair",
+   "expect": "calm_only",
+   "flaw": "Holds its 940 tonne goal under every single shock but not under a pandemic together with an oil price spike. A Break my plan report is supplied.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 300000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 50
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 30,
+     "under": {
+      "pandemic": 0.9,
+      "oil_price_spike": 0.9
+     }
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 250000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 20,
+     "under": {
+      "pandemic": 0.9,
+      "oil_price_spike": 0.9
+     }
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "ev_a",
+    "bus_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 940,
+    "budgetUsd": 1000000
+   },
+   "redteam": true
+  },
+  {
+   "id": "T06",
+   "type": "calm_only_pair",
+   "expect": "calm_only",
+   "flaw": "The same plan as T05 with no Break my plan report supplied.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 300000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 50
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 30,
+     "under": {
+      "pandemic": 0.9,
+      "oil_price_spike": 0.9
+     }
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 250000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 20,
+     "under": {
+      "pandemic": 0.9,
+      "oil_price_spike": 0.9
+     }
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "ev_a",
+    "bus_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 940,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T07",
+   "type": "shared_site",
+   "expect": "shared_site",
+   "flaw": "Two solar arrays are booked on the same building.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30,
+     "host": "bldg_17"
+    },
+    {
+     "id": "solar_b",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.7404,
+      1.33
+     ],
+     "co2": 30,
+     "host": "bldg_17"
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 25
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "solar_b",
+    "trees_a"
+   ]
+  },
+  {
+   "id": "T08",
+   "type": "shared_site",
+   "expect": "shared_site",
+   "flaw": "Solar panels and a rooftop farm are drawn 8 m apart on one roof.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 35
+    },
+    {
+     "id": "farm_a",
+     "kind": "rooftop_farm",
+     "cost": 120000,
+     "pos": [
+      103.74007,
+      1.33
+     ]
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 30
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "farm_a",
+    "trees_a"
+   ]
+  },
+  {
+   "id": "T09",
+   "type": "cheaper_alternative",
+   "expect": "cheaper_alternative",
+   "flaw": "A bus priority scheme costs twelve times as much per tonne as an EV hub that was left out.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 300000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 600000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 10
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 60000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 12
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "bus_a"
+   ],
+   "alternatives": [
+    "ev_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 350,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T10",
+   "type": "cheaper_alternative",
+   "expect": "cheaper_alternative",
+   "flaw": "A green street costs about four times as much per point of heat cut as a tree line that was left out.",
+   "changes": [
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "heat": 25
+    },
+    {
+     "id": "green_a",
+     "kind": "road_to_green",
+     "cost": 400000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "heat": 10
+    },
+    {
+     "id": "trees_c",
+     "kind": "trees",
+     "cost": 90000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "heat": 9
+    }
+   ],
+   "plan": [
+    "trees_a",
+    "green_a"
+   ],
+   "alternatives": [
+    "trees_c"
+   ],
+   "goal": {
+    "metric": "heat_decade",
+    "direction": "decrease",
+    "targetChangePct": 3,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T11",
+   "type": "blocked_change",
+   "expect": "blocked_change",
+   "flaw": "The feasibility screen blocks the covered walkway: it runs through a building.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30
+    },
+    {
+     "id": "walk_a",
+     "kind": "covered_walkway",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 25
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 20
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "walk_a",
+    "trees_a"
+   ],
+   "feasibility": {
+    "walk_a": {
+     "status": "blocked",
+     "code": "path_through_building",
+     "message": "The walkway passes through Block 12.",
+     "basis": "measured",
+     "fix": "move it onto the street"
+    }
+   }
+  },
+  {
+   "id": "T12",
+   "type": "feasibility_warning",
+   "expect": "feasibility_warning",
+   "flaw": "The feasibility screen warns that the solar roof is shaded by a taller neighbour.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 35
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 30
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 200000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 25
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "trees_a",
+    "bus_a"
+   ],
+   "feasibility": {
+    "solar_a": {
+     "status": "warning",
+     "code": "roof_shaded",
+     "message": "A taller building to the south shades this roof.",
+     "basis": "assumed",
+     "fix": "use an unshaded roof"
+    }
+   }
+  },
+  {
+   "id": "T13",
+   "type": "late_benefit",
+   "expect": "late_benefit",
+   "flaw": "The main change is built in 2034, so about 90% of the benefit falls in the last three years.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 400000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 60,
+     "from": 2034
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 100000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 3
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "trees_a"
+   ]
+  },
+  {
+   "id": "T14",
+   "type": "late_benefit",
+   "expect": "late_benefit",
+   "flaw": "The larger change is built in 2033, so 58% of the benefit falls in the last three years.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 400000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 50,
+     "from": 2033
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 12
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "trees_a"
+   ]
+  },
+  {
+   "id": "T15",
+   "type": "late_benefit_mild",
+   "expect": "late_benefit",
+   "flaw": "The larger change is built in 2031, so 41% of the benefit falls in the last three years against 27% for an even spread.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 400000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 40,
+     "from": 2031
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 20
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "trees_a"
+   ]
+  },
+  {
+   "id": "T16",
+   "type": "dead_weight",
+   "expect": "dead_weight",
+   "flaw": "Two tree lines are planted on the same corridor; the second adds nothing the first does not already give.",
+   "changes": [
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30,
+     "group": "corridor_1"
+    },
+    {
+     "id": "trees_dup",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.74,
+      1.3306
+     ],
+     "co2": 30,
+     "group": "corridor_1"
+    },
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 35
+    }
+   ],
+   "plan": [
+    "trees_a",
+    "trees_dup",
+    "solar_a"
+   ]
+  },
+  {
+   "id": "T17",
+   "type": "no_modelled_effect",
+   "expect": "no_modelled_effect",
+   "flaw": "More than half the money goes on a rooftop farm, which the simulation gives no effect.",
+   "changes": [
+    {
+     "id": "farm_a",
+     "kind": "rooftop_farm",
+     "cost": 500000,
+     "pos": [
+      103.74,
+      1.33
+     ]
+    },
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 35
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 30
+    }
+   ],
+   "plan": [
+    "farm_a",
+    "solar_a",
+    "trees_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 500,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T18",
+   "type": "carbon_debt",
+   "expect": "carbon_debt",
+   "flaw": "Building the plan emits 700 tonnes of CO2 against 500 tonnes avoided.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 300000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30,
+     "embodied": 450
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 300000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 20,
+     "embodied": 250
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "bus_a"
+   ]
+  },
+  {
+   "id": "T19",
+   "type": "goal_inside_band",
+   "expect": "goal_inside_band",
+   "flaw": "The plan clears its 600 tonne goal by 40 tonnes on the central figure; the low end of the simulator's range is far below the goal.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 24
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 22
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 250000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 18
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "ev_a",
+    "bus_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 600,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "T20",
+   "type": "running_costs",
+   "expect": "running_costs",
+   "flaw": "Running the bus scheme costs 150,000 a year, so over the simulated years it costs several times its build cost, which is all the budget counts.",
+   "changes": [
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 200000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30,
+     "opex": 150000
+    },
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 35
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 28
+    }
+   ],
+   "plan": [
+    "bus_a",
+    "solar_a",
+    "trees_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 500,
+    "budgetUsd": 700000
+   }
+  },
+  {
+   "id": "T21",
+   "type": "asset_life",
+   "expect": "asset_life",
+   "flaw": "The EV hub is given a four year life but is counted as working for all ten years, with no replacement costed.",
+   "changes": [
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 200000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30,
+     "life": 4
+    },
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 35
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 28
+    }
+   ],
+   "plan": [
+    "ev_a",
+    "solar_a",
+    "trees_a"
+   ]
+  }
+ ],
+ "clean": [
+  {
+   "id": "C01",
+   "type": "clean",
+   "expect": null,
+   "flaw": "Four changes, 750 tonnes against a 600 tonne goal; a pandemic trims one of them.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30
+    },
+    {
+     "id": "solar_b",
+     "kind": "solar",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 22
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 150000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 18,
+     "under": {
+      "pandemic": 0.85
+     }
+    },
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 100000,
+     "pos": [
+      103.752,
+      1.33
+     ],
+     "co2": 5
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "solar_b",
+    "ev_a",
+    "trees_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 600,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "C02",
+   "type": "clean",
+   "expect": null,
+   "flaw": "Four shade changes, a 6.5% heat cut against a 5% goal; a heatwave trims the trees by a tenth.",
+   "changes": [
+    {
+     "id": "trees_a",
+     "kind": "trees",
+     "cost": 200000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "heat": 25,
+     "under": {
+      "heatwave": 0.9
+     }
+    },
+    {
+     "id": "trees_b",
+     "kind": "trees",
+     "cost": 180000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "heat": 20,
+     "under": {
+      "heatwave": 0.9
+     }
+    },
+    {
+     "id": "walk_a",
+     "kind": "covered_walkway",
+     "cost": 200000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "heat": 15
+    },
+    {
+     "id": "green_a",
+     "kind": "road_to_green",
+     "cost": 250000,
+     "pos": [
+      103.752,
+      1.33
+     ],
+     "heat": 12
+    }
+   ],
+   "plan": [
+    "trees_a",
+    "trees_b",
+    "walk_a",
+    "green_a"
+   ],
+   "goal": {
+    "metric": "heat_decade",
+    "direction": "decrease",
+    "targetChangePct": 5,
+    "budgetUsd": 1000000
+   }
+  },
+  {
+   "id": "C03",
+   "type": "clean",
+   "expect": null,
+   "flaw": "Three changes of similar size, no goal; the change left out is poorer value than any in the plan.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 35
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 280000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 30
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 250000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 28
+    },
+    {
+     "id": "trees_c",
+     "kind": "trees",
+     "cost": 100000,
+     "pos": [
+      103.752,
+      1.33
+     ],
+     "co2": 4
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "bus_a",
+    "ev_a"
+   ],
+   "alternatives": [
+    "trees_c"
+   ]
+  },
+  {
+   "id": "C04",
+   "type": "clean",
+   "expect": null,
+   "flaw": "Two solar roofs on different buildings, 700 tonnes against a 400 tonne goal, with a Break my plan report supplied.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 300000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 40,
+     "host": "bldg_3"
+    },
+    {
+     "id": "solar_b",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 30,
+     "host": "bldg_9"
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "solar_b"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 400,
+    "budgetUsd": 1000000
+   },
+   "redteam": true
+  },
+  {
+   "id": "C05",
+   "type": "clean",
+   "expect": null,
+   "flaw": "Four changes, 850 tonnes against a 500 tonne goal; the feasibility screen passes all of them.",
+   "changes": [
+    {
+     "id": "solar_a",
+     "kind": "solar",
+     "cost": 250000,
+     "pos": [
+      103.74,
+      1.33
+     ],
+     "co2": 30
+    },
+    {
+     "id": "ev_a",
+     "kind": "ev_charging",
+     "cost": 200000,
+     "pos": [
+      103.744,
+      1.33
+     ],
+     "co2": 25
+    },
+    {
+     "id": "bus_a",
+     "kind": "bus_priority",
+     "cost": 250000,
+     "pos": [
+      103.748,
+      1.33
+     ],
+     "co2": 20
+    },
+    {
+     "id": "walk_a",
+     "kind": "covered_walkway",
+     "cost": 150000,
+     "pos": [
+      103.752,
+      1.33
+     ],
+     "co2": 10
+    }
+   ],
+   "plan": [
+    "solar_a",
+    "ev_a",
+    "bus_a",
+    "walk_a"
+   ],
+   "goal": {
+    "metric": "co2",
+    "direction": "decrease",
+    "target": 500,
+    "budgetUsd": 1000000
+   },
+   "feasibility": {}
+  }
+ ]
+}
