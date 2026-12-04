@@ -1,4 +1,4 @@
-// HELIOS: warning rule design for heat and heavy rain. Pure code: no I/O, no randomness, no clock.
+// HELIOS Next: warning rule design for heat and heavy rain. Pure code: no I/O, no randomness, no clock.
 //
 // An officer writes a warning rule for one part of a city ("warn when the daily maximum has been at or
 // above 38 °C for 2 days running") and this file replays it over a daily record to count how often it

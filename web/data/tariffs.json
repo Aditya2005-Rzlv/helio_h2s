@@ -37,7 +37,7 @@
   "performance_ratio": 0.75,
   "om_usd_per_kwp_year": 18,
   "climate": "tropical",
-  "verified_policy": "SolarNova programme; EMA target 2 GWp solar by 2030 under Singapore Green Plan 2030.",
+  "verified_policy": "SolarNova programme; EMA target 3 GWp solar by 2030 (raised on 2 March 2026 after 2 GWp was reached in 2025) under Singapore Green Plan 2030.",
   "grid_decline_per_year": 0.026,
   "grid_decline_label": "policy pathway (EMA targets, as in data/policy)"
  },

@@ -1,4 +1,4 @@
-// The HELIO Flow year loop: each year the city first evolves under the chosen
+// The HELIOS Flow year loop: each year the city first evolves under the chosen
 // Green Plan pathway (cleaner grid, cleaner fleets, growing cycling network),
 // then user modifiers apply on top, then agents re-choose modes. Avoided CO₂ is
 // measured against the policy-evolved baseline — your changes are credited only
@@ -600,7 +600,7 @@ function assumptionLedger(
     { name: "Annualisation basis", value: "daily → yearly × 250 (weekday operational year)", label: "measured", source: "Excludes weekend/off-peak travel — CO2/yr is a weekday-commute basis, not full 365-day activity" },
     { name: "OD travel demand", value: "LTA fare-card OD, monthly → avg weekday", label: "measured", source: "LTA DataMall PV/ODBus + PV/ODTrain" },
     { name: "Bus wait time", value: "measured headway override", label: "measured", source: "LTA BusServices dispatch frequencies" },
-    { name: "Grid carbon factor", value: `${g(py0.gridKgPerKWh)} → ${g(pyN.gridKgPerKWh)} kgCO₂/kWh (${startYear}→${endYear})`, label: "policy pathway", source: "EMA 2024 base · 2 GWp solar 2030 + 4 GW low-carbon imports 2035" },
+    { name: "Grid carbon factor", value: `${g(py0.gridKgPerKWh)} → ${g(pyN.gridKgPerKWh)} kgCO₂/kWh (${startYear}→${endYear})`, label: "policy pathway", source: "EMA 2024 base · 3 GWp solar 2030 + about 6 GW low-carbon imports 2035" },
     { name: "Car fleet EF", value: `${e(py0.efByMode.car)} → ${e(pyN.efByMode.car)} gCO₂/pkm`, label: "policy pathway", source: "LTA fleet mix 2025 + all-new-clean registrations from 2030" },
     { name: "Bus fleet EF", value: `${e(py0.efByMode.bus)} → ${e(pyN.efByMode.bus)} gCO₂/pkm (electric share ${Math.round(py0.busElectricShare * 100)}%→${Math.round(pyN.busElectricShare * 100)}%)`, label: "policy pathway", source: "Green Plan: half of bus fleet electric by 2030; e-bus 0.065 kWh/pkm × grid" },
     { name: "Cycling network rollout", value: `district proportional share (comfort +${g(pyN.cycleComfortBonus)}, reach +${g(pyN.cycleMaxKmExtension)} km by ${endYear})`, label: "policy pathway", source: "Green Plan ~1,300 km cycling paths by 2030" },

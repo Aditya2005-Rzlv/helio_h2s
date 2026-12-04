@@ -9,6 +9,7 @@ import {
   BUILT_CHECK_DISCLAIMER, builtCheckPrompt, coerceBuiltCheck, expectedEvidence, importanceOf, importanceReason, summaryLine,
   type BuiltCheckResult, type ExpectedEvidence, type Importance,
 } from "./builtCheck";
+import { decidePhoto, photoDisagreement } from "./decisions";
 import { combineReadings, coverageSummary, coerceReaderExtras, extraQuestions, readingFrom, walkthroughPrompt, READERS, type Coverage, type DualRead, type ReaderExtras, type ReaderReading, type ReaderSpec } from "./dualRead";
 import type { IntegrityCheck } from "./evidence";
 import { geminiText, stripFences } from "./translate";
@@ -233,7 +234,15 @@ export async function runDualBuiltCheck(
   opts: { key?: string; replay?: string; read?: PhotoReader } = {}
 ): Promise<Outcome<BuiltCheckResponse & { dual: DualRead; coverage: Coverage; recorded?: { at: string } }>> {
   const expected = input.expected ?? expectedEvidence(input.modifier);
-  const { dual, responses } = await dualRead({ modifier: input.modifier, year: input.year, expected, bytes: input.bytes, mimeType: input.mimeType }, opts);
+  // Google's decision model is asked about the same photo at the same time, where a key is set and
+  // the readers are the real ones. Its probabilities are shown beside the readers and never decide.
+  const decisionP = opts.key && !opts.read && photoReader === geminiReader ? decidePhoto(expected.items, input.bytes, input.mimeType, { key: opts.key }).catch(() => null) : Promise.resolve(null);
+  const [{ dual, responses }, decision] = await Promise.all([dualRead({ modifier: input.modifier, year: input.year, expected, bytes: input.bytes, mimeType: input.mimeType }, opts), decisionP]);
+  if (decision) {
+    dual.decision = decision;
+    const doubt = photoDisagreement(decision, dual.items[0]?.agreed === "present");
+    if (doubt) dual.decisionNote = doubt;
+  }
   const base = responses[0] ?? responses[1];
   if (!base) return fail(502, `Neither reader gave a usable reading; nothing was assumed. ${dual.triggers.join(" ")}`.trim());
   const value = assemble(input.modifier, input.year, { ...base.result, verdict: dual.verdict ?? "cannot_judge" }, expected);

@@ -4,6 +4,7 @@
 // what they DO next: a fundable, phased, sourced action plan they take to a
 // committee. Data → Decision → ACTION. Exports to PDF + PowerPoint.
 
+import { readBrand } from "@/lib/next/brand";
 import { useEffect, useMemo, useState } from "react";
 import {
   X, Printer, FileDown, Loader2, CalendarClock, Coins, Wrench, ShieldAlert,
@@ -156,7 +157,7 @@ export default function ActPanel({
         recyclablePct: passport.avgRecyclablePct,
         cradleToGraveTonnes: passport.totalCradleToGraveTonnesCO2,
         fleetSummary: fleet?.summary ?? null,
-      });
+      }, readBrand(typeof window === "undefined" ? null : window.localStorage));
     } finally {
       setExporting(false);
     }
@@ -174,7 +175,7 @@ export default function ActPanel({
             <button onClick={exportPptx} disabled={exporting} className="flex items-center gap-1.5 rounded-lg bg-solar-400/90 hover:bg-solar-400 text-black px-3 py-1.5 text-[11px] font-medium disabled:opacity-40">
               {exporting ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />} PowerPoint
             </button>
-            <button onClick={onClose} className="text-white/50 hover:text-white p-1.5"><X size={16} /></button>
+            <button type="button" onClick={onClose} aria-label="Close the brief" title="Close the brief" className="text-white/50 hover:text-white p-1.5"><X size={16} aria-hidden /></button>
           </div>
         </div>
 
@@ -222,7 +223,7 @@ export default function ActPanel({
               {[
                 { k: "Embodied vs operational carbon", ok: !result.summary.netNegativeOnCarbon },
                 { k: "Grid / manufacturing shift", ok: result.summary.netCO2AvoidedTonnes >= 0 },
-                { k: "Heat / comfort co-benefit", ok: result.summary.heatExposureReducedPct >= 1 || !result.summary.netNegativeOnCarbon },
+                ...(result.summary.heatExposureReducedPct >= 1 || kinds.includes("greenery") || kinds.includes("walkway") ? [{ k: "Heat / comfort co-benefit", ok: result.summary.heatExposureReducedPct >= 1 || !result.summary.netNegativeOnCarbon }] : []),
                 { k: "Carbon payback within horizon", ok: result.summary.carbonPaybackYear !== null },
               ].map((c) => (
                 <span
@@ -539,12 +540,14 @@ export default function ActPanel({
           </Section>
 
           {/* 13. Back-test — live engine vs real measured before/after outcomes. */}
-          <Section icon={<LineChart size={12} />} title="Back-test vs real built projects">
-            <BacktestPanel compact />
-          </Section>
+          {kinds.some((k) => k === "cycling" || k === "walkway" || k === "greenery") && (
+            <Section icon={<LineChart size={12} />} title="Back-test vs real built projects">
+              <BacktestPanel compact />
+            </Section>
+          )}
 
-          {/* 14. Failure gallery — proof HELIO rejects bad interventions. */}
-          <Section icon={<ShieldAlert size={12} />} title="What HELIO rejects (stress test)">
+          {/* 14. Failure gallery — proof HELIOS rejects bad interventions. */}
+          <Section icon={<ShieldAlert size={12} />} title="What HELIOS rejects (stress test)">
             <FailureGallery compact />
           </Section>
 

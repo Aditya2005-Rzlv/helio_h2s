@@ -1,0 +1,28 @@
+{
+  "measuredAt": "2026-12-02",
+  "set": "ml/chat-intent/data_hard/hard_test.jsonl",
+  "instructions": 188,
+  "counts": "input tokens only",
+  "longWay": {
+    "what": "Gemini function calling as the chat route sends it (gemini-3.8-flash), no place list",
+    "counter": "Gemini API countTokens",
+    "total": 270935,
+    "median": 1418.5,
+    "min": 1400,
+    "max": 1493
+  },
+  "ourWay": {
+    "what": "fine-tuned google/gemma-3-270m-it reader prompt",
+    "counter": "the model's own tokenizer",
+    "total": 45213,
+    "median": 239,
+    "min": 222,
+    "max": 268
+  },
+  "savingPct": 83.3,
+  "firstInstructionAlone": {
+    "text": "we could use some shade along Jurong Lake",
+    "geminiTokens": 10
+  },
+  "note": "The two counts use each model's own tokenizer, so a token is not the same unit on both sides. Output tokens are not counted."
+}

@@ -1,6 +1,6 @@
 "use client";
 
-// HELIO — Mission Control connects city models and the India solar hub.
+// HELIOS — Mission Control connects city models and the India solar hub.
 // The Google 3D globe flies between destinations with a cinematic swoop,
 // then hands off into each city's specialised module. This is the demo's spine.
 

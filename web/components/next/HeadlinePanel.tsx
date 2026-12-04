@@ -11,7 +11,7 @@ import { Label } from "@/components/v2/ui";
 import { SHOCK_PRESETS } from "@/lib/compass/flow/scenario";
 import { SG_CATEGORIES, SG_CATEGORY_IDS, SG_PRESETS, simulateSgShock, type SgCategoryId, type SgCut, type SgShockResult } from "@/lib/food/sgImports";
 import {
-  EXAMPLE_HEADLINES, MAX_CUTS, MAX_HEADLINE_CHARS, MAX_WEEKS, NOT_UNDERSTOOD,
+  EXAMPLE_HEADLINES, NEWS_AGENT, agentSteps, MAX_CUTS, MAX_HEADLINE_CHARS, MAX_WEEKS, NOT_UNDERSTOOD,
   describeParsed, parseHeadlineLocally, sourcesFor, validateParsed, type ParsedHeadline,
 } from "@/lib/next/headline";
 
@@ -105,9 +105,18 @@ export default function HeadlinePanel({ onCityShocks, onFoodCuts }: HeadlinePane
   return (
     <div className="space-y-3 text-[12px] text-white/80">
       <div>
-        <Label>Headline to simulation</Label>
-        <div className="mt-0.5 text-[11px] leading-snug text-white/50">Paste a news headline. HELIOS reads it as a food import cut or a city shock, shows you the reading, and runs it once you agree.</div>
+        <Label>{NEWS_AGENT} · the news agent</Label>
+        <div className="mt-0.5 text-[11px] leading-snug text-white/50">Paste a news headline. {NEWS_AGENT} reads it as a food import cut or a city shock, checks its own reading, shows it to you, and runs it once you agree.</div>
       </div>
+
+      <ol aria-label={`What ${NEWS_AGENT} is doing`} className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+        {agentSteps({ loading, reader: reading?.source ?? null, understood: Boolean(parsed), readAs: parsed ? describeParsed(parsed) : undefined, ran: ran ? (ran.kind === "food" ? ran.readAs : ran.label) : null }).map((st, i) => (
+          <li key={st.id} title={st.detail} className={`rounded-[4px] border px-2 py-1.5 leading-snug ${st.state === "now" ? "border-signal-300/60 bg-signal-400/10" : st.state === "done" ? "border-line bg-white/[0.04]" : st.state === "stopped" ? "border-warn-400/40 bg-warn-400/5" : "border-line opacity-55"}`}>
+            <div className="text-[11.5px] text-white">{i + 1}. {st.label}</div>
+            <div className="mono text-[9.5px] uppercase tracking-wider text-white/45">{st.by} · {st.state === "now" ? "now" : st.state === "done" ? "done" : st.state === "stopped" ? "stopped" : "waiting"}</div>
+          </li>
+        ))}
+      </ol>
 
       <div className="space-y-1.5">
         <textarea
@@ -263,7 +272,6 @@ export default function HeadlinePanel({ onCityShocks, onFoodCuts }: HeadlinePane
           <ul className="space-y-1 text-[11.5px] leading-snug text-white/80">
             {ran.result.explanation.map((line, i) => <li key={i}>{line}</li>)}
           </ul>
-          <div className="text-[10.5px] leading-snug text-white/40">{ran.result.caveats[0]}</div>
         </div>
       )}
     </div>

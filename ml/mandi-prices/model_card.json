@@ -1,0 +1,545 @@
+{
+ "name": "HELIOS measured cereal price response",
+ "purpose": "Measures how far retail rice and wheat prices in a state move when that state's harvest moves against trend, to check the assumed pass-through the food engine uses.",
+ "builtAt": "2026-11-29",
+ "label": "Every figure below is measured: computed by estimate.py from the files listed in SOURCES.md and the stored yield back-test.",
+ "data": {
+  "prices": "work/prices_monthly.csv (clean.py)",
+  "yields": "web/data/food/backtest.json actuals, weighted to state by district production",
+  "cells": 782,
+  "states": 29,
+  "cropYears": [
+   2004,
+   2022
+  ],
+  "centresWithACellByYear": {
+   "2004": 18,
+   "2005": 18,
+   "2006": 18,
+   "2007": 18,
+   "2008": 18,
+   "2009": 18,
+   "2010": 18,
+   "2011": 41,
+   "2012": 45,
+   "2013": 48,
+   "2014": 48,
+   "2015": 55,
+   "2016": 55,
+   "2017": 55,
+   "2018": 53,
+   "2019": 51,
+   "2020": 53,
+   "2021": 143,
+   "2022": 160
+  },
+  "priceChangeSdPp": 9.05,
+  "priceChangeWithinYearSdPp": 7.37,
+  "yieldChangeDiffSdPp": 21.54,
+  "yieldChangeWithinYearSdPp": 20.41
+ },
+ "fixedInAdvance": {
+  "window": "October of the sowing year to September of the next",
+  "minMonths": 6,
+  "fitLast": 2015,
+  "bootstrapResamples": 4000,
+  "seed": 20261129,
+  "intervalLevel": 0.9,
+  "verdictRule": "'Distinguishable from zero' means the 90% year-block interval excludes zero. 'Contains the assumed value' means it includes 0.8."
+ },
+ "assumed": 0.8,
+ "primary": {
+  "name": "primary",
+  "what": "Year-on-year retail price change on the change in state yield versus trend, cereal-by-year effects.",
+  "n": 782,
+  "years": [
+   2004,
+   2022
+  ],
+  "nYears": 19,
+  "states": 29,
+  "terms": {
+   "d_ydev": {
+    "passThrough": 0.0163,
+    "ci90": [
+     -0.0081,
+     0.0362
+    ],
+    "ci95": [
+     -0.0143,
+     0.0397
+    ],
+    "bootstrapSe": 0.0135
+   }
+  }
+ },
+ "verdict": {
+  "finding": "not_distinguishable_from_zero",
+  "distinguishableFromZero": false,
+  "intervalContainsAssumed": false
+ },
+ "outOfTime": {
+  "fitYears": [
+   2004,
+   2015
+  ],
+  "testYears": [
+   2016,
+   2022
+  ],
+  "nFit": 424,
+  "nTest": 358,
+  "passThroughFit": 0.0036,
+  "passThroughOnTestYearsAlone": 0.0286,
+  "unit": "root mean square error of the price change, percentage points, within cereal and year",
+  "rmseNoResponse": 8.026,
+  "rmseMeasured": 8.02,
+  "rmseAssumed": 18.43,
+  "rmseBoostedTrees": 8.207,
+  "skillMeasured": 0.0014,
+  "skillAssumed": -4.2728,
+  "skillBoostedTrees": -0.0455,
+  "skillNote": "1 minus squared error over the squared error of 'no response'. Above 0 beats assuming prices do not respond; below 0 is worse.",
+  "testYearsMeasuredBeatsNoResponse": 5,
+  "testYearsAssumedBeatsNoResponse": 0,
+  "testYearCount": 7,
+  "perYear": [
+   {
+    "year": 2016,
+    "n": 50,
+    "rmseNoResponse": 10.085,
+    "rmseMeasured": 10.082,
+    "rmseAssumed": 25.763
+   },
+   {
+    "year": 2017,
+    "n": 50,
+    "rmseNoResponse": 4.712,
+    "rmseMeasured": 4.701,
+    "rmseAssumed": 16.999
+   },
+   {
+    "year": 2018,
+    "n": 49,
+    "rmseNoResponse": 7.97,
+    "rmseMeasured": 7.973,
+    "rmseAssumed": 12.964
+   },
+   {
+    "year": 2019,
+    "n": 47,
+    "rmseNoResponse": 8.576,
+    "rmseMeasured": 8.582,
+    "rmseAssumed": 14.608
+   },
+   {
+    "year": 2020,
+    "n": 50,
+    "rmseNoResponse": 8.75,
+    "rmseMeasured": 8.739,
+    "rmseAssumed": 21.311
+   },
+   {
+    "year": 2021,
+    "n": 56,
+    "rmseNoResponse": 7.832,
+    "rmseMeasured": 7.83,
+    "rmseAssumed": 11.491
+   },
+   {
+    "year": 2022,
+    "n": 56,
+    "rmseNoResponse": 7.36,
+    "rmseMeasured": 7.337,
+    "rmseAssumed": 21.381
+   }
+  ]
+ },
+ "otherSpecifications": [
+  {
+   "name": "levels_two_way",
+   "what": "Log price level on state yield versus trend, state-by-cereal and cereal-by-year effects.",
+   "n": 798,
+   "years": [
+    2003,
+    2022
+   ],
+   "nYears": 20,
+   "states": 29,
+   "terms": {
+    "ydev": {
+     "passThrough": 0.0118,
+     "ci90": [
+      -0.0261,
+      0.0465
+     ],
+     "ci95": [
+      -0.0324,
+      0.0521
+     ],
+     "bootstrapSe": 0.0215
+    }
+   }
+  },
+  {
+   "name": "change_on_level",
+   "what": "Year-on-year price change on this year's state yield versus trend, cereal-by-year effects.",
+   "n": 811,
+   "years": [
+    2003,
+    2022
+   ],
+   "nYears": 20,
+   "states": 29,
+   "terms": {
+    "ydev": {
+     "passThrough": 0.0104,
+     "ci90": [
+      -0.0188,
+      0.0371
+     ],
+     "ci95": [
+      -0.0245,
+      0.0418
+     ],
+     "bootstrapSe": 0.017
+    }
+   }
+  },
+  {
+   "name": "rice_only",
+   "what": "Primary, rice.",
+   "n": 431,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 29,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0174,
+     "ci90": [
+      -0.0099,
+      0.0421
+     ],
+     "ci95": [
+      -0.0157,
+      0.0459
+     ],
+     "bootstrapSe": 0.0156
+    }
+   }
+  },
+  {
+   "name": "wheat_only",
+   "what": "Primary, wheat.",
+   "n": 351,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 27,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0149,
+     "ci90": [
+      -0.0188,
+      0.0402
+     ],
+     "ci95": [
+      -0.0252,
+      0.0449
+     ],
+     "bootstrapSe": 0.018
+    }
+   }
+  },
+  {
+   "name": "fit_years_only",
+   "what": "Primary, crop years up to 2015.",
+   "n": 424,
+   "years": [
+    2004,
+    2015
+   ],
+   "nYears": 12,
+   "states": 27,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0036,
+     "ci90": [
+      -0.0319,
+      0.0388
+     ],
+     "ci95": [
+      -0.0395,
+      0.0443
+     ],
+     "bootstrapSe": 0.0217
+    }
+   }
+  },
+  {
+   "name": "later_years_only",
+   "what": "Primary, crop years after 2015.",
+   "n": 358,
+   "years": [
+    2016,
+    2022
+   ],
+   "nYears": 7,
+   "states": 29,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0286,
+     "ci90": [
+      0.0027,
+      0.0465
+     ],
+     "ci95": [
+      -0.0033,
+      0.0501
+     ],
+     "bootstrapSe": 0.0136
+    }
+   }
+  },
+  {
+   "name": "no_year_effects",
+   "what": "Year-on-year price change on the change in state yield, cereal effects only: nation-wide price moves are left in, so inflation and policy years are mixed with the harvest.",
+   "n": 782,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 29,
+   "terms": {
+    "d_ydev": {
+     "passThrough": -0.0007,
+     "ci90": [
+      -0.0282,
+      0.0287
+     ],
+     "ci95": [
+      -0.0341,
+      0.0353
+     ],
+     "bootstrapSe": 0.0176
+    }
+   }
+  },
+  {
+   "name": "loss_and_gain_sides",
+   "what": "Year-on-year price change on the below-trend and above-trend parts of state yield, cereal-by-year effects.",
+   "n": 811,
+   "years": [
+    2003,
+    2022
+   ],
+   "nYears": 20,
+   "states": 29,
+   "terms": {
+    "loss_side": {
+     "passThrough": 0.0134,
+     "ci90": [
+      -0.0335,
+      0.0621
+     ],
+     "ci95": [
+      -0.0412,
+      0.07
+     ],
+     "bootstrapSe": 0.0297
+    },
+    "gain_side": {
+     "passThrough": 0.0085,
+     "ci90": [
+      -0.0308,
+      0.0423
+     ],
+     "ci95": [
+      -0.0386,
+      0.0485
+     ],
+     "bootstrapSe": 0.0221
+    }
+   }
+  },
+  {
+   "name": "calendar_window",
+   "what": "Primary, with the price window January to December of the year after sowing.",
+   "n": 791,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 29,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0194,
+     "ci90": [
+      -0.003,
+      0.0387
+     ],
+     "ci95": [
+      -0.0076,
+      0.0431
+     ],
+     "bootstrapSe": 0.0127
+    }
+   }
+  },
+  {
+   "name": "own_district",
+   "what": "Each reporting centre's price change on the change in its own district's yield versus trend, cereal-by-year effects.",
+   "n": 1311,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 27,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0195,
+     "ci90": [
+      0.003,
+      0.0343
+     ],
+     "ci95": [
+      -0.0003,
+      0.0367
+     ],
+     "bootstrapSe": 0.0096
+    }
+   },
+   "centresMatchedToADistrict": 130,
+   "centresInTheFile": 164
+  },
+  {
+   "name": "wholesale_four_centres",
+   "what": "Primary on wholesale prices. Only four centres report them, so this is a check on direction, not an estimate.",
+   "n": 96,
+   "years": [
+    2004,
+    2019
+   ],
+   "nYears": 16,
+   "states": 3,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0959,
+     "ci90": [
+      0.0373,
+      0.1532
+     ],
+     "ci95": [
+      0.0243,
+      0.1649
+     ],
+     "bootstrapSe": 0.0353
+    }
+   },
+   "centres": [
+    "Chennai",
+    "Delhi",
+    "Mumbai",
+    "Patna"
+   ]
+  },
+  {
+   "name": "large_states",
+   "what": "Primary, states with at least 2% of national foodgrain production.",
+   "n": 474,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 15,
+   "terms": {
+    "d_ydev": {
+     "passThrough": 0.0204,
+     "ci90": [
+      -0.0127,
+      0.0495
+     ],
+     "ci95": [
+      -0.0197,
+      0.0546
+     ],
+     "bootstrapSe": 0.0193
+    }
+   },
+   "statesIncluded": [
+    "Andhra Pradesh",
+    "Bihar",
+    "Chhattisgarh",
+    "Gujarat",
+    "Haryana",
+    "Karnataka",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Odisha",
+    "Punjab",
+    "Rajasthan",
+    "Tamil Nadu",
+    "Telangana",
+    "Uttar Pradesh",
+    "West Bengal"
+   ]
+  },
+  {
+   "name": "national_series",
+   "what": "National mean year-on-year price change on the change in national yield versus trend, cereal effects only. Prices are not deflated, so inflation and policy years are mixed in; two cereals times the crop years is all the data there is.",
+   "n": 38,
+   "years": [
+    2004,
+    2022
+   ],
+   "nYears": 19,
+   "states": 1,
+   "terms": {
+    "d_ydev": {
+     "passThrough": -0.044,
+     "ci90": [
+      -0.2862,
+      0.1996
+     ],
+     "ci95": [
+      -0.3454,
+      0.2633
+     ],
+     "bootstrapSe": 0.1505
+    }
+   }
+  }
+ ],
+ "caveats": [
+  "These are retail prices at city reporting centres, not mandi (wholesale yard) prices. The wholesale series in the source covers four cities only.",
+  "The estimate compares states within the same year. A shortfall that hits the whole country at once moves the national price, which the year effects absorb; this figure does not measure that.",
+  "Yield is all foodgrains for the state; prices are rice and wheat. The match is loose, and noise in the yield figure pulls the estimate towards zero.",
+  "Rice and wheat are procured, stocked and rationed by government, and move freely between states. Both flatten the local price response.",
+  "Reporting centres rise from under 20 before 2011 to over 150 after 2020; centre data in the source stop in 2023-07."
+ ],
+ "sources": [
+  {
+   "name": "India - Food Prices (WFP, via Humanitarian Data Exchange)",
+   "origin": "Department of Consumer Affairs, Price Monitoring Division, Government of India; via FAO GIEWS FPMA",
+   "url": "https://data.humdata.org/dataset/wfp-food-prices-for-india",
+   "licence": "CC BY-IGO 3.0",
+   "fetched": "2026-11-29"
+  },
+  {
+   "name": "HELIOS district yield back-test",
+   "origin": "web/data/food/backtest.json",
+   "url": null,
+   "licence": "see data/food/model_card.json",
+   "fetched": null
+  }
+ ]
+}

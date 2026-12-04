@@ -44,7 +44,7 @@ export default function FoodCheckOrder() {
   return (
     <main className="min-h-screen bg-[#0b0f17] px-4 py-4 text-white">
       <div className="mx-auto max-w-[760px] space-y-4">
-        <Link href="/india/food" className="flex items-center gap-1 text-[12px] text-white/60 hover:text-white"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> <span className="sr-only">Back to </span>HELIOS Food</Link>
+        <Link href="/india?layer=food" className="flex items-center gap-1 text-[12px] text-white/60 hover:text-white"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> <span className="sr-only">Back to </span>HELIOS Food</Link>
         <div>
           <h1 className="text-[18px] font-semibold">Check a food decision on the ground</h1>
           <p className="mt-1 text-[12.5px] leading-relaxed text-white/65">The model says what a decision should do. This checks that it happened: a local person goes to the place, takes a photo with the in-app camera, and is paid only after the photo passes and you approve. Payments run on the PayPal test system, so no real money moves.</p>

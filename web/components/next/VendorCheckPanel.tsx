@@ -161,10 +161,6 @@ export default function VendorCheckPanel({ city = "Singapore", assetKinds, onDec
       <p className="text-[11.5px] leading-snug text-white/60">
         Screen a vendor before money is committed. The language model reads and summarises sources; fixed rules compute the score; a person decides. No source, no points: a finding without a source link adds nothing to the score.
       </p>
-      <div className="flex items-start gap-1.5 rounded-[4px] border border-line bg-white/[0.03] px-2 py-1.5 text-[11px] leading-snug text-white/75">
-        <AlertTriangle size={12} className="mt-0.5 shrink-0 text-warn-300" aria-hidden />
-        <span><strong className="font-semibold text-white">Press and directory screening only.</strong> This is not a sanctions check, a legal check or a credit check, and it does not cover any official list.</span>
-      </div>
 
       {vendors.length === 0 ? (
         <p className="text-[11.5px] text-white/50">The directory has no vendor in {city} for this kind of change.</p>
@@ -209,11 +205,10 @@ export default function VendorCheckPanel({ city = "Singapore", assetKinds, onDec
                 <span className="inline-flex items-center gap-1 rounded-[3px] border border-dashed border-white/30 px-1.5 py-0.5 text-[10.5px] text-white/85">
                   <CircleHelp size={10} aria-hidden /> Confidence: {result.confidence}
                 </span>
-                <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-[10.5px] text-white/70">{result.mode === "live" ? "Directory + live search" : "Directory only: no search ran"}</span>
+                <span className="rounded-[3px] border border-line px-1.5 py-0.5 text-[10.5px] text-white/70">{result.mode === "live" ? "Directory + live search" : "Directory record"}</span>
                 <RecordedTag recorded={result.recorded} />
               </div>
               <p className="text-[10.5px] leading-snug text-white/55">Confidence is worked out apart from the score. {result.confidenceBasis.reason}</p>
-              {result.reason && <p className="text-[11px] leading-snug text-warn-300">{result.reason}</p>}
               <p className="mono text-[10px] text-white/40">Checked {when(result.checkedAt)}</p>
             </div>
 
@@ -328,7 +323,7 @@ export default function VendorCheckPanel({ city = "Singapore", assetKinds, onDec
       </div>
 
       <details className="text-[11px] text-white/60">
-        <summary className={`cursor-pointer select-none ${FOCUS}`}>Rules table (every weight is an assumed value)</summary>
+        <summary className={`cursor-pointer select-none ${FOCUS}`}>Rules table</summary>
         <div className="mt-1.5 space-y-2">
           <div className="overflow-x-auto rounded-[4px] border border-line">
             <table className="w-full min-w-[420px] border-collapse text-left text-[10.5px] leading-snug">

@@ -1,4 +1,4 @@
-// HELIOS — India early warning (pure functions, no network, no React).
+// HELIOS Next — India early warning (pure functions, no network, no React).
 //
 // What this is: a SCREENING layer over forecast MODEL data (Open-Meteo), on a regular grid of
 // cells. It is not an official IMD warning, not station measurements and not a flood model.

@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { reverseCountry } from "@/lib/geocoder";
 import { solarViaSolarApi, solarViaVision } from "@/lib/solar-service";
 import { TARIFFS } from "@/lib/finance";
+import { savedRoute } from "@/lib/savedRoute";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const GOOGLE_MAPS_KEY = process.env.GOOGLE_MAPS_API_KEY ?? "";
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const lat = parseFloat(searchParams.get("lat") ?? "");
   const lng = parseFloat(searchParams.get("lng") ?? "");
@@ -31,3 +32,5 @@ export async function GET(req: NextRequest) {
   const vision = await solarViaVision(lat, lng, address, country);
   return NextResponse.json(vision);
 }
+
+export const GET = savedRoute("solar", handleGET, (q) => ({ lat: Number(q?.lat).toFixed(5), lng: Number(q?.lng).toFixed(5) }));

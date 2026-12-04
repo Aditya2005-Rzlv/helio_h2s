@@ -35,7 +35,36 @@ export const EXAMPLE_HEADLINES = [
   "Malaysia halts chicken exports as prices soar at home",
   "Major rice exporter bans exports to protect domestic supply",
   "Record heatwave grips Singapore as temperatures hit new highs",
+  "Strait of Hormuz closed to tankers as oil prices surge",
 ];
+
+// ---- The agent ---------------------------------------------------------------------------------
+
+/** The news agent's name. It reads a headline, checks its own reading, asks, then runs the test. */
+export const NEWS_AGENT = "Herald";
+
+export type AgentStepState = "done" | "now" | "waiting" | "stopped";
+export interface AgentStep {
+  id: "read" | "check" | "confirm" | "run";
+  label: string;
+  state: AgentStepState;
+  /** Who did the step: a model, code, or the person. */
+  by: string;
+  detail: string;
+}
+
+/**
+ * The four things the agent does, as a trace. `reader` is null until a reading has come back;
+ * `understood` says whether the checked reading is one HELIOS can run; `ran` is the test that ran.
+ */
+export function agentSteps(input: { loading: boolean; reader: "gemini" | "rules" | null; understood: boolean; readAs?: string; ran?: string | null }): AgentStep[] {
+  const { loading, reader, understood } = input;
+  const read: AgentStep = { id: "read", label: "Read the headline", by: reader === "gemini" ? "Gemini" : reader === "rules" ? "keyword reader" : "Gemini, or keywords without it", state: loading ? "now" : reader ? "done" : "waiting", detail: reader ? (input.readAs ?? "") : "Turns the headline into one food import cut or one city shock." };
+  const check: AgentStep = { id: "check", label: "Check the reading", by: "code", state: !reader || loading ? "waiting" : understood ? "done" : "stopped", detail: !reader || loading ? "Throws away any food, source, preset or amount that is not on the allowed lists." : understood ? "Every part of the reading is on the allowed lists." : "Nothing HELIOS can run matched, so the agent stopped here." };
+  const confirm: AgentStep = { id: "confirm", label: "Ask you", by: "you", state: !reader || loading || !understood ? "waiting" : input.ran ? "done" : "now", detail: input.ran ? "You agreed to the reading." : "Nothing runs until you agree. You can change the reading first." };
+  const run: AgentStep = { id: "run", label: "Run the test", by: "simulation", state: input.ran ? "done" : "waiting", detail: input.ran ? input.ran : "Runs the event in the simulation and shows the result as a stress test." };
+  return [read, check, confirm, run];
+}
 
 // ---- Allowed lists ---------------------------------------------------------------------------
 
@@ -119,7 +148,8 @@ const CITY_WORDS: [string, RegExp][] = [
   ["heatwave", /\b(heat ?waves?|record heat|extreme heat|hottest|scorching|heat stress|temperatures? (soar|hit|reach|climb)\w*)\b/],
   ["haze", /\b(haze|smog|psi|forest fires?|peat fires?)\b/],
   ["rain", /\b(monsoon|floods?|flooding|flash floods?|heavy rain|downpours?|rainstorms?|record rainfall)\b/],
-  ["oil", /\b(oil|petrol|fuel|crude|pump) prices?\b|\boil (shock|crisis|spike)\b/],
+  // The Strait of Hormuz is an oil route, so its closure is read as an oil price event.
+  ["oil", /\b(oil|petrol|fuel|crude|pump) prices?\b|\boil (shock|crisis|spike)\b|\bhormuz\b|\boil tankers?\b|\b(oil|crude|brent)\b[^.]{0,40}\b(jumps?|surges?|soars?|spikes?)\b/],
   ["pandemic", /\b(pandemic|lockdowns?|circuit breaker|covid|coronavirus|new virus)\b/],
   ["mrt_loop", /\bcircle line\b/],
   ["grid", /\b(power grid|grid carbon|coal power|gas supply to power|electricity (gets|turns) dirtier)\b/],
@@ -232,6 +262,7 @@ export function headlinePrompt(text: string): string {
     ...SG_CATEGORY_IDS.map((id) => `- ${id}: ${sourcesFor(id).map((s) => s.id).join(", ")}`),
     `City shocks:`,
     ...SHOCK_PRESETS.map((p) => `- ${p.id}: ${p.label}`),
+    `A closure or attack on an oil shipping route (for example the Strait of Hormuz) is the city shock "oil".`,
     `Rules: use only the ids listed above. If the headline names a country or food that is not listed, or is about something else, answer {"kind":"none"}. Do not add any other field.`,
     `Headline: ${JSON.stringify(text)}`,
   ].join("\n");

@@ -6,10 +6,9 @@
 //   • Task states change only through `move`, which checks the transition table in rules.ts.
 //   • Planner actions (approve, reject, void) need the task's owner key. The checker link does not carry it.
 //
-// Storage is one JSON file per task plus the photos, under .data/pay (or PAY_DATA_DIR). That is right
-// for a single server; a deployment with several instances needs a shared store.
+// Storage is in store.ts: Firestore where it is configured, so every instance shares the records,
+// otherwise one JSON file per task plus the photos under .data/pay (or PAY_DATA_DIR).
 
-import { promises as fs } from "fs";
 import path from "path";
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import type { WorldModifier } from "@/lib/compass/world/types";
@@ -21,7 +20,8 @@ import { captureContext, contextChecks, flaggedChecks, hashHamming, parseCapture
 import { analysePhoto, hashRecords, recordHash, submitterTag, type AnalysedPhoto } from "@/lib/next/evidenceServer";
 import { dualView, type DualView } from "./contractVisits";
 import { authFrom, payApi, PayPalError, toCents } from "./paypal";
-import { canMove, payoutOutcome, decide, dHashFromGrey, GATE, hashDistance, looksLikeEmail, quoteCheck, runGates, usd, type Decision, type Gate, type Quote, type TaskState } from "./rules";
+import { blobStore, recordStore, StoreConflict } from "./store";
+import { AUTO_RELEASE_CAP_CENTS, advanceSplit, canMove, mayAutoRelease, payoutOutcome, decide, dHashFromGrey, GATE, hashDistance, looksLikeEmail, quoteCheck, runGates, usd, type Decision, type Gate, type Quote, type TaskState } from "./rules";
 
 export const TASK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -43,6 +43,8 @@ export interface Attempt {
   payeeEmail: string;
   /** What the person decided, when they did. */
   person?: { action: "approved" | "rejected"; at: string };
+  /** Set when the rules released the payment without a person, with the limit that applied. */
+  auto?: { at: string; capCents: number };
   /** Both readers' verdicts and what code made of them. Absent on attempts stored before two readers were asked; null when no reader was asked. */
   dual?: DualView | null;
   /** Capture-context and recapture checks (reuse is covered by the "reuse" gate). */
@@ -82,10 +84,36 @@ export interface PayTask {
     /** How many payout batches have been tried (a failed batch is never reused). */
     payoutTry?: number;
   };
+  /** Present when the planner chose automatic release at ordering: the fee limit they accepted. */
+  autoRelease?: { capCents: number } | null;
+  /**
+   * Present when the planner chose "half now, half on proof": the first half, paid to this payee when
+   * the check was ordered. The hold and the final payout then cover the remainder only.
+   */
+  advance?: Advance | null;
   session: { nonce: string; issuedAt: number; used: boolean } | null;
   attempts: Attempt[];
   events: { at: string; text: string }[];
 }
+
+export interface Advance {
+  payeeEmail: string;
+  feeCents: number;
+  payCents: number;
+  orderId?: string;
+  authorizationId?: string;
+  captureId?: string;
+  captureStatus?: string;
+  payoutBatchId?: string;
+  payoutItemStatus?: string;
+  /** "paid" once PayPal confirms the payout; "waiting" while it has not; "failed" when a step failed. */
+  status: "pending" | "waiting" | "paid" | "failed";
+  error?: string;
+}
+
+/** What is held for the final payment, and what the final payout sends: the whole fee, less any first half. */
+export const heldFeeCents = (t: Pick<PayTask, "quote" | "advance">) => t.quote.feeCents - (t.advance?.feeCents ?? 0);
+export const finalPayCents = (t: Pick<PayTask, "quote" | "advance">) => t.quote.checkerCents - (t.advance?.payCents ?? 0);
 
 export class PayError extends Error {
   constructor(message: string, readonly status = 400) {
@@ -98,49 +126,33 @@ export class PayError extends Error {
 const ID_RE = /^[a-f0-9]{20,40}$/;
 export const isTaskId = (id: unknown): id is string => typeof id === "string" && ID_RE.test(id);
 const dir = () => process.env.PAY_DATA_DIR || path.join(process.cwd(), ".data", "pay");
-const file = (id: string) => path.join(dir(), `${id}.json`);
+const tasks = recordStore<PayTask>("pay_tasks", dir);
+const photos = blobStore("pay_photos", dir);
+/** "firestore" when every instance shares the records, "files" when they live on this machine. */
+export const payStoreKind = () => tasks.kind();
 
 async function save(t: PayTask) {
-  await fs.mkdir(dir(), { recursive: true });
-  const tmp = `${file(t.id)}.${randomBytes(4).toString("hex")}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(t));
-  await fs.rename(tmp, file(t.id));
+  try {
+    await tasks.save(t);
+  } catch (e) {
+    if (e instanceof StoreConflict) throw new PayError("This check was changed by another request. Refresh and try again.", 409);
+    throw e;
+  }
 }
 
 export async function load(id: string): Promise<PayTask | null> {
-  if (!isTaskId(id)) return null;
-  try {
-    return JSON.parse(await fs.readFile(file(id), "utf8")) as PayTask;
-  } catch {
-    return null;
-  }
+  return isTaskId(id) ? tasks.load(id) : null;
 }
 
+/** Every task that can still be open: tasks expire after TASK_TTL_MS. */
 async function loadAll(): Promise<PayTask[]> {
-  let names: string[] = [];
-  try {
-    names = await fs.readdir(dir());
-  } catch {
-    return [];
-  }
-  const out: PayTask[] = [];
-  for (const n of names) {
-    if (!n.endsWith(".json")) continue;
-    const t = await load(n.slice(0, -5));
-    if (t) out.push(t);
-  }
-  return out;
+  return tasks.since(new Date(Date.now() - TASK_TTL_MS).toISOString());
 }
 
 export async function readPhoto(id: string, n: number): Promise<Uint8Array | null> {
   const t = await load(id);
   const a = t?.attempts.find((x) => x.n === n);
-  if (!a) return null;
-  try {
-    return new Uint8Array(await fs.readFile(path.join(dir(), a.photo)));
-  } catch {
-    return null;
-  }
+  return a ? photos.load(a.photo) : null;
 }
 
 // One writer per task at a time, so two requests cannot both capture or both use a session.
@@ -189,7 +201,7 @@ export function cleanGeometry(g: any): WorldModifier["geometry"] | null {
 
 // ---- Create and fund -----------------------------------------------------------------------------
 
-export async function createTask(input: { areaId: unknown; areaName: unknown; year: unknown; modifier: unknown }): Promise<PayTask> {
+export async function createTask(input: { areaId: unknown; areaName: unknown; year: unknown; modifier: unknown; autoRelease?: unknown; advanceEmail?: unknown }): Promise<PayTask> {
   const base = pickModifier(input.modifier);
   const geometry = cleanGeometry((input.modifier as any)?.geometry);
   if (!base || !geometry) throw new PayError("A plan change with a valid location is required.");
@@ -215,9 +227,68 @@ export async function createTask(input: { areaId: unknown; areaName: unknown; ye
     attempts: [],
     events: [],
   };
-  note(t, `Check ordered for "${t.modifier.label}" at ${usd(t.quote.feeCents)}.`);
+  if (input.autoRelease === true && t.quote.feeCents <= AUTO_RELEASE_CAP_CENTS) t.autoRelease = { capCents: AUTO_RELEASE_CAP_CENTS };
+  if (input.advanceEmail !== undefined && input.advanceEmail !== null && input.advanceEmail !== "") {
+    if (!looksLikeEmail(input.advanceEmail)) throw new PayError("Enter the PayPal email that should receive the first half.");
+    const half = advanceSplit(t.quote);
+    if (!half) throw new PayError(`Half now, half on proof is offered for fees up to ${usd(AUTO_RELEASE_CAP_CENTS)}.`);
+    t.advance = { payeeEmail: String(input.advanceEmail).trim(), ...half, status: "pending" };
+  }
+  note(t, `Check ordered for "${t.modifier.label}" at ${usd(t.quote.feeCents)}.${t.advance ? ` ${usd(t.advance.payCents)} is paid now and ${usd(finalPayCents(t))} on proof.` : ""}${t.autoRelease ? ` Automatic release is on, up to ${usd(t.autoRelease.capCents)}.` : ""}`);
   await save(t);
-  return withLock(t.id, () => fund(t));
+  return withLock(t.id, async () => payAdvance(await fund(t)));
+}
+
+/**
+ * Pay the first half: its own order, captured at once, then a payout, each read back. Runs only once
+ * the hold for the remainder is in place. Safe to call again: the request ids are fixed per task.
+ */
+async function payAdvance(t: PayTask): Promise<PayTask> {
+  const a = t.advance;
+  if (!a || a.status === "paid" || t.state !== "open") return t;
+  const api = payApi();
+  try {
+    if (!a.captureId) {
+      if (!a.authorizationId) {
+        let order = await api.createHoldOrder({ amountCents: a.feeCents, customId: `helios:${t.id}:first`, description: `HELIOS site check, first half: ${t.modifier.label}` }, `hl-adv-order-${t.id}`);
+        a.orderId = order.id;
+        let auth = authFrom(order);
+        if (!auth && ["APPROVED", "CREATED", "SAVED"].includes(order.status)) {
+          order = await api.authorizeOrder(order.id, `hl-adv-auth-${t.id}`);
+          auth = authFrom(order);
+        }
+        if (!auth) throw new PayError(`PayPal order ${order.id} is ${order.status} with no hold.`, 502);
+        a.authorizationId = auth.id;
+        await save(t);
+      }
+      const cap = await api.captureAuthorization(a.authorizationId, `hl-adv-cap-${t.id}`);
+      a.captureId = cap.id;
+      await save(t);
+    }
+    const cap = await api.getCapture(a.captureId);
+    a.captureStatus = cap.status;
+    if (cap.status !== "COMPLETED" || toCents(cap.amount) !== a.feeCents) throw new PayError(`PayPal reports the first-half capture as ${cap.status}; nothing was sent.`, 502);
+    if (!a.payoutBatchId) {
+      const p = await api.createPayout({ senderBatchId: `hl_${t.id}_first`, senderItemId: `hl_${t.id}_first`, receiverEmail: a.payeeEmail, amountCents: a.payCents, note: `HELIOS site check, first half: ${t.modifier.label}`.slice(0, 200) });
+      a.payoutBatchId = p.batchId;
+      await save(t);
+    }
+    const p = await api.getPayout(a.payoutBatchId);
+    const item = p.items[0];
+    a.payoutItemStatus = item?.transaction_status;
+    const outcome = payoutOutcome(item?.transaction_status, p.batchStatus);
+    if (outcome === "failed") throw new PayError(`PayPal did not pay the first half (batch ${p.batchStatus}, item ${item?.transaction_status ?? "none"}).`, 502);
+    a.error = undefined;
+    const was = a.status;
+    a.status = outcome === "paid" ? "paid" : "waiting";
+    if (was !== a.status) note(t, outcome === "paid" ? `First half paid: PayPal confirmed ${usd(a.payCents)} (batch ${p.batchId}). ${usd(finalPayCents(t))} is held until the photo is accepted.` : `First half of ${usd(a.payCents)} requested (batch ${p.batchId}); PayPal has not confirmed it yet.`);
+  } catch (e) {
+    a.status = "failed";
+    a.error = ppMessage(e);
+    note(t, `First half not paid: ${a.error}`);
+  }
+  await save(t);
+  return t;
 }
 
 /** Place the hold and read it back. Safe to call again: the request ids are fixed per task. */
@@ -227,7 +298,7 @@ async function fund(t: PayTask): Promise<PayTask> {
   try {
     let auth = null;
     if (!t.paypal.authorizationId) {
-      let order = await api.createHoldOrder({ amountCents: t.quote.feeCents, customId: `helios:${t.id}`, description: `HELIOS site check: ${t.modifier.label}` }, `hl-order-${t.id}`);
+      let order = await api.createHoldOrder({ amountCents: heldFeeCents(t), customId: `helios:${t.id}`, description: `HELIOS site check: ${t.modifier.label}` }, `hl-order-${t.id}`);
       t.paypal.orderId = order.id;
       auth = authFrom(order);
       if (!auth && ["APPROVED", "CREATED", "SAVED"].includes(order.status)) {
@@ -242,10 +313,10 @@ async function fund(t: PayTask): Promise<PayTask> {
     t.paypal.heldCents = toCents(read.amount);
     t.paypal.holdExpires = read.expiration_time;
     if (read.status !== "CREATED") throw new PayError(`PayPal reports the hold as ${read.status}.`, 502);
-    if (t.paypal.heldCents !== t.quote.feeCents || read.amount.currency_code !== "USD") {
+    if (t.paypal.heldCents !== heldFeeCents(t) || read.amount.currency_code !== "USD") {
       // A hold for the wrong amount does not fund this check: release it and stay closed.
       await api.voidAuthorization(read.id, `hl-void-mismatch-${t.id}`);
-      throw new PayError(`PayPal held ${read.amount.value} ${read.amount.currency_code}, not ${usd(t.quote.feeCents)}; the hold was released.`, 502);
+      throw new PayError(`PayPal held ${read.amount.value} ${read.amount.currency_code}, not ${usd(heldFeeCents(t))}; the hold was released.`, 502);
     }
     t.fundingError = null;
     move(t, "open", `PayPal holds ${usd(t.paypal.heldCents)} (authorization ${read.id}, read back as ${read.status}).`);
@@ -261,7 +332,7 @@ export const retryFunding = (id: string, key: unknown) =>
   withLock(id, async () => {
     const t = await mustLoad(id);
     requireOwner(t, key);
-    return fund(t);
+    return payAdvance(await fund(t));
   });
 
 async function mustLoad(id: string): Promise<PayTask> {
@@ -306,6 +377,8 @@ export const submitPhoto = (id: string, input: SubmitInput) =>
     await expireIfDue(t);
     if (t.state !== "open") throw new PayError("This check is not open for photos.", 409);
     if (t.attempts.length >= GATE.maxAttempts) throw new PayError(`This check has used its ${GATE.maxAttempts} photo attempts.`, 409);
+    // The payee of the first half is the payee of the rest: the email given with the photo cannot redirect it.
+    if (t.advance) input = { ...input, payeeEmail: t.advance.payeeEmail };
     if (!looksLikeEmail(input.payeeEmail)) throw new PayError("Enter the PayPal email that should be paid.");
     const photo = validatePhoto(input.bytes, input.mimeType);
     if (photo.ok === false) throw new PayError(photo.error, photo.status);
@@ -381,14 +454,23 @@ export const submitPhoto = (id: string, input: SubmitInput) =>
     const decision = decide(gates, reading?.verdict ?? null, { doubts, unsettled });
     const n = t.attempts.length + 1;
     const name = `${t.id}-${n}.${photo.value.mimeType === "image/png" ? "png" : photo.value.mimeType === "image/webp" ? "webp" : "jpg"}`;
-    await fs.mkdir(dir(), { recursive: true });
-    await fs.writeFile(path.join(dir(), name), photo.value.bytes);
+    await photos.save(name, photo.value.bytes);
     t.attempts.push({ n, at, photo: name, sha256, dhash: d.dhash, widthPx: d.widthPx, heightPx: d.heightPx, source, gps, gates, reading, modelNote, decision, payeeEmail: String(input.payeeEmail).trim(), dual, integrity, coverage });
     if (analysed) await recordHash({ sha256, dhash: analysed.dhash, scope: `check:${t.id}`, by: submitterTag(String(input.payeeEmail)), at, ref: `attempt:${n}` });
 
     if (decision.recommendation === "reject") note(t, `Photo ${n} rejected by the rules: ${decision.reasons[0]} Nothing was charged.`);
     else move(t, "review", `Photo ${n} is in. Rules recommend: ${decision.recommendation === "pay" ? "pay" : "a person decides"}.`);
     await save(t);
+    // Automatic release: only when the planner chose it, the fee is within their limit and every check passed.
+    if ((t.state as TaskState) === "review" && mayAutoRelease(t.autoRelease, t.quote.feeCents, decision, reading?.verdict ?? null)) {
+      note(t, `Both readers agree the change is built and every check passed. Releasing ${usd(finalPayCents(t))} automatically, within the ${usd(t.autoRelease!.capCents)} limit.`);
+      try {
+        await payOut(t, "rules");
+      } catch {
+        // The failed step is already written to the task; it stays with the planner to continue.
+      }
+      await save(t);
+    }
     return t;
   });
 
@@ -405,7 +487,7 @@ async function settlePayout(t: PayTask): Promise<void> {
   const outcome = payoutOutcome(item?.transaction_status, p.batchStatus);
   if (outcome === "paid") {
     t.paypal.payoutError = undefined;
-    move(t, "paid", `PayPal confirmed the payout of ${usd(t.quote.checkerCents)} (batch ${p.batchId}, item ${item?.transaction_status}).`);
+    move(t, "paid", `PayPal confirmed the payout of ${usd(finalPayCents(t))} (batch ${p.batchId}, item ${item?.transaction_status}).`);
   } else if (outcome === "failed") {
     const why = `PayPal did not pay the checker (batch ${p.batchStatus}, item ${item?.transaction_status ?? "none"}${item?.error ? `: ${item.error}` : ""}).`;
     if (t.paypal.payoutError !== why) note(t, `${why} The planner was charged; the payout can be tried again.`);
@@ -419,12 +501,8 @@ async function settlePayout(t: PayTask): Promise<void> {
  * Approve: capture the hold, read it back, send the payout, read that back. Each step is safe to repeat.
  * Calling it again while the payout is unconfirmed re-reads it, and sends a fresh payout if PayPal failed the last one.
  */
-export const approve = (id: string, key: unknown) =>
-  withLock(id, async () => {
-    const t = await mustLoad(id);
-    requireOwner(t, key);
-    if (t.state === "paid") return t;
-    if (t.state !== "review" && t.state !== "payout") throw new PayError("There is no photo waiting for approval.", 409);
+/** Capture the hold, read it back, send the payout, read that back. The caller holds the task's lock. */
+async function payOut(t: PayTask, by: "person" | "rules"): Promise<void> {
     const a = t.attempts[t.attempts.length - 1];
     const api = payApi();
     try {
@@ -439,7 +517,8 @@ export const approve = (id: string, key: unknown) =>
         t.paypal.capturedCents = toCents(cap.amount);
         if (cap.status !== "COMPLETED") throw new PayError(`PayPal reports the capture as ${cap.status}; the checker has not been paid.`, 502);
         t.paypal.authorizationStatus = "CAPTURED";
-        a.person = { action: "approved", at: now() };
+        if (by === "person") a.person = { action: "approved", at: now() };
+        else a.auto = { at: now(), capCents: t.autoRelease?.capCents ?? 0 };
         move(t, "payout", `PayPal captured ${usd(t.paypal.capturedCents)} (capture ${cap.id}, read back as ${cap.status}).`);
         await save(t);
       }
@@ -452,17 +531,26 @@ export const approve = (id: string, key: unknown) =>
       if (!t.paypal.payoutBatchId) {
         const n = t.paypal.payoutTry ?? 1;
         t.paypal.payoutTry = n;
-        const p = await api.createPayout({ senderBatchId: `hl_${t.id}_${n}`, senderItemId: `hl_${t.id}_${n}`, receiverEmail: a.payeeEmail, amountCents: t.quote.checkerCents, note: `HELIOS site check: ${t.modifier.label}`.slice(0, 200) });
+        const p = await api.createPayout({ senderBatchId: `hl_${t.id}_${n}`, senderItemId: `hl_${t.id}_${n}`, receiverEmail: a.payeeEmail, amountCents: finalPayCents(t), note: `HELIOS site check: ${t.modifier.label}`.slice(0, 200) });
         t.paypal.payoutBatchId = p.batchId;
-        note(t, `Payout of ${usd(t.quote.checkerCents)} requested (batch ${p.batchId}).`);
+        note(t, `Payout of ${usd(finalPayCents(t))} requested (batch ${p.batchId}).`);
         await save(t);
       }
       await settlePayout(t);
     } catch (e) {
-      note(t, `Payment step failed: ${ppMessage(e)} Nothing was repeated; approve again to continue.`);
+      note(t, `Payment step failed: ${ppMessage(e)} Nothing was repeated; approve to continue.`);
       await save(t);
       throw new PayError(ppMessage(e), e instanceof PayError ? e.status : 502);
     }
+}
+
+export const approve = (id: string, key: unknown) =>
+  withLock(id, async () => {
+    const t = await mustLoad(id);
+    requireOwner(t, key);
+    if (t.state === "paid") return t;
+    if (t.state !== "review" && t.state !== "payout") throw new PayError("There is no photo waiting for approval.", 409);
+    await payOut(t, "person");
     await save(t);
     return t;
   });
@@ -559,7 +647,7 @@ const maskEmail = (e: string) => e.replace(/^(.).*(@.*)$/, "$1•••$2");
 /** What the planner sees (needs the owner key to act, not to look at their own list). */
 export function plannerView(t: PayTask) {
   const { ownerKey: _k, session: _s, ...rest } = t;
-  return { ...rest, attempts: t.attempts.map(({ sha256: _h, dhash: _d, ...a }) => ({ ...a, payeeEmail: maskEmail(a.payeeEmail) })) };
+  return { ...rest, advance: t.advance ? { ...t.advance, payeeEmail: maskEmail(t.advance.payeeEmail) } : null, attempts: t.attempts.map(({ sha256: _h, dhash: _d, ...a }) => ({ ...a, payeeEmail: maskEmail(a.payeeEmail) })) };
 }
 
 /** What the checker's page sees: the job, the pay, and the outcome of their photos. No keys, no emails, no ids. */
@@ -573,12 +661,14 @@ export function checkerView(t: PayTask) {
     kind: t.modifier.kind ?? null,
     geometry: t.modifier.geometry,
     expected: (({ items, photoTip }) => ({ items, photoTip }))(expectedEvidence(t.modifier)),
-    payCents: t.quote.checkerCents,
+    payCents: finalPayCents(t),
+    firstHalf: t.advance ? { cents: t.advance.payCents, status: t.advance.status } : null,
+    payeeFixed: !!t.advance,
     deadline: t.deadline,
     attemptsLeft: Math.max(0, GATE.maxAttempts - t.attempts.length),
     attempts: t.attempts.map((a) => ({ n: a.n, at: a.at, gates: a.gates, verdict: a.reading?.verdict ?? null, reason: a.reading?.reason ?? null, modelNote: a.modelNote, decision: a.decision, person: a.person ?? null, coverageRequest: a.coverage?.request ?? null })),
-    paid: t.state === "paid" ? { cents: t.quote.checkerCents, status: t.paypal.payoutItemStatus ?? null } : null,
-    payout: t.state === "payout" ? { cents: t.quote.checkerCents, status: t.paypal.payoutItemStatus ?? t.paypal.payoutBatchStatus ?? null, failed: !!t.paypal.payoutError } : null,
+    paid: t.state === "paid" ? { cents: finalPayCents(t), status: t.paypal.payoutItemStatus ?? null } : null,
+    payout: t.state === "payout" ? { cents: finalPayCents(t), status: t.paypal.payoutItemStatus ?? t.paypal.payoutBatchStatus ?? null, failed: !!t.paypal.payoutError } : null,
   };
 }
 

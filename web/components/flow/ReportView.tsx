@@ -56,7 +56,7 @@ export default function ReportView({
       <div className="report-sheet relative bg-[#0f1117] print:bg-white text-white print:text-black rounded-2xl print:rounded-none w-[820px] max-w-full max-h-[92vh] overflow-y-auto shadow-panel">
         {/* toolbar (hidden in print) */}
         <div className="print:hidden sticky top-0 z-10 flex items-center justify-between px-5 py-3 bg-[#0f1117]/95 backdrop-blur border-b border-white/10">
-          <span className="font-display text-sm text-solar-gradient">HELIO feasibility report</span>
+          <span className="font-display text-sm text-solar-gradient">HELIOS feasibility report</span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => window.print()}

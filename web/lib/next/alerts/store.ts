@@ -3,7 +3,11 @@
 // Files under .data/alerts (or ALERTS_DATA_DIR), like the other small stores in this repo:
 //   alerts/<id>.json   one alert: draft → approved → sent, or cancelled
 //   state.json         subscribers, invite codes, field reports, the last Telegram update seen
-// That is right for a single server; a deployment with several instances needs a shared store.
+// With Firestore configured (lib/next/firestore.ts) and no folder passed in, the same two kinds of
+// record are kept there instead, so every instance of the service shares subscribers and alerts and
+// a restart loses none: `alerts_state/main` holds the state, `alerts/<id>` one alert each. A state
+// write carries the version that was read and is retried on the new state if another instance
+// wrote first.
 //
 // Rules that hold everywhere in this file:
 //   • There are no accounts. "Approved by" is the name and office the officer typed; it is recorded
@@ -18,6 +22,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
+import { FirestoreConflict, firestoreConfig, getDoc, listDocsFrom, putDoc } from "@/lib/next/firestore";
 import { isLangCode, numberCheck, type LangCode } from "@/lib/next/lang";
 import {
   AlertError, alertTextProblems, checkAlert, cleanBody, cleanIssuer, cleanLine, composeAlert, isAlertRole, isAreaId,
@@ -202,6 +207,13 @@ const stateFile = (o?: StoreOptions) => path.join(root(o), "state.json");
 const nowMs = (o: StoreOptions = {}) => o.now ?? Date.now();
 const iso = (o?: StoreOptions) => new Date(nowMs(o)).toISOString();
 
+/** True when records go to the shared store. A folder passed in (the checks do this) always means files. */
+const shared = (o?: StoreOptions) => !o?.dir && firestoreConfig() !== null;
+export const alertStoreKind = (o?: StoreOptions): "firestore" | "files" => (shared(o) ? "firestore" : "files");
+const STATE_COLLECTION = "alerts_state";
+const ALERT_COLLECTION = "alerts";
+const LIST_WINDOW_MS = 120 * 24 * 3600_000;
+
 async function writeJson(file: string, value: unknown) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.${randomBytes(4).toString("hex")}.tmp`;
@@ -225,18 +237,39 @@ const sameKey = (a: string, b: unknown) => typeof b === "string" && a.length ===
 
 // ---- State (subscribers, invites, reports) -------------------------------------------------------
 
+const fullState = (s: Partial<State>): State => ({ salt: typeof s.salt === "string" && s.salt ? s.salt : randomBytes(16).toString("hex"), subscribers: s.subscribers ?? [], invites: s.invites ?? [], reports: s.reports ?? [], lastUpdateId: Number(s.lastUpdateId) || 0 });
+
+async function readSharedState(): Promise<{ state: State; version: string | null }> {
+  const got = await getDoc<{ json: string }>(STATE_COLLECTION, "main");
+  if (!got || typeof got.data.json !== "string") return { state: fullState({}), version: null };
+  return { state: fullState(JSON.parse(got.data.json) as Partial<State>), version: got.version };
+}
+
 async function readState(o?: StoreOptions): Promise<State> {
+  if (shared(o)) return (await readSharedState()).state;
   try {
-    const s = JSON.parse(await fs.readFile(stateFile(o), "utf8")) as Partial<State>;
-    return { salt: typeof s.salt === "string" && s.salt ? s.salt : randomBytes(16).toString("hex"), subscribers: s.subscribers ?? [], invites: s.invites ?? [], reports: s.reports ?? [], lastUpdateId: Number(s.lastUpdateId) || 0 };
+    return fullState(JSON.parse(await fs.readFile(stateFile(o), "utf8")) as Partial<State>);
   } catch {
-    return { salt: randomBytes(16).toString("hex"), subscribers: [], invites: [], reports: [], lastUpdateId: 0 };
+    return fullState({});
   }
 }
 
 /** Read, change and save the state under one lock. `fn` returns what the caller needs. */
 function mutateState<T>(o: StoreOptions | undefined, fn: (s: State) => T | Promise<T>): Promise<T> {
-  return withLock(`state:${root(o)}`, async () => {
+  return withLock(`state:${shared(o) ? "shared" : root(o)}`, async () => {
+    if (shared(o)) {
+      // Another instance may write between the read and the write; then the change is made again on the new state.
+      for (let attempt = 0; ; attempt++) {
+        const { state, version } = await readSharedState();
+        const out = await fn(state);
+        try {
+          await putDoc(STATE_COLLECTION, "main", { json: JSON.stringify(state), updatedAt: new Date().toISOString() }, { ifVersion: version });
+          return out;
+        } catch (e) {
+          if (!(e instanceof FirestoreConflict) || attempt >= 5) throw e;
+        }
+      }
+    }
     const s = await readState(o);
     const out = await fn(s);
     await writeJson(stateFile(o), s);
@@ -394,11 +427,16 @@ export async function lastUpdateId(o: StoreOptions = {}): Promise<number> {
 
 async function saveAlert(a: AlertRecord, o?: StoreOptions) {
   a.updatedAt = iso(o);
+  if (shared(o)) return putDoc(ALERT_COLLECTION, a.id, { id: a.id, areaId: a.areaId, createdAt: a.createdAt, json: JSON.stringify(a) });
   await writeJson(alertFile(a.id, o), a);
 }
 
 export async function loadAlert(id: unknown, o: StoreOptions = {}): Promise<AlertRecord | null> {
   if (!isAlertId(id)) return null;
+  if (shared(o)) {
+    const got = await getDoc<{ json: string }>(ALERT_COLLECTION, id);
+    return got && typeof got.data.json === "string" ? (JSON.parse(got.data.json) as AlertRecord) : null;
+  }
   try {
     return JSON.parse(await fs.readFile(alertFile(id, o), "utf8")) as AlertRecord;
   } catch {
@@ -613,6 +651,10 @@ export const finishSend = (id: unknown, ownerKey: unknown, result: { counts: Sen
 
 /** Alerts for one area, newest first. */
 export async function listAlerts(areaId: string, o: StoreOptions = {}, limit = 20): Promise<AlertRecord[]> {
+  if (shared(o)) {
+    const rows = await listDocsFrom<{ areaId: string; json: string }>(ALERT_COLLECTION, "createdAt", new Date(nowMs(o) - LIST_WINDOW_MS).toISOString(), 500);
+    return rows.filter((r) => r.areaId === areaId && typeof r.json === "string").map((r) => JSON.parse(r.json) as AlertRecord).slice(0, limit);
+  }
   let names: string[] = [];
   try {
     names = await fs.readdir(path.join(root(o), "alerts"));

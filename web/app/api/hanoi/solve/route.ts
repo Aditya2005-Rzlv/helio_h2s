@@ -4,7 +4,7 @@ import { solveSite, solvePortfolio, optimizePortfolio, type CandidateSite } from
 export const runtime = "nodejs";
 
 /**
- * HELIO Hanoi — portfolio solver endpoint.
+ * HELIOS Hanoi — portfolio solver endpoint.
  * POST { candidates: CandidateSite[], deployedIds: string[], budgetUSD?: number }
  * Returns portfolio-level and per-site results.
  */

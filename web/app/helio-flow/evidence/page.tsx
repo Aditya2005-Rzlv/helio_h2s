@@ -1,6 +1,6 @@
 "use client";
 
-// Evidence — how we know HELIO's numbers. Out-of-sample validation of the behaviour model,
+// Evidence — how we know HELIOS's numbers. Out-of-sample validation of the behaviour model,
 // physics checks, estimated adoption curves, the value-of-information decision gate, and the
 // provenance of every source. Every figure here is produced by the engine (engine/helios_engine).
 
@@ -168,15 +168,15 @@ function BassChart({ solar }: { solar: any }) {
   const W = 520, H = 210, pad = { l: 40, r: 14, t: 10, b: 26 };
   const xs = [...obs.map((d) => d[0]), ...proj.map((d) => d[0])];
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const ymax = Math.max(...obs.map((d) => d[1]), ...proj.map((d) => d[1])) * 1.08;
+  const ymax = Math.max(...obs.map((d) => d[1]), ...proj.map((d) => d[1]), 3000 / pop) * 1.08;
   const x = (v: number) => pad.l + ((v - x0) / (x1 - x0)) * (W - pad.l - pad.r);
   const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / ymax);
-  const target = 2000 / pop;
+  const target = 3000 / pop; // 3 GWp by 2030, in watts per person
   return (
     <div className="relative" onMouseLeave={() => setTip(null)}>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
         <line x1={pad.l} x2={W - pad.r} y1={y(target)} y2={y(target)} stroke="white" strokeOpacity={0.25} strokeDasharray="3 4" />
-        <text x={pad.l + 4} y={y(target) - 4} fontSize={9.5} fill="rgba(255,255,255,0.55)">2 GWp Green Plan target (≈{Math.round(target)} W/person)</text>
+        <text x={pad.l + 4} y={y(target) - 4} fontSize={9.5} fill="rgba(255,255,255,0.55)">3 GWp Green Plan target (≈{Math.round(target)} W/person)</text>
         {[0, 200, 400].filter((t) => t <= ymax).map((t) => (
           <g key={t}>
             <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="white" strokeOpacity={0.06} />
@@ -237,7 +237,7 @@ export default function EvidencePage() {
         </Link>
         <h1 className="mt-3 font-display text-[30px] leading-tight">Evidence</h1>
         <p className="mt-1 max-w-3xl text-[13.5px] text-white/60">
-          How we know HELIO&apos;s numbers. Models are fitted on one dataset and tested on another they never saw;
+          How we know HELIOS&apos;s numbers. Models are fitted on one dataset and tested on another they never saw;
           physics is checked against measurements; every source is listed with its date.
         </p>
 
@@ -287,7 +287,7 @@ export default function EvidencePage() {
                     <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[12px] leading-relaxed text-white/70">
                       <b className="text-white">EVs are arriving faster than the plan assumes.</b> LTA counts {d.energy.ev.latest.electric.toLocaleString()} electric vehicles ({pct(d.energy.ev.latest.electric / d.energy.ev.latest.total, 1)} of the fleet, {d.energy.ev.latest.date}).
                       Fitted adoption puts the EV share at {pct(d.energy.ev.band.central.share_2030)} in 2030 (band {pct(d.energy.ev.band.low.share_2030)}–{pct(d.energy.ev.band.high.share_2030)}), which implies a car emission factor of {d.energy.ev.carEfData["2030"]} g/pkm in 2030 against the pathway&apos;s {d.energy.ev.carEfPathway["2030"]}.
-                      Cleaner cars mean mode shift saves somewhat less carbon, so HELIO offers an <b className="text-white">LTA EV trend</b> pathway alongside the Green Plan ones.
+                      Cleaner cars mean mode shift saves somewhat less carbon, so HELIOS offers an <b className="text-white">LTA EV trend</b> pathway alongside the Green Plan ones.
                     </div>
                   )}
                 </Card>

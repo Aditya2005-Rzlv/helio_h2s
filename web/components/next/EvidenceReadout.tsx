@@ -70,6 +70,16 @@ export function ReadersTable({ dual, compact = false }: { dual: DualView; compac
         </table>
       </div>
       {!compact && [a, b].map((r) => r.ok && r.reason ? <div key={r.id} className="text-[10.5px] italic leading-snug text-white/50"><span className="not-italic text-white/40">{r.label}&apos;s note:</span> {r.reason}</div> : null)}
+      {dual.decision ? (
+        <div className="text-[10.5px] leading-snug text-white/60">
+          <span className="text-white/40">Gemini Decision 1, probability each item is in the photo:</span>{" "}
+          {dual.decision.items.map((d, i) => (
+            <span key={i}>{i ? " · " : ""}{d.item}: <strong className={`font-semibold ${d.pYes !== null && d.pYes < 0.5 ? "text-warn-300" : "text-white/85"}`}>{d.pYes === null ? "no answer" : `${Math.round(d.pYes * 100)}%`}</strong></span>
+          ))}
+          <span className="text-white/40"> ({dual.decision.ms} ms; shown for comparison, the two readers and the approver decide)</span>
+        </div>
+      ) : null}
+      {dual.decisionNote ? <div className="text-[10.5px] leading-snug text-warn-300">{dual.decisionNote}</div> : null}
       <div className="text-[10.5px] leading-snug text-white/45">
         {a.label}: {a.answeredBy ?? a.model}. {b.label}: {b.answeredBy ?? b.model}. {dual.independenceNote} An item counts as present only when both readers say so.
       </div>

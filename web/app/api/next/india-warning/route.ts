@@ -10,7 +10,7 @@ import savedElevation from "@/data/next/india_warning_elevation.json";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// India early warning (HELIOS, behind the indiaWarning switch on the client).
+// India early warning (HELIOS Next, behind the indiaWarning switch on the client).
 //   GET ?city=<slug>&scenario=forecast|hotter|wetter   grid of cells with heat and heavy-rain exposure screening
 //   GET ?city=<slug>&cell=<id>&history=1               one cell's forecast week against the same week in past years
 // Data: Open-Meteo forecast, elevation and archive APIs (keyless). Forecast MODEL data, not stations, not an IMD warning.

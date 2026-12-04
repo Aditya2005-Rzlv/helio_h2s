@@ -103,6 +103,16 @@ export default function SolarExplorer({ initialCountry = "TH" }: { initialCountr
     fetchDemoList(country).then(setDemos).catch(() => setDemos([]));
   }, [country]);
 
+  // A roof given in the address (?roof=lat,lng) is scanned on arrival, so a link can open one building.
+  useEffect(() => {
+    const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(new URLSearchParams(window.location.search).get("roof") ?? "");
+    if (!m) return;
+    const [lat, lng] = [Number(m[1]), Number(m[2])];
+    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+    const t = setTimeout(() => void handlePick({ lat, lng }), 1200);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Recompute geodesic polygon area whenever vertices change
   useEffect(() => {
     if (polygonPath.length < 3) {
@@ -259,7 +269,7 @@ export default function SolarExplorer({ initialCountry = "TH" }: { initialCountr
               title="Back to ASEAN Mission Control"
             >
               <Globe className="w-4 h-4 text-solar-400" />
-              <span className="text-sm font-medium text-white">HELIO Scout</span>
+              <span className="text-sm font-medium text-white">HELIOS Scout</span>
             </a>
             <CityRail current="TH" />
             <SearchBar onPick={handlePick} compact />

@@ -1,6 +1,5 @@
-// Where "Plan versus reality" shares live: one small JSON file per share under
-// .data/plan-reality (or PLAN_REALITY_DATA_DIR). That is right for a single server; a deployment
-// with several instances needs a shared store.
+// Where "Plan versus reality" shares live: the shared record store when Firestore is configured,
+// else one small JSON file per share under .data/plan-reality (or PLAN_REALITY_DATA_DIR).
 //
 // A share expires after 7 days: an expired one is deleted when someone asks for it. Ids are
 // random hex and are checked strictly before they touch a path. Server only.
@@ -8,6 +7,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { randomBytes } from "crypto";
+import { recordStore } from "@/lib/next/pay/store";
 import { PLAN_REALITY_TTL_MS, isShareId, type PlanRealityInput, type PlanRealityShare } from "./planReality";
 
 export interface PlanRealityStoreOptions {
@@ -19,6 +19,12 @@ export interface PlanRealityStoreOptions {
 
 const dir = (override?: string) => override || process.env.PLAN_REALITY_DATA_DIR || path.join(process.cwd(), ".data", "plan-reality");
 const file = (id: string, d?: string) => path.join(dir(d), `${id}.json`);
+
+// With Firestore configured every instance of the service shares the saved pages
+// (lib/next/pay/store.ts), so a link opens whichever instance serves it. A folder passed in
+// `opts.dir` always uses files.
+const shared = recordStore<PlanRealityShare>("plan_reality", () => dir());
+const useShared = (d?: string) => !d && shared.kind() === "firestore";
 
 /** Best-effort removal of every share older than the time limit. */
 async function sweep(now: number, d?: string) {
@@ -44,6 +50,10 @@ export async function saveShare(input: PlanRealityInput, opts: PlanRealityStoreO
     createdAt: new Date(now).toISOString(),
     expiresAt: new Date(now + PLAN_REALITY_TTL_MS).toISOString(),
   };
+  if (useShared(opts.dir)) {
+    await shared.save(share);
+    return share;
+  }
   await fs.mkdir(dir(opts.dir), { recursive: true });
   const tmp = `${file(share.id, opts.dir)}.${randomBytes(4).toString("hex")}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(share));
@@ -55,6 +65,12 @@ export async function saveShare(input: PlanRealityInput, opts: PlanRealityStoreO
 /** A share, or null when the id is unknown, not valid or expired (an expired share is deleted). */
 export async function loadShare(id: string, opts: PlanRealityStoreOptions = {}): Promise<PlanRealityShare | null> {
   if (!isShareId(id)) return null;
+  if (useShared(opts.dir)) {
+    const got = await shared.load(id);
+    const made = got ? Date.parse(got.createdAt) : NaN;
+    // An expired page is refused; the shared store keeps no clock of its own.
+    return got && got.id === id && Array.isArray(got.changes) && Number.isFinite(made) && (opts.now ?? Date.now()) - made <= PLAN_REALITY_TTL_MS ? got : null;
+  }
   let raw: string;
   try {
     raw = await fs.readFile(file(id, opts.dir), "utf8");

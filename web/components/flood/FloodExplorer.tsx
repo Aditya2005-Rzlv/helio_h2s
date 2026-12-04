@@ -9,6 +9,8 @@
 // browser except differences between stored figures and the 3D columns decoded from a depth image.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import MapInWords, { PageSkipLinks } from "@/components/next/MapInWords";
+import { floodWords } from "@/lib/next/mapWords";
 import Link from "next/link";
 import type { LiveFlood } from "@/lib/flood/live";
 import type { PublicReport } from "@/lib/next/reports/rules";
@@ -316,6 +318,7 @@ export default function FloodExplorer({ initialCase, place }: { initialCase?: st
 
   return (
     <main className="v2 min-h-screen px-4 py-6 md:px-8">
+      <PageSkipLinks links={[{ target: "flood-map", label: "Skip to the map" }]} />
       <div className="mx-auto max-w-6xl space-y-4">
         <header>
           <WorldSwitcher current={place ?? "Floods"} />
@@ -348,6 +351,7 @@ export default function FloodExplorer({ initialCase, place }: { initialCase?: st
         {ready && meta && (
           <>
             <section id="flood-map" aria-labelledby="flood-map-h" className="space-y-2">
+              <MapInWords title="Map description: flood" words={floodWords({ summary: mapSummary, points, floodedKm2: view === "frames" && frameNow ? frameNow.flooded_km2 : null })} />
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 id="flood-map-h" className="text-[14px] font-semibold">{meta.name}, {meta.country}: {fmtStamp(meta.time.start.local).split(",")[0]} to {fmtStamp(meta.time.end.local).split(",")[0]}</h2>
                 <span className="text-[11px] text-white/50">Simulated past event <KindTag label="modelled" /> · times are local ({fmtOffset(meta.time.utc_offset_hours)})</span>

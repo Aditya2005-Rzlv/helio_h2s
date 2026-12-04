@@ -2,8 +2,6 @@
 
 Say a change to a city in plain words and watch a living city react, with every number shown as a range, checked against the law, put to a resident vote and tied to proof.
 
-**Live site:** https://helios-web-473184562436.asia-southeast1.run.app
-
 ## Contents
 
 - [What it is](#what-it-is)
@@ -208,6 +206,8 @@ Scores are taken from the project's own model cards. "Sandbox" means PayPal's te
 | Carry a plan to another city | A Singapore plan scored in an Indian city |
 | Plan history | Earlier versions of the plan, one click back |
 | Diagnosis | Where the area's problems are before any plan |
+| Nine-step side panel | The work runs as nine numbered steps, one main screen each, with other tools under "Also here"; the panel edge can be dragged to resize |
+| Spotlight guide | Points at each control in turn and moves on when it is pressed |
 
 ### 6. Seeing people and the city react
 
@@ -283,7 +283,7 @@ Scores are taken from the project's own model cards. "Sandbox" means PayPal's te
 | Open Stack page | Each paid sustainability product, what HELIOS does instead from open data, where paying is still justified |
 | Glossary | Plain meaning of every term |
 | Public text screening | Google Model Armor screens typed and fetched text, on the web app and the agent team |
-| Recorded answers | Saved AI answers replayed when the model is down, marked as recorded |
+| Recorded answers | Slow AI answers are run once for real, saved, and replayed instantly, marked as recorded; also used when the model is down |
 | Approval record | Every plan an agent team proposes waits for a person; the decision is stored |
 | Second copy in BigQuery | Decisions and accepted reports copied to a queryable log, no personal data |
 | Query cost ceiling | Every BigQuery query carries a cap on what it can bill |
@@ -361,6 +361,7 @@ Scores are taken from the project's own model cards. "Sandbox" means PayPal's te
 | Written proposal | A full proposal drafted from the plan's figures |
 | Funding matcher | Grants and finance instruments for each kind of change in Singapore, Bangkok and Hanoi |
 | Funding application helper | Drafts a grant application; a person sends it |
+| Funding form agent | Reads any grant form's page (every label, type, choice and limit), fills it from the plan's and the simulation's facts, and stops before Submit with what is left for a person |
 | Farm tender practice form | A practice copy of a rooftop farm tender, with drafted answers |
 | Was it built? | Site photo read by two independent readers that must agree |
 | Before and after from orbit | Satellite view of a real built site |
@@ -371,6 +372,8 @@ Scores are taken from the project's own model cards. "Sandbox" means PayPal's te
 | Feature | Detail |
 |---|---|
 | Paid site check | Fee held, a local person photographs the site, paid when the photo passes and you approve |
+| Half now, half on proof | The first half is paid when the check is ordered; the rest is held and paid on proof |
+| Automatic payout | When chosen at ordering, the checker is paid without a click once every gate passes and both photo readers agree it is built, up to a fixed limit; anything else waits for a person |
 | Priced by formula | Fee set by code from the kind and size of the change |
 | Outcome contract | Budget in tranches: built, then working on later visits; each released on proof and approval |
 | Pay on trigger | A food-shortage rule holds money; when it fires a person approves and the payee is paid |
@@ -401,6 +404,9 @@ Scores are taken from the project's own model cards. "Sandbox" means PayPal's te
 | Ask | Hold to talk, spoken answer with sources |
 | Roles | Resident or officer |
 | Settings and privacy | Language, place, role; a privacy screen |
+| Paid jobs | Open a site-check link or code, take the photo in the app within the site's time window with location, upload it and follow it until it is paid |
+| Resident vote | Read and cast votes on a shared plan |
+| Same look as the site | Shared dark theme and components; links to the live site |
 
 ### 17. Warnings and watch
 
@@ -455,7 +461,8 @@ The complete list is in [section 12](#12-accessibility) above.
 
 - `web/`: Next.js app, API routes, simulation logic, configuration and runtime datasets.
 - `engine/`: Python (FastAPI) calculation API and AI agents.
-- `ml/chat-intent/`: optional instruction-reader service used by the web app (serving code only).
+- `ml/`: model training, calibration and export code (instruction reader, flood, food prices and yields, roof change, satellite updates, travel surrogate).
+- `mobile/`: HELIOS Field phone app (Expo, iPhone and Android).
 - `scripts/`: optional local language-model launcher.
 
 ## Run locally
@@ -469,5 +476,7 @@ npm run dev                          # http://localhost:3000
 ```
 
 For the calculation engine, install `engine/requirements.txt` in a virtual environment, then run `npm run engine`.
+
+For the phone app, run `npm ci` and `npx expo start` in `mobile/`, and set the site address in the app's settings (see `mobile/README.md`).
 
 API credentials and optional model weights are supplied separately.

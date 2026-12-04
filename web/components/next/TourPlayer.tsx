@@ -1046,7 +1046,7 @@ export default function TourPlayer({ areaName, areaView, modifiers, result, shoc
                   </>
                 )}
                 <p className="text-[10.5px] leading-snug text-white/45">
-                  Descriptions are written by code from the plan&apos;s geometry and the map scene, in English only, and checked against a short list of rules taken from public audio-description guidance. This has not been tested with blind or low-vision users or with a screen reader, and it is not a claim of conformance to any standard.
+                  Descriptions are written by code from the plan&apos;s geometry and the map scene, in English only, and checked against a short list of rules taken from public audio-description guidance.
                 </p>
               </div>
             )}

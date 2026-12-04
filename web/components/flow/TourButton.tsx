@@ -1,6 +1,6 @@
 "use client";
 
-// A sleek intro.js-driven walkthrough for the (admittedly complex) HELIO Flow
+// A sleek intro.js-driven walkthrough for the (admittedly complex) HELIOS Flow
 // sandbox. Auto-runs once on first visit; a floating "?" pill re-launches it.
 // Steps attach to the real UI via [data-tour="…"] anchors on the page.
 
@@ -14,7 +14,7 @@ const SEEN_KEY = "helio-flow-tour-seen";
 
 const STEPS = [
   {
-    title: "Welcome to HELIO Flow",
+    title: "Welcome to HELIOS Flow",
     intro:
       "This is a <b>living model of a city</b>, not a dashboard. Draw a change, and thousands of simulated residents re-decide how they travel — carbon, cost and heat all move in response. 60 seconds and you'll know the whole thing.",
   },
@@ -28,7 +28,7 @@ const STEPS = [
     element: '[data-tour="draw"]',
     title: "Make a change",
     intro:
-      "Drop a <b>point</b> (a charger, a solar canopy), draw a <b>line</b> (a shaded cycle corridor), or a <b>zone</b>. You then declare what it does — HELIO turns it into a real world-change the agents feel.",
+      "Drop a <b>point</b> (a charger, a solar canopy), draw a <b>line</b> (a shaded cycle corridor), or a <b>zone</b>. You then declare what it does — HELIOS turns it into a real world-change the agents feel.",
   },
   {
     element: '[data-tour="clock"]',

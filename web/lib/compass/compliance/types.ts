@@ -1,4 +1,4 @@
-// HELIO Compliance — shared types.
+// HELIOS Compliance — shared types.
 //
 // The principle (see COMPLIANCE_ROADMAP.md): verdicts come from deterministic,
 // cited, effective-dated rules. Rule DATA lives in data/compliance/rules/*.json;

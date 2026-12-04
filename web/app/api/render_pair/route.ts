@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { dataLayers, fetchGeotiffAsPng } from "@/lib/solar";
 import { fetchSatelliteTile } from "@/lib/vision";
 import { editWithPanels } from "@/lib/render";
+import { savedRoute } from "@/lib/savedRoute";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -28,7 +29,7 @@ async function baseImageFor(
   return null;
 }
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   const { lat, lng, country_code } = await req.json();
   if (typeof lat !== "number" || typeof lng !== "number") {
     return NextResponse.json({ error: "lat and lng required" }, { status: 400 });
@@ -47,3 +48,5 @@ export async function POST(req: NextRequest) {
     imagery_source: base.source,
   });
 }
+
+export const POST = savedRoute("render-pair", handlePOST, (q) => ({ lat: Number(q?.lat).toFixed(5), lng: Number(q?.lng).toFixed(5) }));

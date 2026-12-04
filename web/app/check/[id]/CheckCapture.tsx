@@ -18,6 +18,10 @@ interface CheckerTask {
   label: string;
   expected: { items: string[]; photoTip: string };
   payCents: number;
+  /** Set when half was paid at ordering: the amount and whether PayPal confirmed it. */
+  firstHalf?: { cents: number; status: "pending" | "waiting" | "paid" | "failed" } | null;
+  /** True when the payee was fixed at ordering, so no email is asked for here. */
+  payeeFixed?: boolean;
   deadline: string;
   attemptsLeft: number;
   attempts: { n: number; gates: Gate[]; verdict: Verdict | null; reason: string | null; modelNote: string | null; decision: Decision; person: { action: "approved" | "rejected" } | null; coverageRequest?: string | null }[];
@@ -95,7 +99,7 @@ export default function CheckCapture({ id }: { id: string }) {
     return () => clearInterval(h);
   }, [session, stopCamera]);
 
-  const emailOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim());
+  const emailOk = !!task?.payeeFixed || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.trim());
 
   const startSession = async (): Promise<{ nonce: string } | null> => {
     const res = await fetch(`/api/next/pay/tasks/${id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "session" }) });
@@ -137,7 +141,7 @@ export default function CheckCapture({ id }: { id: string }) {
     form.set("nonce", nonce);
     form.set("source", source);
     form.set("gps", gps ? JSON.stringify(gps) : "");
-    form.set("payeeEmail", email.trim());
+    form.set("payeeEmail", task?.payeeFixed ? "" : email.trim());
     const res = await fetch(`/api/next/pay/tasks/${id}/photo`, { method: "POST", body: form });
     const data = await res.json().catch(() => null);
     if (!res.ok || !data?.task) throw new Error(data?.error ?? `the server answered HTTP ${res.status}`);
@@ -219,10 +223,17 @@ export default function CheckCapture({ id }: { id: string }) {
 
       {canShoot && (
         <div className="v2-panel space-y-2.5 p-4">
-          <label className="block text-[12px] text-white/60">
-            PayPal email to pay
-            <input type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-1 w-full rounded-[4px] border border-line bg-ink-1 px-2 py-2 text-[14px] text-white outline-none focus:border-white/25" />
-          </label>
+          {task.payeeFixed ? (
+            <div className="text-[12px] leading-snug text-white/70">
+              {task.firstHalf?.status === "paid" ? <>First half paid: <span className="text-white">{usd(task.firstHalf.cents)}</span>. </> : task.firstHalf ? <>First half of {usd(task.firstHalf.cents)} is on its way. </> : null}
+              The remaining <span className="text-white">{usd(task.payCents)}</span> goes to the same PayPal account when this photo is accepted.
+            </div>
+          ) : (
+            <label className="block text-[12px] text-white/60">
+              PayPal email to pay
+              <input type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-1 w-full rounded-[4px] border border-line bg-ink-1 px-2 py-2 text-[14px] text-white outline-none focus:border-white/25" />
+            </label>
+          )}
 
           {camOn && (
             <div className="space-y-2">

@@ -35,6 +35,7 @@ import { tally } from "@/lib/next/consult/rules";
 import { authFrom, payApi, PayPalError, toCents } from "./paypal";
 import { looksLikeEmail, payoutOutcome, usd } from "./rules";
 import { getTask, PayError, readPhoto, type PayTask } from "./service";
+import { recordStore, StoreConflict } from "./store";
 import { parseVendorCheckRecord, type VendorCheckRecord } from "@/lib/next/vendorCheck";
 import {
   acceptanceProof, canMoveMilestone, CONTRACT_AMOUNT, CONTRACT_AMOUNT_NOTE, CONTRACT_RULES_VERSION, contractRequestIds, inUseEvidence, MILESTONE_STATE_WORDS, MILESTONES, milestoneNumber,
@@ -156,22 +157,19 @@ export class ContractError extends Error {
 const ID_RE = /^[a-f0-9]{20,40}$/;
 export const isContractId = (id: unknown): id is string => typeof id === "string" && ID_RE.test(id);
 const dir = () => process.env.CONTRACT_DATA_DIR || path.join(process.cwd(), ".data", "contracts");
-const file = (id: string) => path.join(dir(), `${id}.json`);
+const contracts = recordStore<Contract>("pay_contracts", dir);
 
 async function save(c: Contract) {
-  await fs.mkdir(dir(), { recursive: true });
-  const tmp = `${file(c.id)}.${randomBytes(4).toString("hex")}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(c));
-  await fs.rename(tmp, file(c.id));
+  try {
+    await contracts.save(c);
+  } catch (e) {
+    if (e instanceof StoreConflict) throw new ContractError("This contract was changed by another request. Refresh and try again.", 409);
+    throw e;
+  }
 }
 
 async function load(id: string): Promise<Contract | null> {
-  if (!isContractId(id)) return null;
-  try {
-    return JSON.parse(await fs.readFile(file(id), "utf8")) as Contract;
-  } catch {
-    return null;
-  }
+  return isContractId(id) ? contracts.load(id) : null;
 }
 
 async function mustLoad(id: string): Promise<Contract> {

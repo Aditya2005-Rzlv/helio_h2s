@@ -94,7 +94,7 @@ export function kindOf(m: Pick<WorldModifier, "effects" | "kind">): ModifierKind
 
 // ---- New change types (feature 3) ------------------------------------------------------------
 // These reuse effect primitives the engine already applies, so no simulation code changes and
-// every existing result stays identical. Values come from the earlier HELIO mobility prototype
+// every existing result stays identical. Values come from the earlier HELIOS mobility prototype
 // (lib/compass/mobility.ts) where it had one; all are labelled, none is measured.
 
 export interface KindPreset {
@@ -127,6 +127,14 @@ export const NEW_ROAD_ASSUMED = {
   /** Construction carbon, tCO2e per km. */
   embodiedTPerKm: embodied.new_road_kgco2e_per_km.value / 1000,
 };
+
+/**
+ * Construction carbon, in tonnes of CO2e, of a change for which the model counts no saving at all
+ * (today: a new road). Null for every other change.
+ */
+export function costOnlyBuildTonnes(m: Pick<WorldModifier, "kind" | "geometry">): number | null {
+  return m.kind === "new_road" ? lengthKm(m.geometry) * NEW_ROAD_ASSUMED.embodiedTPerKm : null;
+}
 
 /** Charging points around a pricing zone: one per 500 m of boundary, at least four (assumed). */
 export function zoneChargingPoints(g: ModifierGeometry): number {

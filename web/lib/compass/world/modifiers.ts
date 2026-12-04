@@ -1,4 +1,4 @@
-// Generic world-modifier application. The core rule of HELIO Flow:
+// Generic world-modifier application. The core rule of HELIOS Flow:
 // modifiers edit graph attributes; they NEVER carry hardcoded carbon outcomes.
 
 import type { Mode } from "../types";

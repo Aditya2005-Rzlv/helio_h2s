@@ -131,7 +131,7 @@ export default function AgentsPanel({ inline = false }: { inline?: boolean }) {
             >
               <div className="sticky top-0 bg-[#0f1117]/95 backdrop-blur border-b border-white/10 px-5 py-3 flex items-center justify-between">
                 <div>
-                  <span className="font-display text-sm text-solar-gradient">HELIO multi-agent system</span>
+                  <span className="font-display text-sm text-solar-gradient">HELIOS multi-agent system</span>
                   <span className="text-[11px] text-white/45 ml-2">{AGENTS.filter((a) => a.kind === "model").length} use a Gemini model · {AGENTS.filter((a) => a.kind === "code").length} are deterministic code · {AGENTS.filter((a) => a.status === "keyed").length} on Google ADK</span>
                 </div>
                 <button onClick={() => setOpen(false)} className="text-white/50 hover:text-white p-1"><X size={16} /></button>

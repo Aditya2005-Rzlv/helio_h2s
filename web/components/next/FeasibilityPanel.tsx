@@ -105,17 +105,6 @@ export default function FeasibilityPanel({ plan, onShowOnMap, onReduce, onRemove
                   </ul>
                 )}
 
-                {r.notChecked.length > 0 && (
-                  <details className="mt-1.5 text-[10.5px] text-white/45">
-                    <summary className={`cursor-pointer ${FOCUS}`}>Not checked for this change ({r.notChecked.length})</summary>
-                    <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                      {r.notChecked.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-
                 {r.status !== "ok" && (onReduce || onRemove) && (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     {onReduce && r.reduction?.applicable && (

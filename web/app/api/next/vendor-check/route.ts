@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { geminiConfigured, geminiFetch } from "@/lib/gemini";
 import { recordedFrom } from "@/lib/replay";
+import { savedRoute } from "@/lib/savedRoute";
 import {
   VENDOR_CHECK_LIMITS, directoryFindings, findDirectoryVendor, parseGroundedFindings, scoreVendor, sourceSite, vendorCheckPrompt,
   type GroundingMetadata, type VendorFinding,
@@ -36,7 +37,7 @@ export const dynamic = "force-dynamic";
 // `recorded: { at }` is present when the model response was a recorded one served by replay (lib/replay.ts).
 
 const MODEL = "gemini-3.8-flash";
-const TIMEOUT_MS = 15_000;
+const TIMEOUT_MS = 30_000;
 const FEATURE = "next.vendor-check";
 
 // Per-IP limit, in memory: right for one server; several instances need a shared store.
@@ -85,7 +86,7 @@ async function search(vendor: NonNullable<ReturnType<typeof findDirectoryVendor>
       {
         contents: [{ parts: [{ text: vendorCheckPrompt(vendor, now) }] }],
         tools: [{ googleSearch: {} }],
-        generationConfig: { temperature: 0.1 },
+        generationConfig: { temperature: 0.1, thinkingConfig: { thinkingLevel: "low" } },
       },
       { key, signal: AbortSignal.timeout(TIMEOUT_MS), replay: FEATURE },
     );
@@ -116,7 +117,7 @@ async function search(vendor: NonNullable<ReturnType<typeof findDirectoryVendor>
   }
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   let body: any;
   try {
     const raw = await req.text();
@@ -177,3 +178,5 @@ export async function POST(req: Request) {
     ...(s.recorded ? { recorded: s.recorded } : {}),
   });
 }
+
+export const POST = savedRoute("next.vendor-check", handlePOST, (b) => ({ vendorName: b?.vendorName ?? null, city: b?.city ?? null }), (body) => body.mode !== "directory-only");

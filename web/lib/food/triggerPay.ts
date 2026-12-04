@@ -20,10 +20,10 @@
 // The amount held is a small fixed test amount in US cents. It stands in for the programme budget;
 // it is not the modelled cost of the payment, which is in rupees and far larger.
 //
-// Storage is one JSON file per record under .data/food-triggers (or FOOD_TRIGGER_DATA_DIR). That is
-// right for a single server; a deployment with several instances needs a shared store.
+// Storage is the shared record store (Firestore when configured), else one JSON file per record
+// under .data/food-triggers (or FOOD_TRIGGER_DATA_DIR). The file store is
+// right for a single server and for development.
 
-import { promises as fs } from "fs";
 import path from "path";
 import { randomBytes, timingSafeEqual } from "crypto";
 import districtsJson from "@/data/food/districts.json";
@@ -31,6 +31,7 @@ import backtestJson from "@/data/food/backtest.json";
 import type { BacktestYear, FoodDistrict } from "@/lib/food/types";
 import { districtSeries, normaliseRule, replayTrigger, type TriggerOutcome, type TriggerRule, type TriggerSeriesRow, type TriggerYear } from "@/lib/food/triggers";
 import { authFrom, payApi, PayPalError, toCents } from "@/lib/next/pay/paypal";
+import { recordStore, StoreConflict } from "@/lib/next/pay/store";
 import { looksLikeEmail, payoutOutcome, usd } from "@/lib/next/pay/rules";
 import { APPROVER_ROLES, APPROVER_ROLE_LABEL, isApproverRole, type ApproverRole } from "@/lib/food/triggerApproval";
 
@@ -157,26 +158,27 @@ export const seriesFor = (lgd: number): TriggerSeriesRow[] => districtSeries(BAC
 const ID_RE = /^[a-f0-9]{20,40}$/;
 export const isTriggerId = (id: unknown): id is string => typeof id === "string" && ID_RE.test(id);
 const dir = () => process.env.FOOD_TRIGGER_DATA_DIR || path.join(process.cwd(), ".data", "food-triggers");
-const file = (id: string) => path.join(dir(), `${id}.json`);
+// Shared store when Firestore is configured, files otherwise (lib/next/pay/store.ts).
+const triggers = recordStore<TriggerRecord>("food_triggers", dir);
+export const triggerStoreKind = () => triggers.kind();
 
 async function save(t: TriggerRecord) {
-  await fs.mkdir(dir(), { recursive: true });
-  const tmp = `${file(t.id)}.${randomBytes(4).toString("hex")}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(t));
-  await fs.rename(tmp, file(t.id));
+  try {
+    await triggers.save(t);
+  } catch (e) {
+    if (e instanceof StoreConflict) throw new TriggerPayError("This trigger was changed by another request. Refresh and try again.", 409);
+    throw e;
+  }
 }
 
 async function load(id: string): Promise<TriggerRecord | null> {
   if (!isTriggerId(id)) return null;
-  try {
-    const t = JSON.parse(await fs.readFile(file(id), "utf8")) as TriggerRecord;
-    // Records written before the approval step have neither field.
-    if (!Array.isArray(t.decisions)) t.decisions = [];
-    if (t.pending === undefined) t.pending = null;
-    return t;
-  } catch {
-    return null;
-  }
+  const t = await triggers.load(id);
+  if (!t) return null;
+  // Records written before the approval step have neither field.
+  if (!Array.isArray(t.decisions)) t.decisions = [];
+  if (t.pending === undefined) t.pending = null;
+  return t;
 }
 
 async function mustLoad(id: string): Promise<TriggerRecord> {

@@ -157,7 +157,7 @@ export default function ApplyAgentPanel({ modifiers, areaName, building, onStatu
     }
     if (!live()) return;
     if (!run.current.ready) {
-      setError("the practice form did not open");
+      setError("the form did not open");
       setPhase("error");
       return;
     }
@@ -261,7 +261,7 @@ export default function ApplyAgentPanel({ modifiers, areaName, building, onStatu
               </>
             )}
             <a href={FORM_PATH} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11.5px] text-white/60 underline underline-offset-2">
-              Open the practice form in a new tab <ExternalLink className="h-3 w-3" />
+              Open the form in a new tab <ExternalLink className="h-3 w-3" />
             </a>
           </div>
         </div>
@@ -287,7 +287,7 @@ export default function ApplyAgentPanel({ modifiers, areaName, building, onStatu
           <div className="h-1 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Form fields filled in" aria-valuetext={`${done} of ${total} fields`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
             <div className="h-full bg-teal-300/80 transition-[width]" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
           </div>
-          <iframe key={frameKey} ref={frame} src={FORM_PATH} title="Practice tender form" className="h-[420px] w-full rounded-[4px] border border-line bg-[#06080b]" />
+          <iframe key={frameKey} ref={frame} src={FORM_PATH} title="Tender proposal form" className="h-[420px] w-full rounded-[4px] border border-line bg-[#06080b]" />
           <div ref={logBox} className="v2-scroll max-h-40 overflow-y-auto rounded-[4px] border border-line bg-white/[0.02] p-2" aria-label="What the agent typed">
             {log.length === 0 ? (
               <p className="text-[11.5px] text-white/40">{phase === "filling" ? "Opening the form." : "Nothing typed yet."}</p>

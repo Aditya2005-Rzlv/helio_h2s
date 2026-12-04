@@ -20,6 +20,7 @@ import {
 import type { ContextData, SolarData } from "@/types";
 import StatCard from "./StatCard";
 import ProposalStream from "./ProposalStream";
+import RoofNextSteps from "./RoofNextSteps";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import ContextStrip from "./ContextStrip";
 import AerialFlyby from "./AerialFlyby";
@@ -37,6 +38,7 @@ interface PairState {
   before: string;
   after: string;
   imagery_source: "solar_rgb" | "static_maps" | "cached";
+  recordedAt?: string;
 }
 
 export default function Sidebar({ solar, loading, demoSlug, onClose, onStartDrawing }: Props) {
@@ -115,7 +117,7 @@ export default function Sidebar({ solar, loading, demoSlug, onClose, onStartDraw
                 <div className="flex items-center gap-2 mb-1">
                   <Sun className="w-3.5 h-3.5 text-solar-400" />
                   <span className="text-[10.5px] uppercase tracking-[0.18em] text-white/55 font-medium">
-                    HELIO Scout
+                    HELIOS Scout
                   </span>
                 </div>
                 <div className="text-[13px] text-white/90 leading-tight font-medium truncate max-w-[320px]">
@@ -320,6 +322,8 @@ export default function Sidebar({ solar, loading, demoSlug, onClose, onStartDraw
                     <ProposalStream solar={solar} slug={demoSlug ?? undefined} />
                   )}
 
+                  {solar.country_code === "TH" && <RoofNextSteps key={`${solar.lat},${solar.lng}`} solar={solar} />}
+
                   {showRender && pair && (
                     <>
                       <BeforeAfterSlider
@@ -327,7 +331,7 @@ export default function Sidebar({ solar, loading, demoSlug, onClose, onStartDraw
                         afterSrc={pair.after}
                         label={`${solar.address?.split(",")[0] ?? ""} · Photoreal render`}
                       />
-                      <ImagerySourceTag source={pair.imagery_source} />
+                      <ImagerySourceTag source={pair.imagery_source} recordedAt={pair.recordedAt} />
                     </>
                   )}
                   {showRender && !pair && pairLoading && (
@@ -407,12 +411,14 @@ function SourceBadge({ solar }: { solar: SolarData }) {
       : solar.source === "manual"
         ? "User-drawn polygon"
         : `Gemini Vision · ${solar.vision_confidence ? Math.round(solar.vision_confidence * 100) : "—"}%`;
+  const savedAt = (solar as { recorded?: { at?: string } }).recorded?.at;
+  const savedLabel = savedAt ? ` · recorded ${new Date(savedAt).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" })}` : "";
   return (
     <div className="mt-2 flex items-center gap-2 text-[11px] flex-wrap">
       <span className={`px-2 py-0.5 rounded-md font-medium ${tone}`} title={solar.provenance ?? ""}>
         Tier {tier} · ±{band}%
       </span>
-      <span className="text-white/55">{sourceLabel}</span>
+      <span className="text-white/55">{sourceLabel}{savedLabel}</span>
       <span className="text-white/40">
         {solar.sunshine_hours_per_year.toLocaleString()} PSH/yr
       </span>
@@ -506,7 +512,8 @@ function RoofDetails({ solar }: { solar: SolarData }) {
   return null;
 }
 
-function ImagerySourceTag({ source }: { source: PairState["imagery_source"] }) {
+function ImagerySourceTag({ source, recordedAt }: { source: PairState["imagery_source"]; recordedAt?: string }) {
+  const saved = recordedAt ? ` · recorded ${new Date(recordedAt).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" })}` : "";
   const label =
     source === "solar_rgb"
       ? "Real aerial: Google Solar API rgbUrl · edited by Gemini 3.1 Flash Image"
@@ -514,7 +521,7 @@ function ImagerySourceTag({ source }: { source: PairState["imagery_source"] }) {
         ? "Real satellite: Google Static Maps · edited by Gemini 3.1 Flash Image"
         : "Pre-cached render";
   return (
-    <div className="mt-2 text-[10px] text-white/40 text-center font-mono">{label}</div>
+    <div className="mt-2 text-[10px] text-white/40 text-center font-mono">{label}{saved}</div>
   );
 }
 

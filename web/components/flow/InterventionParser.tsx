@@ -83,7 +83,7 @@ export default function InterventionParser({
   };
 
   return (
-    <div className="glass rounded-2xl p-3.5 w-[300px]">
+    <div className="glass rounded-2xl p-3.5 w-full min-w-0">
       <div className="flex items-center gap-1.5 font-display text-sm text-white mb-1.5">
         <Wand2 size={13} className="text-solar-300" /> Describe any intervention
       </div>
@@ -95,7 +95,7 @@ export default function InterventionParser({
           onKeyDown={(e) => e.key === "Enter" && interpret()}
           aria-label="Describe a change in your own words"
           placeholder="a shaded bike bridge with EV charging…"
-          className="flex-1 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-1.5 text-[11px] text-white placeholder:text-white/30 focus:border-solar-400/50 outline-none"
+          className="min-w-0 flex-1 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-1.5 text-[12px] text-white placeholder:text-white/30 focus:border-solar-400/50 outline-none"
         />
         <button
           onClick={interpret}

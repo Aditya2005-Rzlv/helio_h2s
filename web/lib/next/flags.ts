@@ -1,4 +1,4 @@
-// HELIOS — on/off switches for the features.
+// HELIOS Next — on/off switches for the features built on the feature/helios-next branch.
 // Everything defaults OFF, so the app behaves exactly as before unless a switch is turned on.
 //
 // Turn on:
@@ -29,7 +29,7 @@ export const FLAG_LABEL: Record<FlagId, string> = {
   consult: "Residents scan and vote",
   autopilot: "Autopilot plan search and stress attack",
   townhall: "Simulated town hall",
-  headline: "Headline to simulation",
+  headline: "Herald: news headline to simulation",
   blockCard: "My block card",
   contract: "Outcome contract (PayPal sandbox)",
   budget: "Budget game",
@@ -59,6 +59,15 @@ export function parseFlags(spec: string | null | undefined): Flags {
   if (parts.includes("all")) return Object.fromEntries(FLAG_IDS.map((f) => [f, true])) as Flags;
   for (const p of parts) if ((FLAG_IDS as readonly string[]).includes(p)) out[p as FlagId] = true;
   return out;
+}
+
+/** Remember every tool as switched on in this browser, as the ?next=all address parameter does. */
+export function rememberAllFlags(storage: Pick<Storage, "setItem"> | null | undefined): void {
+  try {
+    storage?.setItem(KEY, "all");
+  } catch {
+    // storage blocked: the tools named in the build still show
+  }
 }
 
 /** Flags from the build environment only (safe on the server and during the first render). */

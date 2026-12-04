@@ -4,6 +4,7 @@
 // camera, open a tab, inject today's haze), then spotlights an element and explains it.
 // One engine, one script per city; `next` chains them into a Singapore → Bangkok → Hanoi → India journey.
 
+import { parseWalkState, WALK_KEY } from "@/lib/next/walkthrough";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PlayCircle, X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -28,7 +29,7 @@ export interface DemoStep {
 
 export type CriterionId = "tech" | "impact" | "innovation" | "ux";
 
-// Assessment criteria the tour maps each step to.
+// The four assessment criteria a step can evidence.
 const CRITERIA: Record<CriterionId, { label: string; weight: string; colour: string }> = {
   tech: { label: "Technical Merit & Gen AI", weight: "40%", colour: "#a78bfa" },
   impact: { label: "Problem Alignment & Impact", weight: "25%", colour: "#34d399" },
@@ -166,6 +167,8 @@ export default function DemoTour({
       // Unskippable while it runs, but once a city's tour is finished it never restarts in this
       // session: a visitor who roams back into a city keeps their plan and their view.
       if (sessionStorage.getItem(JOURNEY_DONE) || sessionStorage.getItem(DONE_PREFIX + label)) return;
+      // The guided run has its own strip; a city's own tour stays closed while it is on.
+      if (parseWalkState(sessionStorage.getItem(WALK_KEY)).on) return;
     } catch {}
     const t = setTimeout(() => go(0), 1500);
     return () => clearTimeout(t);

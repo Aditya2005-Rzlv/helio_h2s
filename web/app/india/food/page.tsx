@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import FoodExplorer from "@/components/food/FoodExplorer";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "HELIOS Food — test food decisions for every district in India",
-  description: "Season-ahead harvest ranges for 689 districts, a household response model, and a tester for ration, cash, kitchen and seed decisions. Every figure is labelled measured, modelled or assumed.",
-};
-
+// Food is a layer of the India page. This address is kept so old links still open.
 export default function FoodPage() {
-  return <FoodExplorer />;
+  redirect("/india?layer=food");
 }

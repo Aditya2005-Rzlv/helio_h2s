@@ -5,13 +5,17 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Globe2 } from "lucide-react";
+import { flightHref } from "@/lib/next/walkthrough";
 
-interface Entry { href: string; label: string; hint: string }
+/** Which country a page belongs to, by the start of its address. Codes are those of lib/cities.ts. */
+const COUNTRY_OF: [string, string][] = [["/sg", "SG"], ["/bangkok", "TH"], ["/india", "IN"], ["/hanoi", "VN"]];
+
+interface Entry { href: string; label: string; hint: string; code?: string }
 const PLACES: Entry[] = [
-  { href: "/sg", label: "Singapore", hint: "Streets, buildings and travel in 55 planning areas" },
-  { href: "/bangkok", label: "Thailand", hint: "Rooftops, the Hat Yai flood, and travel in Bangkok" },
-  { href: "/india", label: "India", hint: "Cities, food supply, the Kerala flood, and travel" },
-  { href: "/hanoi", label: "Vietnam", hint: "EV charging and travel in Hanoi" },
+  { href: "/sg", label: "Singapore", code: "SG", hint: "Streets, buildings and travel in 55 planning areas" },
+  { href: "/bangkok", label: "Thailand", code: "TH", hint: "Rooftops, the Hat Yai flood, and travel in Bangkok" },
+  { href: "/india", label: "India", code: "IN", hint: "Cities, food supply, the Kerala flood, and travel" },
+  { href: "/hanoi", label: "Vietnam", code: "VN", hint: "EV charging and travel in Hanoi" },
 ];
 const QUESTIONS: Entry[] = [
   { href: "/bangkok?layer=flood", label: "Floods", hint: "Where water goes, what it does to food, and what people do" },
@@ -44,7 +48,15 @@ export default function WorldSwitcher({ current, className = "" }: { current: st
       {entries.map((e) => {
         const here = e.label === current;
         return (
-          <Link key={e.href} href={e.href} onClick={() => setOpen(false)} aria-current={here ? "page" : undefined} className={`block px-3 py-1.5 hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none ${here ? "bg-white/[0.04]" : ""}`}>
+          <Link key={e.href} href={e.href} onClick={(ev) => {
+            setOpen(false);
+            // Moving to another country flies there on the globe; everything else is a page change.
+            const from = COUNTRY_OF.find(([prefix]) => window.location.pathname === prefix || window.location.pathname.startsWith(prefix + "/"))?.[1];
+            if (e.code && from && from !== e.code && !ev.metaKey && !ev.ctrlKey) {
+              ev.preventDefault();
+              window.location.assign(flightHref(from, e.code, e.href));
+            }
+          }} aria-current={here ? "page" : undefined} className={`block px-3 py-1.5 hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none ${here ? "bg-white/[0.04]" : ""}`}>
             <div className={`text-[12.5px] ${here ? "text-signal-300" : "text-white/90"}`}>{e.label}{here ? " · you are here" : ""}</div>
             <div className="text-[11px] leading-snug text-white/50">{e.hint}</div>
           </Link>

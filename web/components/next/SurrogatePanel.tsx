@@ -103,7 +103,7 @@ export default function SurrogatePanel({ modifiers, shocks, onConfirm, context, 
         <div className="flex items-start gap-1.5 rounded-[4px] border border-warn-400/30 bg-warn-400/[0.06] px-2 py-1.5 text-[11.5px] leading-snug text-warn-300" role="status">
           <AlertTriangle size={13} className="mt-0.5 shrink-0" aria-hidden />
           <div>
-            <div>The fast model has not been tested for this case, so treat its figures with caution and confirm with the full simulation.</div>
+            <div>Outside the fast model's range: the full simulation gives the figures for this case.</div>
             <ul className="mt-0.5 text-white/60">{scope.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
         </div>

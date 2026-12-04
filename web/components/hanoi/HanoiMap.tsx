@@ -3,7 +3,7 @@
 // Hanoi EV Grid map — click-to-deploy version.
 // Layers:
 //   1. Esri Dark Gray Canvas basemap tiles (keyless)
-//   2. Ring Road 1 boundary polygon (red — ICE ban zone)
+//   2. Ring Road 1 boundary polygon (red — planned petrol-free zone)
 //   3. Existing chargers (grey dots — 203 VinFast from OSM)
 //   4. Undeployed candidate chargers (dim outline dots)
 //   5. Deployed candidate chargers (bright solid dots with halo)

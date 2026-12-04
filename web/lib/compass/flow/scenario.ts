@@ -1,4 +1,4 @@
-// Browser-side helpers for the HELIO Flow sandbox: capability presets that
+// Browser-side helpers for the HELIOS Flow sandbox: capability presets that
 // compose WorldModifier.effects, and the simulate fetch.
 //
 // Presets are the sandbox "physics vocabulary" — deltas the user assembles by
@@ -296,7 +296,7 @@ export interface EvSite {
   };
 }
 
-/** Accepting a HELIO-recommended site instantiates a normal WorldModifier. */
+/** Accepting a HELIOS-recommended site instantiates a normal WorldModifier. */
 export function evSiteModifier(site: EvSite, builtYear: number): WorldModifier {
   const a = site.recommendedAsset;
   return {

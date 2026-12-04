@@ -351,7 +351,7 @@ body {
 /* Older V1 panels rendered inside the V2 inspector: flatten their glass + width. */
 .v2-embed .glass, .v2-embed .glass-strong {
   background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
-  border: 0; box-shadow: none; border-radius: 0; padding-left: 0; padding-right: 0;
+  border: 0; box-shadow: none; border-radius: 0; padding-left: 14px; padding-right: 14px;
 }
 .v2-embed [class*="w-[2"], .v2-embed [class*="w-[3"] { width: 100% !important; max-width: 100% !important; }
 
@@ -401,6 +401,9 @@ body {
 .v2-shell[data-panel="closed"] { --panel-w: 0px; }
 .v2-aside { width: var(--panel-size); max-width: 94vw; transition: transform 0.2s ease; z-index: 45; }
 .v2-shell[data-panel="closed"] .v2-aside { transform: translateX(100%); }
+.v2-aside-grip { position: absolute; left: -4px; top: 0; bottom: 0; width: 9px; cursor: col-resize; z-index: 46; touch-action: none; }
+.v2-aside-grip::after { content: ""; position: absolute; left: 3px; top: 50%; height: 44px; width: 3px; margin-top: -22px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); transition: background 0.15s, height 0.15s; }
+.v2-aside-grip:hover::after, .v2-aside-grip:active::after { background: #5eead4; height: 72px; margin-top: -36px; }
 .v2-aside-toggle {
   position: absolute; left: -22px; top: 10px; width: 22px; height: 44px; z-index: 1;
   display: flex; align-items: center; justify-content: center;
@@ -414,6 +417,7 @@ body {
   .v2-shell[data-panel="closed"] .v2-aside { transform: translateY(100%); }
   .v2-aside-toggle { left: auto; right: 12px; top: -26px; width: 56px; height: 26px; border: 1px solid rgba(255, 255, 255, 0.16); border-bottom: 0; border-radius: 6px 6px 0 0; }
   .v2-aside-toggle span[aria-hidden] { transform: rotate(90deg); }
+  .v2-aside-grip { display: none; }
   /* The year bar sits above the sheet when it is open, and leaves room for the handle when it is closed. */
   .v2-shell[data-panel="open"] [data-tour="clock"] { bottom: calc(58vh + 34px); }
   .v2-shell[data-panel="closed"] [data-tour="clock"] { bottom: 40px; }
@@ -437,3 +441,133 @@ body {
 /* Keyboard focus is visible on every page, two pixels wide (WCAG 2.4.7). */
 :focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
 .v2 :focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+
+/* ── Side panel: the line of steps ─────────────────────────────────────────────────────
+   One row of equal numbered dots joined by a line, the step's name and purpose, Back and
+   Next. Fixed height at every panel width; only the body below it scrolls. */
+.v2-cq { container-type: inline-size; }
+.v2-steps { container-type: inline-size; padding: 16px 20px 14px; background: linear-gradient(180deg, rgba(94, 234, 212, 0.045), rgba(94, 234, 212, 0) 70%); }
+.v2-steps-kicker { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); white-space: nowrap; overflow: hidden; }
+.v2-steps-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line-strong); color: rgba(255, 255, 255, 0.78); font-size: 12px; white-space: nowrap;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.v2-steps-chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.04); }
+.v2-steps-chip[data-on] { color: var(--signal); border-color: rgba(94, 234, 212, 0.5); background: rgba(94, 234, 212, 0.08); }
+.v2-steps-track { position: relative; margin: 16px 0 14px; }
+.v2-steps-dots { display: grid; position: relative; }
+/* The joining line runs between the centres of the first and last dot. */
+.v2-steps-line { position: absolute; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: rgba(255, 255, 255, 0.1);
+  left: calc(100% / 18); right: calc(100% / 18); transform-origin: left center; }
+.v2-steps-line-lit { background: linear-gradient(90deg, #2dd4bf, #5eead4); box-shadow: 0 0 10px rgba(94, 234, 212, 0.45); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.v2-dot {
+  position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 999px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; line-height: 1;
+  border: 1.5px solid rgba(255, 255, 255, 0.2); background: #0b0e13; color: rgba(255, 255, 255, 0.55);
+  transition: transform .2s, border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+.v2-dot:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.v2-dot[data-state="passed"] { border-color: rgba(94, 234, 212, 0.45); color: rgba(167, 243, 228, 0.9); }
+.v2-dot[data-state="active"] { border-color: rgba(245, 184, 61, 0.75); color: #fcd34d; }
+.v2-dot[data-state="done"] { border-color: #2dd4bf; background: rgba(45, 212, 191, 0.18); color: #a7f3e4; }
+.v2-dot[data-on] { border-color: #5eead4; background: #5eead4; color: #04110f; font-weight: 600; transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.16), 0 0 18px rgba(94, 234, 212, 0.55); }
+.v2-dot-sm { width: 18px; height: 18px; font-size: 9.5px; border-width: 1px; }
+.v2-steps-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
+.v2-steps-name { min-width: 0; font-family: "Space Grotesk", "Geist", system-ui, sans-serif; font-size: 23px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; color: #fff;
+  display: flex; align-items: baseline; gap: 8px; animation: v2-rise .32s cubic-bezier(.2, .7, .2, 1); }
+.v2-steps-optional { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #fcd34d;
+  border: 1px solid rgba(245, 184, 61, 0.45); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.v2-steps-nav {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; min-width: 70px; padding: 0 11px; border-radius: 8px;
+  border: 1px solid var(--line-strong); color: rgba(255, 255, 255, 0.8); font-size: 12.5px; white-space: nowrap; transition: all .15s;
+}
+.v2-steps-nav:hover:not(:disabled) { color: #fff; border-color: rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.05); }
+.v2-steps-nav:disabled { opacity: 0.3; cursor: default; }
+.v2-steps-next { border-color: rgba(94, 234, 212, 0.55); color: #5eead4; background: rgba(94, 234, 212, 0.08); }
+.v2-steps-next:hover:not(:disabled) { color: #04110f !important; background: #5eead4 !important; border-color: #5eead4 !important; }
+/* Two lines are always reserved, so the header keeps its height from step to step. */
+.v2-steps-hint { margin-top: 6px; min-height: calc(2 * 1.45em); font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.62); }
+.v2-steps-then { color: rgba(255, 255, 255, 0.35); }
+@container (max-width: 420px) { .v2-steps-then { display: none; } }
+
+/* All tools: a searchable list laid over the panel. */
+.v2-alltools { position: absolute; left: 12px; right: 12px; top: 52px; z-index: 60; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(12, 15, 21, 0.98); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.75); animation: v2-rise .18s ease-out; }
+.v2-alltools-row { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; padding: 8px 10px; border-radius: 8px; transition: background .12s; }
+.v2-alltools-row:hover, .v2-alltools-row:focus-visible { background: rgba(255, 255, 255, 0.05); }
+
+/* The step body: each change of step eases in. Two names so the animation restarts without remounting. */
+.v2-stepbody { animation: v2-step-a .34s cubic-bezier(.2, .7, .2, 1); }
+.v2-stepbody[data-flip="1"] { animation-name: v2-step-b; }
+@keyframes v2-step-a { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes v2-step-b { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes v2-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .v2-stepbody, .v2-steps-name, .v2-alltools { animation: none; } .v2-steps-line-lit { transition: none; } }
+
+/* Parts of a step: an equal segmented switch, or equal cards. */
+.v2-seg { display: grid; gap: 4px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); margin-bottom: 20px; }
+.v2-seg-btn { min-height: 38px; padding: 6px 8px; border-radius: 7px; font-size: 12.5px; line-height: 1.2; color: rgba(255, 255, 255, 0.6); text-align: center; transition: all .15s; }
+.v2-seg-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.v2-seg-btn[data-on] { color: #fff; background: rgba(94, 234, 212, 0.12); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.45); }
+.v2-cards { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+@container (min-width: 560px) { .v2-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.v2-card { display: block; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); transition: all .15s; }
+.v2-card:hover { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.035); }
+.v2-card[data-on] { border-color: rgba(94, 234, 212, 0.6); background: linear-gradient(160deg, rgba(94, 234, 212, 0.12), rgba(94, 234, 212, 0.03)); box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.2); }
+.v2-card-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.75); font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; }
+.v2-card[data-on] .v2-card-icon { background: #5eead4; color: #04110f; }
+
+/* "Also here": a quiet bar at the foot of the panel that opens into equal tiles. */
+.v2-also { background: #0d1117; }
+.v2-also-bar { display: flex; width: 100%; align-items: center; gap: 10px; height: 48px; padding: 0 20px; text-align: left; transition: background .15s; }
+.v2-also-bar:hover { background: rgba(255, 255, 255, 0.03); }
+.v2-also-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); font-family: "Geist Mono", ui-monospace, monospace; font-size: 10.5px; }
+.v2-also-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@container (min-width: 600px) { .v2-also-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.v2-tile { display: block; text-align: left; min-height: 64px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); transition: all .15s; }
+.v2-tile:hover { border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.04); }
+.v2-tile[data-on] { border-color: rgba(94, 234, 212, 0.55); background: rgba(94, 234, 212, 0.07); }
+
+/* Sections inside a step's main screen. */
+.v2-sec + .v2-sec { margin-top: 24px; }
+.v2-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.v2-sec-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.v2-sec-link { font-size: 12px; color: #5eead4; white-space: nowrap; }
+.v2-sec-link:hover { color: #a7f3e4; }
+
+/* Result: headline numbers and readouts. Rows on a narrow panel, columns on a wide one. */
+.v2-kpis { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.v2-kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); }
+.v2-kpi > :nth-child(3) { grid-column: 1 / -1; }
+.v2-kpi-value { font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; grid-row: 1 / span 1; grid-column: 2; }
+.v2-readouts { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.v2-readout { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+@container (min-width: 540px) {
+  .v2-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v2-kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+  .v2-kpi-value { font-size: 30px; }
+  .v2-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v2-readout { flex-direction: column; gap: 6px; }
+}
+
+/* Gaia's "Read by" selector: three equal options, stacked on a narrow panel. */
+.v2-reader { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+.v2-reader-label { padding: 2px 6px 0; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); }
+.v2-reader-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; text-align: left; padding: 7px 10px; border-radius: 7px; color: rgba(255, 255, 255, 0.7); transition: all .15s; }
+.v2-reader-opt:hover:not(:disabled) { background: rgba(255, 255, 255, 0.04); color: #fff; }
+.v2-reader-opt:disabled { opacity: 0.4; cursor: not-allowed; }
+.v2-reader-opt[data-on] { color: #fff; background: rgba(94, 234, 212, 0.12); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.5); }
+@container (min-width: 430px) {
+  .v2-reader { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v2-reader-label { grid-column: 1 / -1; }
+  .v2-reader-opt { flex-direction: column; align-items: flex-start; gap: 3px; }
+}
+.v2-switch { appearance: none; position: relative; width: 30px; height: 18px; flex-shrink: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.14); transition: background .15s; cursor: pointer; }
+.v2-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 999px; background: #fff; transition: transform .15s; }
+.v2-switch:checked { background: #2dd4bf; }
+.v2-switch:checked::after { transform: translateX(12px); }

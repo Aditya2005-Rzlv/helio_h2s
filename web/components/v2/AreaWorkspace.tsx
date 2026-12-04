@@ -3,15 +3,16 @@
 // HELIOS V2 — the area workspace ("control room"). One full-bleed living map of
 // any Singapore planning area, a command bar, a left layer/draw rail and ONE
 // tabbed inspector on the right: Plan → Impact → Context → Comply. Same engine
-// and panels as V1 HELIO Flow, re-composed so the planner's decision path reads
+// and panels as V1 HELIOS Flow, re-composed so the planner's decision path reads
 // left-to-right: see the area → change it → read the impact → check the rules.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Eye, EyeOff, PersonStanding, Zap, Flame, MapPin, Spline, Hexagon, Check, X, Play, Loader2, Sparkles, FileText,
   Trash2, ShieldCheck, ClipboardList, Activity, Layers, Scale, AlertTriangle, Building2, Terminal, Globe2, Leaf, Unlock, Bot,
+  MessageSquare,
 } from "lucide-react";
-import FlowMap, { type DrawMode } from "@/components/flow/FlowMap";
+import FlowMap, { RING_MS, type DrawMode, type MapRing } from "@/components/flow/FlowMap";
 import CapabilityPanel from "@/components/flow/CapabilityPanel";
 import TimelinePanel from "@/components/flow/TimelinePanel";
 import DiagnosisPanel, { type BaselineDiagnosis } from "@/components/flow/DiagnosisPanel";
@@ -54,14 +55,14 @@ import {
   type PathwayId, type WorldModifier, type ModifierGeometry, type ScenarioResult, type EvSite, type OptimizeResult, type EvDisplacementLevel,
 } from "@/lib/compass/flow/scenario";
 import { formatHeatChange } from "@/lib/compass/format";
-// HELIOS: every piece below is behind a switch that defaults off.
+// HELIOS Next (feature/helios-next): every piece below is behind a switch that defaults off.
 import { useFlags } from "@/lib/next/flags";
 import { usePlanHistory } from "@/components/next/usePlanHistory";
 import ChatEditor from "@/components/next/ChatEditor";
 import AskBuilding from "@/components/next/AskBuilding";
 import { SceneLegend, ShockAtmosphere, KindPicker } from "@/components/next/SceneExtras";
-import { buildFareChange, kindOf, KIND_META } from "@/lib/next/kinds";
-import { measure, measureDraft, type LngLat } from "@/lib/next/geo";
+import { buildFareChange, kindOf, KIND_META, componentsOf } from "@/lib/next/kinds";
+import { distM, measure, measureDraft, type LngLat, geometryCentre } from "@/lib/next/geo";
 import { buildModifier } from "@/lib/compass/flow/scenario";
 import TrustPanel from "@/components/next/TrustPanel";
 import GuardrailLog from "@/components/next/GuardrailLog";
@@ -90,24 +91,31 @@ import SgFoodShock from "@/components/food/SgFoodShock";
 import AlertPanel from "@/components/next/AlertPanel";
 import TabletopPanel from "@/components/next/TabletopPanel";
 import NewsWatchPanel from "@/components/next/NewsWatchPanel";
+import LivePulsePanel from "@/components/next/LivePulsePanel";
 import PlanRealityPanel from "@/components/next/PlanRealityPanel";
 import MapSummary from "@/components/next/MapSummary";
 import { useFitBar } from "./useFitBar";
 import SkipLinks, { SKIP_TARGETS } from "@/components/next/SkipLinks";
-import { useTabList } from "@/lib/next/a11y";
 import { SG_AREA_ID, sgPresetAlertTriggers } from "@/lib/next/alerts/draft";
-import DecisionPassport from "@/components/next/DecisionPassport";
+import { usePayState } from "@/components/next/DecisionPassport";
+import { passport, type StageId } from "@/lib/next/passport";
+import { StepHeader, PartSwitch, AlsoHere, ToolBar, type StepDef, type StepMark, type StepTool, type SideMode } from "@/components/v2/StepPanel";
+import ImpactHero from "@/components/v2/ImpactHero";
+import PlanTargets from "@/components/v2/PlanTargets";
 import ConsultPanel from "@/components/next/ConsultPanel";
 import AutopilotPanel from "@/components/next/AutopilotPanel";
 import TownHallPanel from "@/components/next/TownHallPanel";
 import HeadlinePanel from "@/components/next/HeadlinePanel";
 import ApplyAgentPanel from "@/components/next/ApplyAgentPanel";
+import FundFormAgent from "@/components/next/FundFormAgent";
 import TransplantPanel from "@/components/next/TransplantPanel";
 import OrbitPanel from "@/components/next/OrbitPanel";
 import BlockCard from "@/components/next/BlockCard";
 import OutcomeContractPanel from "@/components/next/OutcomeContractPanel";
 import BudgetGamePanel from "@/components/next/BudgetGamePanel";
 import { candidateSites } from "@/lib/next/autopilot";
+import { pushback } from "@/lib/next/pushback";
+import { parseWalkState, WALK_KEY } from "@/lib/next/walkthrough";
 import dynamic from "next/dynamic";
 import { farmForModifier } from "@/lib/food/farm";
 import LanguageBar from "@/components/next/LanguageBar";
@@ -120,10 +128,12 @@ const SurrogatePanel = dynamic(() => import("@/components/next/SurrogatePanel"),
 
 const START_YEAR = 2026;
 const TODAY = new Date().toLocaleDateString("en-CA");
+/** How far a drawn corridor end may sit from a stop and still be placed on it (guided run only). */
+const SNAP_REACH_M = 250;
 const END_YEAR = 2036;
 
-type InspectorTab = "studio" | "island" | "site" | "plan" | "impact" | "context" | "nature" | "comply" | "more";
-type MoreTab = "trust" | "tour" | "ar" | "built" | "paid" | "consult" | "auto" | "town" | "news" | "block" | "contract" | "budget" | "apply" | "transplant" | "orbit" | "talk" | "options" | "challenge" | "vendor" | "alerts" | "reality" | "watch" | "tabletop" | "instant" | "feasible" | "farm" | "food" | "lang";
+type InspectorTab = "studio" | "island" | "site" | "plan" | "impact" | "context" | "nature" | "comply" | "report" | "more";
+type MoreTab = "trust" | "tour" | "ar" | "built" | "paid" | "consult" | "auto" | "town" | "news" | "block" | "contract" | "budget" | "apply" | "transplant" | "orbit" | "talk" | "options" | "challenge" | "vendor" | "alerts" | "reality" | "watch" | "pulse" | "tabletop" | "instant" | "feasible" | "farm" | "food" | "lang";
 
 // Opening shot: the whole island, tilted — the city is 3D from the first frame.
 const ISLAND_VIEW = { longitude: 103.835, latitude: 1.318, zoom: 11.7, pitch: 58, bearing: -20 };
@@ -151,10 +161,44 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   };
 
   const [boundary, setBoundary] = useState<[number, number][][] | undefined>();
-  const [tab, setTab] = useState<InspectorTab>(initialAreaId ? "plan" : "island");
+  const [tab, setTab] = useState<InspectorTab>(initialAreaId ? "context" : "island");
   // The side panel can be put away so the map has the whole window.
   const [panelOpen, setPanelOpen] = useState(true);
+  /** Width of the side panel in pixels once the planner has dragged its edge; null keeps the default. */
+  const [panelPx, setPanelPx] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      const saved = Number(window.localStorage.getItem("helios-panel-px"));
+      if (saved >= 340) setPanelPx(saved);
+    } catch {}
+  }, []);
+  const dragPanel = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const el = e.currentTarget;
+    el.setPointerCapture(e.pointerId);
+    let last = 0;
+    const move = (ev: PointerEvent) => {
+      last = Math.round(Math.max(340, Math.min(window.innerWidth - ev.clientX, window.innerWidth * 0.72, 1100)));
+      setPanelPx(last);
+    };
+    const up = () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      try {
+        if (last) window.localStorage.setItem("helios-panel-px", String(last));
+      } catch {}
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+  };
+  const resetPanel = () => {
+    setPanelPx(null);
+    try {
+      window.localStorage.removeItem("helios-panel-px");
+    } catch {}
+  };
   const [drawMode, setDrawMode] = useState<DrawMode>(null);
+  const [gaiaDock, setGaiaDock] = useState(false);
   const [draft, setDraft] = useState<[number, number][]>([]);
   const [pendingGeometry, setPendingGeometry] = useState<ModifierGeometry | null>(null);
   const [modifiers, setModifiers] = useState<WorldModifier[]>([]);
@@ -184,7 +228,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   const [evDisplacement, setEvDisplacement] = useState<EvDisplacementLevel>("base");
   const [currency, setCurrency] = useState<CurrencyCode>("SGD");
 
-  // ── HELIOS state (inert while every switch is off) ─────────────────────────────────
+  // ── HELIOS Next state (inert while every switch is off) ─────────────────────────────────
   const flags = useFlags();
   const [selectedModId, setSelectedModId] = useState<string | null>(null);
   const [colourBlind, setColourBlind] = useState(false);
@@ -197,16 +241,119 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   const [lang, setLang] = useState<LangCode>("en");
   // Tools in the order a plan moves through them: build it, test it, ask people, deliver it, keep watch.
   const moreGroups = ([
-    ["Build the plan", [["talk", "Talk to the city", flags.live], ["auto", "Find a plan", flags.autopilot], ["options", "Three plans", flags.planOptions], ["budget", "Budget game", flags.budget], ["news", "From a headline", flags.headline], ["tabletop", "Tabletop", flags.tabletop], ["instant", "Instant estimate", flags.instant]]],
+    ["Build the plan", [["talk", "Talk to the city", flags.live], ["auto", "Find a plan", flags.autopilot], ["options", "Three plans", flags.planOptions], ["budget", "Budget game", flags.budget], ["news", "Herald: from a headline", flags.headline], ["tabletop", "Tabletop", flags.tabletop], ["instant", "Instant estimate", flags.instant]]],
     ["Test it", [["trust", "Is it any good?", flags.trust], ["challenge", "Challenge", flags.challenger], ["feasible", "Site and rules", flags.feasibility], ["orbit", "From orbit", flags.orbit], ["transplant", "Other city", flags.transplant], ["farm", "Rooftop farm", flags.farm], ["food", "Food", flags.food]]],
     ["Ask people", [["consult", "Residents", flags.consult], ["town", "Town hall", flags.townhall], ["block", "My block", flags.blockCard], ["lang", "Languages", flags.voice], ["tour", "Tour", flags.tour], ["ar", "AR Scan", flags.ar]]],
     ["Deliver it", [["vendor", "Suppliers", flags.vendorCheck], ["apply", "Apply for funds", flags.apply], ["contract", "Outcome contract", flags.contract], ["built", "Was it built?", flags.builtCheck], ["paid", "Paid check", flags.paidCheck], ["reality", "Plan vs reality", flags.planReality]]],
-    ["Keep watch", [["alerts", "Alerts", flags.alerts], ["watch", "News watch", flags.newsWatch]]],
+    ["Keep watch", [["alerts", "Alerts", flags.alerts], ["watch", "News watch", flags.newsWatch], ["pulse", "Public opinion, live", flags.newsWatch]]],
   ] as [string, [MoreTab, string, boolean][]][]).map(([name, tabs]) => [name, tabs.filter((t) => t[2])] as [string, [MoreTab, string, boolean][]]).filter(([, tabs]) => tabs.length > 0);
   const moreTabs = moreGroups.flatMap(([, tabs]) => tabs);
   const openMore = (t: MoreTab) => { setMoreTab(t); setTab("more"); };
+  /** Which half of the area screen is open: what the area is like today, or the events that can be injected into it. */
+  const [ctxPart, setCtxPart] = useState<"area" | "events">("area");
+  /** What people are saying, on the overview: live public opinion or the press. */
+  const [saying, setSaying] = useState<"pulse" | "watch">("pulse");
+  const hasMore = (t: MoreTab) => moreTabs.some((m) => m[0] === t);
   const curMore: MoreTab | null = moreTabs.length ? (moreTabs.some((t) => t[0] === moreTab) ? moreTab : moreTabs[0][0]) : null;
-  const moreTabList = useTabList<MoreTab>({ idBase: "more", ids: moreTabs.map((t) => t[0]), value: curMore ?? "trust", onChange: setMoreTab, label: "More tools" });
+
+  // ── The side panel is one ordered line of steps ─────────────────────────────────────────
+  // Every tool sits in exactly one step: as a part of the step's main screen, or under "Also here".
+  /** Where each tool lives in the panel's screens, its name and one line on what it does. */
+  const TOOLS: Record<string, { label: string; hint: string; tab: InspectorTab; more?: MoreTab; part?: "area" | "events"; on: boolean; title?: string }> = {
+    area: { label: "This area", hint: "The area today, what people say, and the plan so far", tab: "context", part: "area", on: true },
+    alerts: { label: "Alerts", hint: "Draft and send alerts over Telegram", tab: "more", more: "alerts", on: hasMore("alerts") },
+    tour: { label: "Tour", hint: "A guided flight through the plan", tab: "more", more: "tour", on: hasMore("tour") },
+    plan: { label: "Add a change", hint: "Type it, say it, or draw it on the map", tab: "plan", on: true },
+    talk: { label: "Talk to Gaia", hint: "A live spoken conversation about the plan", tab: "more", more: "talk", on: hasMore("talk") },
+    auto: { label: "Find a plan", hint: "Set a goal and budget; it builds a plan", tab: "more", more: "auto", on: hasMore("auto") },
+    options: { label: "Three plans", hint: "Safe, balanced and stretch for one budget", tab: "more", more: "options", on: hasMore("options") },
+    budget: { label: "Budget game", hint: "Let the room split a budget by QR code", tab: "more", more: "budget", on: hasMore("budget") },
+    ar: { label: "AR scan", hint: "The plan as a 3D model on a table", tab: "more", more: "ar", on: hasMore("ar") },
+    tabletop: { label: "Tabletop", hint: "Read tokens placed on a printed map", tab: "more", more: "tabletop", on: hasMore("tabletop") },
+    instant: { label: "Instant estimate", hint: "A fast estimate before the full run", tab: "more", more: "instant", on: hasMore("instant") },
+    impact: { label: "Impact", hint: "Carbon, cost and heat, year by year", tab: "impact", on: true },
+    nature: { label: "Nature and heat", hint: "Reserves, habitats, trees and flood spots", tab: "nature", on: true },
+    trust: { label: "Is it any good?", hint: "The result in plain words, and how sure it is", tab: "more", more: "trust", on: hasMore("trust") },
+    orbit: { label: "From orbit", hint: "A built site seen in satellite images", tab: "more", more: "orbit", on: hasMore("orbit") },
+    transplant: { label: "Other city", hint: "Score the same plan in an Indian city", tab: "more", more: "transplant", on: hasMore("transplant") },
+    farm: { label: "Rooftop farm", hint: "How many people a roof could feed", tab: "more", more: "farm", on: hasMore("farm") },
+    food: { label: "Food", hint: "What an import cut does to supply", tab: "more", more: "food", on: hasMore("food") },
+    events: { label: "Inject an event", hint: "Heatwave, haze, fuel prices and more, run through the plan", tab: "context", part: "events", on: true },
+    news: { label: "From a headline", hint: "An agent turns a real news story into an event", tab: "more", more: "news", on: hasMore("news") },
+    challenge: { label: "Challenge the plan", hint: "A second model argues against it, figures checked", tab: "more", more: "challenge", on: hasMore("challenge"), title: "Challenge" },
+    comply: { label: "Laws and targets", hint: "Each target the plan answers to, and the clause", tab: "comply", on: true },
+    feasible: { label: "Site check", hint: "Buildings, rail reserves, the boundary and the grid", tab: "more", more: "feasible", on: hasMore("feasible") },
+    consult: { label: "Share with residents", hint: "A QR code to vote, and the tally as it moves", tab: "more", more: "consult", on: hasMore("consult") },
+    town: { label: "Town hall", hint: "Five simulated residents react to the plan", tab: "more", more: "town", on: hasMore("town") },
+    block: { label: "My block", hint: "What the plan means for one building", tab: "more", more: "block", on: hasMore("block") },
+    lang: { label: "Languages", hint: "A notice for residents in their language", tab: "more", more: "lang", on: hasMore("lang") },
+    vendor: { label: "Suppliers", hint: "Screen sellers, second-life first", tab: "more", more: "vendor", on: hasMore("vendor") },
+    apply: { label: "Apply for funding", hint: "An agent reads the grant form and fills it from the plan", tab: "more", more: "apply", on: hasMore("apply") },
+    paid: { label: "Paid check", hint: "A site photo, paid for only if it passes", tab: "more", more: "paid", on: hasMore("paid") },
+    contract: { label: "Outcome contract", hint: "Pay for proof that it works, over visits", tab: "more", more: "contract", on: hasMore("contract") },
+    report: { label: "Decision brief", hint: "The verdict and the PowerPoint deck", tab: "report", on: true },
+    built: { label: "Was it built?", hint: "Check a site photo against the plan", tab: "more", more: "built", on: hasMore("built") },
+    reality: { label: "Plan vs reality", hint: "Open the plan on a phone at the site", tab: "more", more: "reality", on: hasMore("reality") },
+  };
+  const tool = (k: string): StepTool | null => (TOOLS[k]?.on ? { key: k, label: TOOLS[k].label, hint: TOOLS[k].hint, title: TOOLS[k].title } : null);
+  const toolList = (ks: string[]) => ks.map(tool).filter((t): t is StepTool => !!t);
+  const steps: StepDef[] = useMemo(() => {
+    const def = (id: string, label: string, hint: string, parts: string[], also: string[], extra?: StepTool[], optional?: boolean): StepDef => {
+      const p = toolList(parts), a = toolList(also);
+      // A step whose main tool is switched off opens on its first other tool.
+      return p.length ? { id, label, hint, parts: p, also: a, extra, optional } : { id, label, hint, parts: a.slice(0, 1), also: a.slice(1), extra, optional };
+    };
+    return [
+      def("overview", "Overview", "The area as it is today and what people say about it, then what you want to change.", ["area"], ["alerts", "tour"], [
+        ...(hasMore("pulse") ? [{ key: "pulse", label: "Public opinion", hint: "What people are saying online about these changes" }] : []),
+        ...(hasMore("watch") ? [{ key: "watch", label: "News", hint: "Today's press for the area, ready to test" }] : []),
+      ]),
+      def("decide", "Decide", "Add changes by typing, speaking, or drawing on the map.", ["plan"], ["talk", "auto", "options", "budget", "instant", "tabletop", "ar"]),
+      def("result", "Result", "What the plan does for carbon, cost and heat, year by year.", ["impact"], ["nature", "trust", "orbit", "transplant", "farm", "food"]),
+      def("stress", "Stress test", "Hit the plan with events, real headlines, and a model that argues against it.", ["events", "news", "challenge"], []),
+      def("rules", "Rules", "Does the plan move the area closer to each target, and can it be built?", ["comply", "feasible"], []),
+      def("residents", "Residents", "Put the plan to the people who live here. You can skip this step.", ["consult"], ["town", "block", "lang"], undefined, true),
+      def("suppliers", "Suppliers", "Who can supply each change, second-life first, and are they sound?", ["vendor"], []),
+      def("fund", "Fund and pay", "Apply for funding, then order a site check that is paid only if it passes.", ["apply", "paid"], ["contract"]),
+      def("report", "Report", "The decision brief and deck, then whether it was built as planned.", ["report", "built", "reality"], []),
+    ];
+  }, [moreTabs.map((t) => t[0]).join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** The screen open now, as a tool key (or a screen outside the steps). */
+  const viewKey: string = tab === "more" ? (curMore === "pulse" || curMore === "watch" ? "area" : curMore ?? "area") : tab === "context" ? (ctxPart === "events" ? "events" : "area") : tab;
+  const stepOfKey = (k: string) => steps.findIndex((st) => st.parts.some((t) => t.key === k) || st.also.some((t) => t.key === k));
+  const [lastStep, setLastStep] = useState(0);
+  const keyStep = stepOfKey(viewKey);
+  useEffect(() => {
+    if (keyStep >= 0) setLastStep(keyStep);
+  }, [keyStep]);
+  const curStep = keyStep >= 0 ? keyStep : lastStep;
+  const sideMode: SideMode | null =
+    tab === "studio" ? { kicker: "Agent studio", label: "Agents", hint: "Describe a whole project and the agents plan it, place it and run it." }
+    : tab === "site" && site ? { kicker: "Picked on the map", label: "Building", hint: "What this building is, who lives in it, and what it could carry." }
+    : null;
+  const goTool = (k: string) => {
+    if (k === "pulse" || k === "watch") {
+      setSaying(k);
+      k = "area";
+    }
+    const t = TOOLS[k];
+    if (!t) return;
+    if (t.more) setMoreTab(t.more);
+    if (t.part) setCtxPart(t.part);
+    setTab(t.tab);
+  };
+  const goStep = (i: number) => {
+    const st = steps[i];
+    if (st?.parts[0]) goTool(st.parts[0].key);
+  };
+  const stepNow = steps[curStep];
+  const openAlso = !sideMode && stepNow ? stepNow.also.find((t) => t.key === viewKey) ?? null : null;
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [flip, setFlip] = useState(0);
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+    setFlip((f) => 1 - f);
+  }, [viewKey]);
   // Resident votes per change, reported by the consult panel while a plan is shared.
   const [applyStatus, setApplyStatus] = useState<"none" | "drafted">("none");
   const [consultTallies, setConsultTallies] = useState<{ changeId: string; support: number; oppose: number }[] | null>(null);
@@ -221,7 +368,12 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   useEffect(() => {
     try {
       const t = new URLSearchParams(window.location.search).get("tab");
-      if (t && ["studio", "island", "plan", "impact", "context", "nature", "comply"].includes(t)) setTab(t as InspectorTab);
+      if (!t) return;
+      const i = steps.findIndex((st) => st.id === t);
+      if (i >= 0) goStep(i);
+      else if (t === "context") { setCtxPart("area"); setTab("context"); }
+      else if (TOOLS[t]) goTool(t);
+      else if (["studio", "island", "plan", "impact", "nature", "comply", "report"].includes(t)) setTab(t as InspectorTab);
     } catch {}
   }, []);
 
@@ -243,6 +395,9 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
     restoringPlan.current = false;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [studioPrefill, setStudioPrefill] = useState<{ text: string; key: number } | null>(null);
+  /** A change typed in the overview's box, handed to Gaia on the Decide step. */
+  const [chatIncoming, setChatIncoming] = useState<{ text: string; key: number } | null>(null);
+  const [askText, setAskText] = useState("");
   // Studio's shocks land on the matching Shocks toggle (keeping the agent's exact parameters), so the
   // panel shows what the simulation actually ran.
   const shocksToActive = (shocks: Shock[]): ActiveShock[] =>
@@ -485,6 +640,27 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   };
   const lookAt = (pos: LngLat, zoom = 16.4) => setFlyTo({ longitude: pos[0], latitude: pos[1], zoom, pitch: 55, bearing: 20, key: `look-${Date.now()}` });
 
+  // The map answers every change: a ring spreads from each change that joins the plan and the
+  // camera flies to it; a change that is refused sends a red ring from where it was asked for.
+  const [rings, setRings] = useState<MapRing[]>([]);
+  const ring = (pos: LngLat, tone: MapRing["tone"]) => {
+    const at = performance.now();
+    setRings((r) => [...r.filter((x) => at - x.at < RING_MS), { id: `${tone}-${at}-${pos[0]}`, pos: [pos[0], pos[1]], tone, at }]);
+  };
+  const seenMods = useRef<{ area: string | null; ids: Set<string> } | null>(null);
+  useEffect(() => {
+    const ids = new Set(modifiers.map((m) => m.id));
+    const before = seenMods.current;
+    seenMods.current = { area: areaId, ids };
+    // A plan that was loaded (first render, another area, a saved plan) is not an edit.
+    if (!before || before.area !== areaId) return;
+    const fresh = modifiers.filter((m) => !before.ids.has(m.id));
+    if (!fresh.length || fresh.length === modifiers.length && modifiers.length > 1) return;
+    fresh.forEach((m) => ring(geometryCentre(m.geometry), "landed"));
+    lookAt(geometryCentre(fresh[fresh.length - 1].geometry));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modifiers, areaId]);
+
   const runOptimizer = async () => {
     setOptimizing(true);
     setErr(null);
@@ -500,10 +676,47 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   };
 
   const canFinish = (drawMode === "line" && draft.length >= 2) || (drawMode === "polygon" && draft.length >= 3);
+  // On the guided run a drawn corridor starts and ends on the nearest station or bus stop within
+  // reach, so the same two stops give the same change, and so the same result, every time.
+  const snapEnds = (g: ModifierGeometry): ModifierGeometry => {
+    if (g.type !== "LineString" || g.coordinates.length < 2) return g;
+    let guided = false;
+    try {
+      guided = parseWalkState(window.sessionStorage.getItem(WALK_KEY)).on;
+    } catch {}
+    const stops = livePlaces.filter((p) => p.type === "station" || p.type === "bus_stop");
+    if (!guided || !stops.length) return g;
+    const near = (pt: LngLat): LngLat => {
+      const best = stops.reduce((b, p) => (distM(p.pos, pt) < distM(b.pos, pt) ? p : b));
+      return distM(best.pos, pt) <= SNAP_REACH_M ? [best.pos[0], best.pos[1]] : pt;
+    };
+    const c = g.coordinates as LngLat[];
+    const [a, z] = [near(c[0]), near(c[c.length - 1])];
+    return a[0] === z[0] && a[1] === z[1] ? g : { type: "LineString", coordinates: [a, ...c.slice(1, -1), z] };
+  };
   const finishGeometry = (g: ModifierGeometry) => {
-    setPendingGeometry(g);
+    setPendingGeometry(snapEnds(g));
     setDrawMode(null);
   };
+  // A ready point offered while a point is being placed: the best-ranked site from the EV charging
+  // screen that the site check passes where it stands.
+  const readyEvSite = useMemo(() => {
+    const passes = (site: EvSite) => !placement || placement(buildModifier({ geometry: { type: "Point", coordinates: [site.lng, site.lat] }, capabilityIds: ["ev_charging"], costTier: "med", builtYear: START_YEAR }), modifiers).status === "ok";
+    return evSites.find(passes) ?? null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [evSites, placement]);
+  // A ready line offered while a corridor is being drawn: from a station to the hospital stop within
+  // walking distance of it, or, where there is none, between the area's two nearest stations.
+  const readyLine = useMemo<{ label: string; geometry: ModifierGeometry } | null>(() => {
+    const stations = livePlaces.filter((p) => p.type === "station");
+    const line = (x: Place, y: Place): ModifierGeometry => ({ type: "LineString", coordinates: [[x.pos[0], x.pos[1]], [y.pos[0], y.pos[1]]] });
+    for (const st of stations) {
+      const hosp = livePlaces.filter((p) => p.type === "bus_stop" && /^(?!opp\b).*\bhosp/i.test(p.name) && distM(p.pos, st.pos) <= 800).sort((x, y) => distM(x.pos, st.pos) - distM(y.pos, st.pos))[0];
+      if (hosp) return { label: "Station to hospital", geometry: line(st, hosp) };
+    }
+    const pair = stations.flatMap((x, i) => stations.slice(i + 1).map((y) => [x, y] as const)).filter(([x, y]) => distM(x.pos, y.pos) > 50).sort((p, q) => distM(p[0].pos, p[1].pos) - distM(q[0].pos, q[1].pos))[0];
+    return pair ? { label: "Station to station", geometry: line(pair[0], pair[1]) } : null;
+  }, [livePlaces]);
   const finishNow = () => {
     if (!canFinish) return;
     if (drawMode === "line") finishGeometry({ type: "LineString", coordinates: draft });
@@ -524,6 +737,44 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
   // KPIs describe YOUR plan — blank until there is one (the policy-only run is the baseline).
   const s = modifiers.length ? result?.summary : undefined;
   const verdict = s ? verdictFor(s.costPerTonneUsd) : null;
+
+  // The dots carry where the followed change stands: the same stages the decision passport reads.
+  const payState = usePayState(flags.passport ? passportChange?.id ?? null : null);
+  const stages = useMemo(
+    () =>
+      passport({
+        change: passportChange ? { id: passportChange.id, label: passportChange.label, createdBy: passportChange.metadata?.createdBy } : null,
+        inScene: flags.objects3d && !!passportChange,
+        simulated: !!passportChange && !!result && !running,
+        votes: passportChange && consultTallies ? (({ support, oppose }) => ({ support, oppose }))(consultTallies.find((t) => t.changeId === passportChange.id) ?? { support: 0, oppose: 0 }) : null,
+        application: applyStatus,
+        applyNeeded: passportChange?.kind === "rooftop_farm",
+        check: payState.check,
+        pay: payState.pay,
+        screen: passportChange && feasibility?.byId[passportChange.id] ? { status: feasibility.byId[passportChange.id].status, line: feasibilityLine(feasibility.byId[passportChange.id]) } : null,
+        supplier: passportChange ? supplierFor(passportChange) : null,
+      }),
+    [passportChange, flags.objects3d, result, running, consultTallies, applyStatus, payState, feasibility, supplierFor],
+  );
+  const stageMark = (id: StageId): StepMark => {
+    const st = stages.find((x) => x.id === id);
+    return st ? { done: st.done, active: st.active, detail: st.detail } : { done: false, active: false };
+  };
+  const followed = passportChange ? ` (${passportChange.label})` : "";
+  const marks: StepMark[] = steps.map((st) => {
+    switch (st.id) {
+      case "overview": return { done: modifiers.length > 0, active: false };
+      case "decide": { const m = stageMark("said"); return { ...m, detail: m.detail && m.detail + followed }; }
+      case "result": return stageMark("tested");
+      case "stress": return { done: activeShocks.length > 0, active: false, detail: activeShocks.length ? `${activeShocks.length} ${activeShocks.length === 1 ? "event" : "events"} in the run.` : undefined };
+      case "rules": return stageMark("cleared");
+      case "residents": return stageMark("asked");
+      case "suppliers": return stageMark("sourced");
+      case "fund": { const ap = stageMark("applied"), pd = stageMark("paid"); return { done: pd.done, active: ap.done || ap.active || pd.active, detail: [ap.detail, pd.detail].filter(Boolean).join(" ") }; }
+      case "report": return stageMark("verified");
+      default: return { done: false, active: false };
+    }
+  });
 
   // The Singapore demo drives the real app: camera, tabs, layers and the haze injection.
   // Tour helpers: build and accept the optimiser's package so later steps have a real plan to show.
@@ -620,7 +871,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
       title: "First, find the pain",
       criteria: [{ id: "impact", proof: "Starts where people suffer most: the hottest, most car-dependent corridors, measured from real trips, not guessed." }],
       body: "Before designing anything, HELIOS diagnoses the district: emissions, demand, mode split, solar-ready roofs, and the <b>problem corridors</b>, the busiest walks with the worst shade. Hover one and it lights up on the map.",
-      before: () => setTab("context"),
+      before: () => { setCtxPart("area"); setTab("context"); },
       wait: 1200,
     },
     {
@@ -695,7 +946,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
       title: "And it's watching the real sky",
       criteria: [{ id: "impact", proof: "Wired to <b>live national data</b>: today's NEA haze readings feed the same plan you just built." }],
       body: "This is NEA's <b>live PSI, right now</b>. When the real air turns hazy, one click injects today's haze into the simulation. Heatwaves, monsoon rain, pandemics, grid spikes and the Circle Line closing its loop are all one click away too.",
-      before: () => setTab("context"),
+      before: () => { setCtxPart("events"); setTab("context"); },
       wait: 900,
     },
     {
@@ -803,7 +1054,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
     { on: showFlows, set: () => setShowFlows(!showFlows), icon: showFlows ? Eye : EyeOff, title: "Baseline flows — real fare-card OD" },
     { on: agentsOn, set: () => setAgentsOn(!agentsOn), icon: PersonStanding, title: "Living agents on real corridors" },
     { on: showHeat, set: () => setShowHeat(!showHeat), icon: Flame, title: "Effective heat exposure per corridor" },
-    { on: showEvSites, set: () => setShowEvSites(!showEvSites), icon: Zap, title: "HELIO-recommended EV charging zones (click to accept)" },
+    { on: showEvSites, set: () => setShowEvSites(!showEvSites), icon: Zap, title: "HELIOS-recommended EV charging zones (click to accept)" },
     { on: showNature, set: () => setShowNature(!showNature), icon: Leaf, title: "Nature & flood: reserves, nature areas, coastal habitat, PUB flood-prone spots, heritage trees" },
   ];
   const tools: { mode: DrawMode; icon: any; label: string }[] = [
@@ -848,7 +1099,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
     );
 
   return (
-    <main className="v2 v2-shell relative h-screen w-screen overflow-clip" data-panel={panelOpen ? "open" : "closed"}>
+    <main className="v2 v2-shell relative h-screen w-screen overflow-clip" data-panel={panelOpen ? "open" : "closed"} style={panelPx ? ({ "--panel-size": `min(${panelPx}px, 72vw)` } as React.CSSProperties) : undefined}>
       <h1 className="sr-only">{area ? `${area.name} plan` : "Singapore"}</h1>
       <SkipLinks
         links={[
@@ -863,6 +1114,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
           initialView={view}
           island
           flyTo={flyTo}
+          rings={rings}
           carShareByArea={carShareByArea}
           simulationReady={ready}
           pickedBuilding={site}
@@ -1005,6 +1257,11 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
       </div>
 
       {/* Draw hint */}
+      {flags.chat && area && ready && !gaiaDock && (
+        <button type="button" onClick={() => setGaiaDock(true)} className="fixed bottom-[206px] left-3 z-[46] flex items-center gap-2 rounded-full border border-signal-300/40 bg-[#0b0d12]/90 px-3.5 py-2 text-[12.5px] text-white shadow-xl backdrop-blur hover:border-signal-300">
+          <MessageSquare size={14} className="text-signal-300" aria-hidden /> Ask Gaia
+        </button>
+      )}
       {drawMode && (
         <div className="absolute top-16 left-16 z-40 v2-panel flex items-center gap-2 px-3 h-9 text-[11.5px] text-white/70">
           <span className="v2-led text-warn-400" />
@@ -1025,6 +1282,16 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
               </span>
             );
           })()}
+          {drawMode === "point" && readyEvSite && (
+            <button onClick={() => finishGeometry({ type: "Point", coordinates: [readyEvSite.lng, readyEvSite.lat] })} className="v2-btn !h-7 whitespace-nowrap" title={`Use the best-ranked site from the EV charging screen that passes the site check: ${readyEvSite.name}`}>
+              Recommended EV site
+            </button>
+          )}
+          {drawMode === "line" && readyLine && draft.length === 0 && (
+            <button onClick={() => finishGeometry(readyLine.geometry)} className="v2-btn !h-7 whitespace-nowrap" title="Use this ready line instead of drawing one">
+              {readyLine.label}
+            </button>
+          )}
           {canFinish && (
             <button onClick={finishNow} className="v2-btn-primary !h-7">
               <Check size={12} /> Finish
@@ -1080,57 +1347,56 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
 
       {/* ── Inspector ─────────────────────────────────────────────────── */}
       <aside data-tour="decide" className="v2-readable v2-aside absolute top-12 right-0 bottom-0 z-40 flex flex-col border-l border-line bg-ink-1">
+        <div role="separator" aria-orientation="vertical" aria-label="Drag to resize the panel. Double-click to reset." title="Drag to resize. Double-click to reset." onPointerDown={dragPanel} onDoubleClick={resetPanel} className="v2-aside-grip" />
         <button type="button" onClick={() => setPanelOpen((o) => !o)} aria-expanded={panelOpen} className="v2-aside-toggle" title={panelOpen ? "Hide the panel" : "Show the panel"}>
           <span aria-hidden>{panelOpen ? "›" : "‹"}</span><span className="sr-only">{panelOpen ? "Hide the panel" : "Show the panel"}</span>
         </button>
-        {/* KPI strip — the three impact metrics, always visible in an area */}
-        <div data-tour="kpis" className={`grid grid-cols-3 gap-3 px-4 py-3 border-b border-line ${area ? "" : "hidden"}`}>
-          <Stat label="CO₂ avoided · 10y" value={s ? fmtInt(s.cumulativeCO2AvoidedTonnes) : "—"} unit="t" tone="signal" />
-          <Stat label="Cost / tonne" value={s?.costPerTonneUsd ? formatMoney(s.costPerTonneUsd, currency) : "—"} tone={verdict?.tone === "bad" ? "risk" : verdict?.tone === "warn" ? "warn" : "default"} />
-          <Stat label="Heat exposure" value={s ? formatHeatChange(s.heatExposureReducedPct) : "—"} tone={s && s.heatExposureReducedPct < 0 ? "warn" : "default"} sub={s && s.heatExposureReducedPct < 0 ? "Worse: this plan adds heat" : undefined} />
-        </div>
-        {flags.passport && area && modifiers.length > 0 && (
-          <DecisionPassport
-            className="mx-3 mt-2"
-            change={passportChange}
-            inScene={flags.objects3d && !!passportChange}
-            simulated={!!passportChange && !!result && !running}
-            votes={passportChange && consultTallies ? (({ support, oppose }) => ({ support, oppose }))(consultTallies.find((t) => t.changeId === passportChange.id) ?? { support: 0, oppose: 0 }) : null}
-            application={applyStatus}
-            screen={passportChange && feasibility?.byId[passportChange.id] ? { status: feasibility.byId[passportChange.id].status, line: feasibilityLine(feasibility.byId[passportChange.id]) } : null}
-            supplier={passportChange ? supplierFor(passportChange) : null}
-            onOpen={(stage) => {
-              if (stage === "cleared" && flags.feasibility) openMore("feasible");
-              else if (stage === "sourced" && flags.vendorCheck) openMore("vendor");
-              else if (stage === "applied" && flags.apply) openMore("apply");
-              else if (stage === "said" || stage === "seen") setTab("plan");
-              else if (stage === "tested") setTab("impact");
-              else if (stage === "asked" && flags.consult) openMore("consult");
-              else if (stage === "verified" && flags.builtCheck) openMore("built");
-              else if (stage === "paid" && flags.paidCheck) openMore("paid");
-            }}
+        {area ? (
+          <StepHeader
+            steps={steps}
+            current={curStep}
+            marks={marks}
+            mode={sideMode}
+            onGo={goStep}
+            onLeaveMode={() => goStep(lastStep)}
+            onAgents={() => (tab === "studio" ? goStep(lastStep) : setTab("studio"))}
+            agentsOn={tab === "studio"}
+            onPickTool={(_, k) => goTool(k)}
+          />
+        ) : (
+        <Tabs<InspectorTab>
+            value={tab}
+            onChange={setTab}
+            tabs={[
+              { id: "studio" as InspectorTab, label: "Agents", icon: Bot },
+              ...(!area ? [{ id: "island" as InspectorTab, label: "Singapore", icon: Globe2 }] : []),
+              ...(site ? [{ id: "site" as InspectorTab, label: "Building", icon: Building2 }] : []),
+              ...(area
+                ? [
+                    { id: "plan" as InspectorTab, label: "Plan", icon: ClipboardList, badge: modifiers.length ? <span className="mono text-[9.5px] text-warn-400">{modifiers.length}</span> : null },
+                    { id: "impact" as InspectorTab, label: "Impact", icon: Activity },
+                    { id: "context" as InspectorTab, label: "Context", icon: Layers },
+                    { id: "nature" as InspectorTab, label: "Nature", icon: Leaf },
+                    { id: "comply" as InspectorTab, label: "Comply", icon: Scale },
+                    ...(moreTabs.length ? [{ id: "more" as InspectorTab, label: "More", icon: Sparkles }] : []),
+                  ]
+                : []),
+            ]}
           />
         )}
-        <Tabs<InspectorTab>
-          value={tab}
-          onChange={setTab}
-          tabs={[
-            { id: "studio" as InspectorTab, label: "Agents", icon: Bot },
-            ...(!area ? [{ id: "island" as InspectorTab, label: "Singapore", icon: Globe2 }] : []),
-            ...(site ? [{ id: "site" as InspectorTab, label: "Building", icon: Building2 }] : []),
-            ...(area
-              ? [
-                  { id: "plan" as InspectorTab, label: "Plan", icon: ClipboardList, badge: modifiers.length ? <span className="mono text-[9.5px] text-warn-400">{modifiers.length}</span> : null },
-                  { id: "impact" as InspectorTab, label: "Impact", icon: Activity },
-                  { id: "context" as InspectorTab, label: "Context", icon: Layers },
-                  { id: "nature" as InspectorTab, label: "Nature", icon: Leaf },
-                  { id: "comply" as InspectorTab, label: "Comply", icon: Scale },
-                  ...(moreTabs.length ? [{ id: "more" as InspectorTab, label: "More", icon: Sparkles }] : []),
-                ]
-              : []),
-          ]}
-        />
-        <div className="flex-1 overflow-y-auto v2-scroll px-4 py-3 v2-embed">
+        <div ref={bodyRef} className="flex-1 overflow-y-auto overflow-x-hidden v2-scroll v2-embed px-5 pb-8 pt-5">
+          <div className="v2-stepbody" data-flip={flip}>
+          {area && !sideMode && stepNow && (openAlso ? (
+            <ToolBar label={openAlso.label} hint={openAlso.hint} backTo={stepNow.parts[0].label} onBack={() => goStep(curStep)} />
+          ) : (
+            <PartSwitch
+              parts={stepNow.parts}
+              value={viewKey}
+              onChange={goTool}
+              variant={stepNow.id === "stress" ? "cards" : "tabs"}
+              icons={stepNow.id === "stress" ? { events: <Zap size={13} />, news: <FileText size={13} />, challenge: <ShieldCheck size={13} /> } : undefined}
+            />
+          ))}
           <div className={tab === "studio" ? "" : "hidden"}>
             <AgentStudio
               areaName={area?.name}
@@ -1166,7 +1432,18 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
             return <AskBuilding building={{ lng: site.lng, lat: site.lat, height: site.height, footprintM2: site.footprintM2, hdb: site.hdb, areaName: areaById(site.areaId)?.name ?? "Singapore", bca: near ? { name: near.name, type: near.building_type, euiLatest: yr ? near.eui[yr] : undefined, euiYear: yr, certificate: near.certificate?.rating } : null }} />;
           })()}
           {flags.chat && area && ready && (
-            <div id="workspace-plan" tabIndex={-1} className={tab === "plan" ? "mb-4" : "hidden"}>
+            <div
+              id="workspace-plan"
+              tabIndex={-1}
+              // Gaia can be lifted out of the Plan tab and kept open over the bottom of the map.
+              className={gaiaDock ? "fixed bottom-[206px] left-3 z-[46] w-[min(92vw,400px)] rounded-xl border border-white/15 bg-[#0b0d12]/95 p-2 shadow-2xl backdrop-blur" : tab === "plan" ? "mb-6" : "hidden"}
+            >
+                  {gaiaDock && (
+                    <div className="mb-1 flex items-center justify-between px-1 text-[11px] text-white/55">
+                      <span>Gaia · ask for a change, or ask why</span>
+                      <button type="button" onClick={() => setGaiaDock(false)} aria-label="Put Gaia back in the Plan tab" className="rounded p-1 hover:bg-white/10 hover:text-white"><X size={12} aria-hidden /></button>
+                    </div>
+                  )}
                   <ChatEditor
                     areaId={area.id}
                     areaName={area.name}
@@ -1183,6 +1460,23 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                     buildings={namedBuildings}
                     placement={placement}
                     voiceInput={flags.voice}
+                    challenge={(plan, added) =>
+                      pushback(
+                        {
+                          plan,
+                          added,
+                          candidates: planCandidates,
+                          simulate: (mods) => simulateScenario(mods, START_YEAR, END_YEAR, pathway, shocksFromActive(activeShocks), evDisplacement, area.id),
+                          money,
+                          inert: componentsOf(added).length === 0,
+                        },
+                        kindOf(added),
+                      )
+                    }
+                    onRefused={(pos) => {
+                      ring(pos, "refused");
+                      lookAt(pos);
+                    }}
                     onApply={(mods, sh) => applyPlanState(mods, sh as ActiveShock[])}
                     onUndo={() => stepHistory(-1)}
                     onRedo={() => stepHistory(1)}
@@ -1191,73 +1485,64 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                     onLookAt={(pos) => lookAt(pos)}
                     onYear={setYear}
                     onSelect={setSelectedModId}
+                    incoming={chatIncoming}
+                    large={!gaiaDock}
                   />
                   </div>
           )}
           {area && tab === "plan" && (
             ready ? (
-              <div className="space-y-4">
-                {historyOn && history.entries.length > 1 && (
-                  <div>
-                    <Label className="mb-1.5">Plan history</Label>
-                    <HistoryStrip
-                      entries={history.entries.map((e) => ({ id: e.id, label: e.label, at: e.at, co2: e.co2, costPerTonne: e.costPerTonne }))}
-                      currentId={history.current?.id ?? null}
-                      currency={currency}
-                      onRestore={(id) => {
-                        const e = history.restore(id);
-                        if (e) applyPlanState(e.modifiers, e.shocks);
-                      }}
-                    />
+              <div>
+                {!flags.chat && <p className="mb-6 text-[13px] leading-snug text-white/60">Draw a change on the map, or describe one below.</p>}
+                <section className="v2-sec">
+                  <div className="v2-sec-head"><span className="v2-sec-title">Or draw it on the map</span></div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {tools.map(({ mode, icon: Icon, label }) => (
+                      <button key={label} type="button" onClick={() => { setDraft([]); setDrawMode(drawMode === mode ? null : mode); }} aria-pressed={drawMode === mode} className="v2-btn !h-11 justify-center !text-[12.5px]" data-active={drawMode === mode}>
+                        <Icon size={15} aria-hidden /> {label}
+                      </button>
+                    ))}
                   </div>
-                )}
-                <div data-tour="parser">
-                  <Label className="mb-2">Describe a change</Label>
-                  {/* New changes land in the area being viewed (they used to land in Jurong East whatever the area). */}
-                  <InterventionParser placeIndex={modifiers.length} centre={area.id === "jurong_east" ? undefined : [areaView(area).longitude, areaView(area).latitude]} onAdd={(m) => addModifiers([m])} />
-                </div>
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <Label>Changes in the world</Label>
-                    <span className="flex items-center gap-2">
-                      {(modifiers.length > 0 || activeShocks.length > 0) && (
-                        <button
-                          onClick={() => {
-                            setModifiers([]);
-                            setActiveShocks([]);
-                            setOptResult(null);
-                            runSimulation([], pathway, []);
-                          }}
-                          className="mono text-[10px] text-white/45 hover:text-white underline-offset-2 hover:underline"
-                          title="Remove every change and incident and start again"
-                        >
-                          Clear plan
-                        </button>
-                      )}
-                      <span className="mono text-[10px] text-white/35">{modifiers.length}</span>
-                    </span>
+                </section>
+                <section className="v2-sec">
+                  <div className="v2-sec-head">
+                    <span className="v2-sec-title">Changes in the plan{modifiers.length ? ` · ${modifiers.length}` : ""}</span>
+                    {(modifiers.length > 0 || activeShocks.length > 0) && (
+                      <button
+                        onClick={() => {
+                          setModifiers([]);
+                          setActiveShocks([]);
+                          setOptResult(null);
+                          runSimulation([], pathway, []);
+                        }}
+                        className="text-[12px] text-white/50 hover:text-white"
+                        title="Remove every change and incident and start again"
+                      >
+                        Clear plan
+                      </button>
+                    )}
                   </div>
                   {modifiers.length === 0 ? (
-                    <div className="text-[11.5px] text-white/40 leading-snug border border-dashed border-line rounded-[4px] p-3">
-                      Draw a point, corridor or zone from the left rail, describe one above, or let HELIOS suggest a package. Agents on real LTA corridors react to every change.
+                    <div className="rounded-xl border border-dashed border-line px-4 py-4 text-[12.5px] leading-snug text-white/50">
+                      Nothing yet. Each change you add is simulated with real trips in this area.
                     </div>
                   ) : (
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       {modifiers.map((m) => (
-                        <div key={m.id} className={`flex items-center justify-between rounded-[4px] border px-2.5 py-1.5 ${flags.objects3d && selectedModId === m.id ? "border-warn-400/60 bg-warn-400/[0.05]" : "border-line"}`}>
-                          <div className={`min-w-0 ${flags.objects3d ? "cursor-pointer" : ""}`} onClick={flags.objects3d ? () => setSelectedModId(selectedModId === m.id ? null : m.id) : undefined}>
-                            <div className="text-[12px] text-white/85 truncate">{m.label}</div>
-                            <div className="mono text-[10px] text-white/35">
+                        <div key={m.id} className={`flex items-start justify-between gap-3 rounded-xl border px-3.5 py-3 ${flags.objects3d && selectedModId === m.id ? "border-warn-400/60 bg-warn-400/[0.05]" : "border-line bg-white/[0.02]"}`}>
+                          <div className={`min-w-0 flex-1 ${flags.objects3d ? "cursor-pointer" : ""}`} onClick={flags.objects3d ? () => setSelectedModId(selectedModId === m.id ? null : m.id) : undefined}>
+                            <div className="text-[13px] leading-snug text-white/90">{m.label}</div>
+                            <div className="mono mt-0.5 text-[11px] leading-snug text-white/45">
                               {flags.objects3d ? `${KIND_META[kindOf(m)].label} · ${measure(m.geometry).text}` : m.geometry.type} · {m.metadata.builtYear} · {formatMoney(m.economics.capexUsd, currency)}
                             </div>
                             <Badges className="mt-1" badges={badgesForModifier(m, { asOf: TODAY, host: areaBuildings.find((b) => b.id === m.metadata.hostBuildingId) ?? null })} />
                             {(flags.feasibility || flags.vendorCheck) && (() => {
                               const fr = feasibility?.byId[m.id];
                               const sup = supplierFor(m);
-                              const step = "rounded-full border px-1.5 py-px text-[10px] leading-tight hover:border-signal-300/60";
+                              const step = "rounded-full border px-2 py-0.5 text-[11px] leading-snug text-left hover:border-signal-300/60";
                               const tone = (state: "ok" | "todo" | "bad" | "none") => (state === "ok" ? "border-emerald-400/50 text-emerald-200" : state === "todo" ? "border-amber-300/50 text-amber-100" : state === "bad" ? "border-red-400/50 text-red-200" : "border-line text-white/45");
                               return (
-                                <div className="mt-1 flex flex-wrap gap-1">
+                                <div className="mt-2 flex flex-wrap gap-1.5">
                                   {flags.feasibility && fr && (
                                     <button type="button" title={feasibilityLine(fr)} onClick={(e) => { e.stopPropagation(); setSelectedModId(m.id); openMore("feasible"); }} className={`${step} ${tone(fr.status === "ok" ? "ok" : fr.status === "warning" ? "todo" : "bad")}`}>
                                       {fr.status === "ok" ? "Site and rules: clear" : fr.status === "warning" ? "Site and rules: needs attention" : "Site and rules: cannot be built as drawn"}
@@ -1273,13 +1558,13 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                               );
                             })()}
                           </div>
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex items-center gap-1 shrink-0">
                             <button
                               title="Feasibility report"
                               onClick={() => setReportTarget(m.id.startsWith("mod_ev_") ? { siteId: m.id.replace("mod_ev_", "") } : { intervention: modifierToReportInput(m) })}
-                              className="text-white/30 hover:text-signal-300"
+                              className="flex h-7 w-7 items-center justify-center rounded-md text-white/40 hover:bg-white/5 hover:text-signal-300"
                             >
-                              <FileText size={13} />
+                              <FileText size={14} />
                             </button>
                             <button
                               title="Remove"
@@ -1288,49 +1573,59 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                                 setModifiers(next);
                                 runSimulation(next);
                               }}
-                              className="text-white/30 hover:text-risk-400"
+                              className="flex h-7 w-7 items-center justify-center rounded-md text-white/40 hover:bg-white/5 hover:text-risk-400"
                             >
-                              <Trash2 size={13} />
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         </div>
                       ))}
                     </div>
                   )}
-                </div>
-                <div className="grid gap-2">
-                  <button disabled={running} onClick={() => runSimulation(modifiers)} className="v2-btn-primary w-full">
-                    {running ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}
-                    {running ? "Agents reacting…" : modifiers.length ? `Simulate ${START_YEAR}–${END_YEAR}` : "Watch the area evolve"}
-                  </button>
-                  <button disabled={optimizing} onClick={runOptimizer} className="v2-btn w-full justify-center">
-                    {optimizing ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} className="text-signal-300" />}
-                    {optimizing ? "Scoring candidates… (up to a minute)" : `Suggest a package (${formatMoney(DISTRICT_BUDGET_USD, currency)} budget)`}
-                  </button>
-                  {result && modifiers.length > 0 && (
-                    <button onClick={() => setActOpen(true)} className="v2-btn w-full justify-center text-white" data-tour="act">
-                      <FileText size={13} /> Turn into an action plan →
+                  <div className="mt-3 grid gap-2">
+                    <button disabled={running} onClick={() => runSimulation(modifiers)} className="v2-btn-primary w-full !h-11 !text-[13.5px]">
+                      {running ? <Loader2 size={15} className="animate-spin" /> : <Play size={15} />}
+                      {running ? "Agents reacting…" : modifiers.length ? `Simulate ${START_YEAR}–${END_YEAR}` : "Watch the area evolve"}
                     </button>
-                  )}
-                  {result && (
-                    <div className="flex gap-2" data-tour="compare">
-                      <button onClick={() => setSlotA({ label: modifiers.length ? `${modifiers.length} changes` : "Policy only", count: modifiers.length, result })} className="v2-btn flex-1 justify-center" data-active={!!slotA}>
-                        {slotA ? `A ✓ (${slotA.count})` : "Save as A"}
-                      </button>
-                      <button onClick={() => setSlotB({ label: modifiers.length ? `${modifiers.length} changes` : "Policy only", count: modifiers.length, result })} className="v2-btn flex-1 justify-center" data-active={!!slotB}>
-                        {slotB ? `B ✓ (${slotB.count})` : "Save as B"}
-                      </button>
-                      {slotA && slotB && (
-                        <button onClick={() => setCompareOpen(true)} className="v2-btn">Compare</button>
-                      )}
+                    <button disabled={optimizing} onClick={runOptimizer} className="v2-btn w-full justify-center !h-10 !text-[12.5px]">
+                      {optimizing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} className="text-signal-300" />}
+                      {optimizing ? "Scoring candidates, up to a minute" : `Suggest a package (${formatMoney(DISTRICT_BUDGET_USD, currency)} budget)`}
+                    </button>
+                  </div>
+                  {optResult && (
+                    <div data-tour="optimizer" className="mt-4">
+                    <OptimizerPanel result={optResult} currency={currency} acceptedIds={new Set(modifiers.map((m) => m.id))} onAccept={addModifiers} onClose={() => setOptResult(null)} />
                     </div>
                   )}
-                </div>
-                {optResult && (
-                  <div data-tour="optimizer">
-                  <OptimizerPanel result={optResult} currency={currency} acceptedIds={new Set(modifiers.map((m) => m.id))} onAccept={addModifiers} onClose={() => setOptResult(null)} />
-                  </div>
+                </section>
+                {historyOn && history.entries.length > 1 && (
+                  <section className="v2-sec">
+                    <div className="v2-sec-head"><span className="v2-sec-title">Plan history</span></div>
+                    <HistoryStrip
+                      entries={history.entries.map((e) => ({ id: e.id, label: e.label, at: e.at, co2: e.co2, costPerTonne: e.costPerTonne }))}
+                      currentId={history.current?.id ?? null}
+                      currency={currency}
+                      onRestore={(id) => {
+                        const e = history.restore(id);
+                        if (e) applyPlanState(e.modifiers, e.shocks);
+                      }}
+                    />
+                  </section>
                 )}
+                <details data-tour="parser" className="v2-sec group rounded-xl border border-line bg-white/[0.015]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+                    <span className="min-w-0">
+                      <span className="block text-[13px] text-white/85">A new kind of change?</span>
+                      <span className="mt-0.5 block text-[12px] leading-snug text-white/45">Describe any intervention in detail and it is costed and placed.</span>
+                    </span>
+                    <span className="shrink-0 text-[12px] text-signal-300 group-open:hidden">Describe</span>
+                    <span className="hidden shrink-0 text-[12px] text-white/50 group-open:inline">Close</span>
+                  </summary>
+                  <div className="border-t border-line px-4 pb-4 pt-3">
+                  {/* New changes land in the area being viewed (they used to land in Jurong East whatever the area). */}
+                  <InterventionParser placeIndex={modifiers.length} centre={area.id === "jurong_east" ? undefined : [areaView(area).longitude, areaView(area).latitude]} onAdd={(m) => addModifiers([m])} />
+                  </div>
+                </details>
               </div>
             ) : (
               <NotBuilt area={area} />
@@ -1340,11 +1635,26 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
           {area && tab === "impact" &&
             (result ? (
               <>
-                <ReplacesStrip id="mobility_model" className="mb-3" />
-                <div id="workspace-results" tabIndex={-1} data-tour="timeline">
-                  <TimelinePanel result={result} yearIdx={yearIdx} currency={currency} />
+                {modifiers.length === 0 && <p className="mb-4 rounded-xl border border-dashed border-line px-4 py-3 text-[12.5px] leading-snug text-white/55">No changes yet: this is the area on its own. Add a change in Decide to see what it does.</p>}
+                <div id="workspace-results" tabIndex={-1}>
+                  <ImpactHero
+                    result={result}
+                    year={year}
+                    onYear={setYear}
+                    playing={playing}
+                    onPlaying={(p) => {
+                      setPlaying(p);
+                      if (p && agentsOn && !verdictBad) setPulse((x) => x + 1);
+                    }}
+                    currency={currency}
+                  />
                 </div>
-                {modifiers.length > 0 && <TravelResponse result={result} currency={currency} className="mb-3" />}
+                <div className="v2-sec">
+                  <div className="v2-sec-head"><span className="v2-sec-title">Behind the numbers</span></div>
+                  <TimelinePanel result={result} yearIdx={yearIdx} currency={currency} hideHead />
+                </div>
+                <ReplacesStrip id="mobility_model" className="mt-3" />
+                {modifiers.length > 0 && <TravelResponse result={result} currency={currency} className="mt-6 mb-3" />}
                 {modifiers.length > 0 && <CarbonValueStrip result={result} onOpen={() => setTab("comply")} />}
                 {modifiers.length > 0 && (
                   <div data-tour="residents">
@@ -1370,7 +1680,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
 
           {area && tab === "context" && (
             <div className="space-y-4">
-              <HazePanel
+              {ctxPart === "events" && <HazePanel
                 city="singapore"
                 startYear={START_YEAR}
                 injected={activeShocks.some((a) => a.presetId === "haze_live")}
@@ -1383,8 +1693,8 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                       }
                     : undefined
                 }
-              />
-              {ready && <div>
+              />}
+              {ready && ctxPart === "events" && <div>
                 <Label className="mb-2">Shocks · resilience test</Label>
                 <ShockPanel
                   active={activeShocks}
@@ -1404,7 +1714,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                   }}
                 />
               </div>}
-              {(showEvSites || modifiers.some((m) => m.effects.chargingCapacityKWDelta)) && (
+              {ctxPart === "events" && (showEvSites || modifiers.some((m) => m.effects.chargingCapacityKWDelta)) && (
                 <div>
                   <Label className="mb-2">EV displacement · how much charging replaces ICE</Label>
                   <Segmented
@@ -1421,41 +1731,113 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                   />
                 </div>
               )}
-              {diagnosis ? (
-                <div data-tour="diagnosis">
-                  <Label className="mb-2">Baseline diagnosis</Label>
-                  <DiagnosisPanel diagnosis={diagnosis} onHoverCorridor={setHighlightId} />
+              {ctxPart === "area" && (
+                <div>
+                  <section className="v2-sec">
+                    <div className="v2-sec-head"><span className="v2-sec-title">{area.name} today</span><ConfChip conf="measured" /></div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {([["Residents", area.population ? `${(area.population / 1000).toFixed(0)}k` : "—", "text-white"], ["Transit to work", fmtPct(area.pt_share), "text-signal-300"], ["Car to work", fmtPct(area.car_share), "text-warn-300"]] as const).map(([k, v, c]) => (
+                        <div key={k} className="rounded-xl border border-line bg-white/[0.02] px-3 py-3">
+                          <div className={`mono text-[20px] leading-none ${c}`}>{v}</div>
+                          <div className="mt-2 text-[11.5px] leading-tight text-white/50">{k}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                  <section className="v2-sec rounded-2xl border border-signal-300/25 bg-gradient-to-b from-signal-300/[0.07] to-transparent p-4">
+                    <label htmlFor="overview-ask" className="block text-[15px] font-medium text-white">What do you want to change?</label>
+                    <form
+                      className="mt-3 flex h-12 items-center gap-1 rounded-lg border border-line bg-ink-1 pl-3 pr-1 focus-within:border-signal-300/60"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const t = askText.trim();
+                        if (t.length >= 2 && flags.chat && ready) setChatIncoming({ text: t, key: Date.now() });
+                        setAskText("");
+                        goTool("plan");
+                      }}
+                    >
+                      <input id="overview-ask" value={askText} onChange={(e) => setAskText(e.target.value)} maxLength={400} placeholder="e.g. shade the walk to the station" className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-white placeholder:text-white/30 outline-none" />
+                      <button type="submit" className="v2-btn-primary !h-9 shrink-0 !rounded-md !px-3">Go</button>
+                    </form>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const t = askText.trim();
+                        if (t.length >= 2) setStudioPrefill({ text: t, key: Date.now() });
+                        setTab("studio");
+                      }}
+                      className="mt-3 inline-flex items-center gap-1.5 text-left text-[12.5px] leading-snug text-signal-300 hover:text-signal-200"
+                    >
+                      <Bot size={14} className="shrink-0" aria-hidden /> Or describe a whole project and let the agents plan it
+                    </button>
+                  </section>
+                  {(hasMore("pulse") || hasMore("watch")) && (
+                    <section className="v2-sec">
+                      <div className="v2-sec-head"><span className="v2-sec-title">What people are saying</span></div>
+                      {hasMore("pulse") && hasMore("watch") && (
+                        <PartSwitch parts={[{ key: "pulse", label: "Public opinion", hint: "" }, { key: "watch", label: "News", hint: "" }]} value={saying} onChange={(k) => setSaying(k as "pulse" | "watch")} />
+                      )}
+                      {saying === "pulse" && <LivePulsePanel areaName={area.name} country="sg" kinds={modifiers.map((m) => kindOf(m))} />}
+              {saying === "watch" && (
+                <NewsWatchPanel
+                  areaName={area.name}
+                  country="sg"
+                  onTest={ready ? (m) => {
+                    if (m.type === "city_shock") {
+                      if (activeShocks.some((a) => a.presetId === m.presetId)) return;
+                      const next = [...activeShocks, { presetId: m.presetId, startYear: SHOCK_PRESETS.find((p) => p.id === m.presetId)?.defaultYear ?? START_YEAR + 1 }];
+                      setActiveShocks(next);
+                      runSimulation(modifiers, pathway, next, evDisplacement, true);
+                    } else if (m.type === "food_preset") {
+                      setWatchFoodPreset(m.presetId);
+                      openMore("food");
+                    } else if (m.type === "change_kind") {
+                      goTool("plan");
+                    }
+                  } : undefined}
+                />
+              )}
+                    </section>
+                  )}
+                  <section className="v2-sec">
+                    <div className="v2-sec-head">
+                      <span className="v2-sec-title">Changes in the plan{modifiers.length ? ` · ${modifiers.length}` : ""}</span>
+                      {modifiers.length > 0 && <button type="button" onClick={() => goTool("plan")} className="v2-sec-link">Open in Decide</button>}
+                    </div>
+                    {modifiers.length === 0 ? (
+                      <p className="rounded-xl border border-dashed border-line px-4 py-4 text-[12.5px] leading-snug text-white/50">No changes yet.</p>
+                    ) : (
+                      <ul className="space-y-2">
+                        {modifiers.map((m) => (
+                          <li key={m.id}>
+                            <button type="button" onClick={() => { setSelectedModId(m.id); goTool("plan"); }} className="flex w-full items-start justify-between gap-3 rounded-xl border border-line bg-white/[0.02] px-3.5 py-3 text-left hover:border-white/20">
+                              <span className="min-w-0 text-[13px] leading-snug text-white/90">{m.label}</span>
+                              <span className="mono shrink-0 text-[12px] text-white/50">{formatMoney(m.economics.capexUsd, currency)}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  <section className="v2-sec">
+                    <div className="v2-sec-head"><span className="v2-sec-title">Where the area struggles</span></div>
+                    {diagnosis ? (
+                      <div data-tour="diagnosis">
+                        <DiagnosisPanel diagnosis={diagnosis} onHoverCorridor={setHighlightId} />
+                      </div>
+                    ) : !ready ? (
+                      <CensusDetail area={area} />
+                    ) : (
+                      <Loading />
+                    )}
+                  </section>
                 </div>
-              ) : !ready ? (
-                <CensusDetail area={area} />
-              ) : (
-                <Loading />
               )}
             </div>
           )}
 
           {area && tab === "nature" && <AreaNature areaId={area.id} areaName={area.name} showLayer={showNature} onToggleLayer={() => setShowNature(!showNature)} />}
 
-          {area && tab === "more" && moreTabs.length > 1 && (
-            <div className="mb-3 space-y-1.5" {...moreTabList.list}>
-              {moreGroups.map(([name, tabs]) => (
-                <div key={name} role="presentation" className="flex items-start gap-2">
-                  <span role="presentation" className="w-[74px] shrink-0 pt-1 text-[10px] uppercase tracking-wide text-white/40">{name}</span>
-                  <div role="presentation" className="flex flex-1 flex-wrap gap-1">
-                    {tabs.map(([id, label]) => (
-                      <button
-                        key={id}
-                        {...moreTabList.tab(id)}
-                        className={`rounded-[4px] border px-2 py-1 text-[11px] transition-colors ${curMore === id ? "border-signal-300/60 bg-signal-400/15 text-white" : "border-line text-white/60 hover:border-white/25 hover:text-white"}`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
           {flags.tour && area && (
             <div className={tab === "more" && (moreTabs.some((t) => t[0] === moreTab) ? moreTab : moreTabs[0][0]) === "tour" ? "" : "hidden"}>
               <TourPlayer
@@ -1474,7 +1856,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
             </div>
           )}
           {area && tab === "more" && moreTabs.length > 0 && (
-            <div className="space-y-3" {...(curMore ? moreTabList.panel(curMore) : {})}>
+            <div className="space-y-4">
               <GuardrailLog />
               {curMore === "talk" && area && ready && (
                 <TalkToCityPanel
@@ -1505,7 +1887,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                         buildings: namedBuildings,
                         placement,
                       },
-                      { onApply: (m, s) => applyPlanState(m, s as ActiveShock[]), onYear: setYear, onSelect: setSelectedModId, onLookAt: (p) => lookAt(p), onUndo: () => stepHistory(-1), onRedo: () => stepHistory(1) },
+                      { onApply: (m, s) => applyPlanState(m, s as ActiveShock[]), onYear: setYear, onSelect: setSelectedModId, onLookAt: (p) => lookAt(p), onUndo: () => stepHistory(-1), onRedo: () => stepHistory(1), onRefused: (p) => { ring(p, "refused"); lookAt(p); } },
                     );
                   }}
                   onOpenChat={() => setTab("plan")}
@@ -1539,6 +1921,10 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
               )}
               {flags.apply && area && (
                 <div className={curMore === "apply" ? "" : "hidden"}>
+                  <FundFormAgent modifiers={modifiers} areaName={area.name} year={year} summary={modifiers.length && result ? result.summary : null} horizonYears={END_YEAR - START_YEAR} />
+                  <details className="mt-3 rounded-[4px] border border-line p-2.5">
+                  <summary className="cursor-pointer text-[12px] text-white/70">Rooftop farm tender</summary>
+                  <div className="mt-2">
                   {(() => {
                     const farm = planCandidates.find((c) => c.kind === "rooftop_farm");
                     if (!farm || modifiers.some((m) => m.kind === "rooftop_farm")) return null;
@@ -1553,30 +1939,13 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
                     );
                   })()}
                   <ApplyAgentPanel modifiers={modifiers} areaName={area.name} building={site && site.areaId === area.id ? { footprintM2: site.footprintM2, height: site.height } : undefined} onStatus={setApplyStatus} />
+                  </div>
+                  </details>
                 </div>
               )}
               {curMore === "transplant" && area && <TransplantPanel modifiers={modifiers} result={modifiers.length ? result : null} areaName={area.name} money={money} />}
               {curMore === "orbit" && <OrbitPanel />}
               {curMore === "reality" && area && <PlanRealityPanel modifiers={modifiers} areaId={area.id} areaName={area.name} />}
-              {curMore === "watch" && area && (
-                <NewsWatchPanel
-                  areaName={area.name}
-                  country="sg"
-                  onTest={ready ? (m) => {
-                    if (m.type === "city_shock") {
-                      if (activeShocks.some((a) => a.presetId === m.presetId)) return;
-                      const next = [...activeShocks, { presetId: m.presetId, startYear: SHOCK_PRESETS.find((p) => p.id === m.presetId)?.defaultYear ?? START_YEAR + 1 }];
-                      setActiveShocks(next);
-                      runSimulation(modifiers, pathway, next, evDisplacement, true);
-                    } else if (m.type === "food_preset") {
-                      setWatchFoodPreset(m.presetId);
-                      openMore("food");
-                    } else if (m.type === "change_kind") {
-                      setTab("plan");
-                    }
-                  } : undefined}
-                />
-              )}
               {curMore === "tabletop" && area && <TabletopPanel areaId={area.id} areaName={area.name} modifiers={modifiers} year={Math.max(START_YEAR + 1, year)} onAddChanges={addModifiers} placement={placement} />}
               {curMore === "alerts" && <AlertPanel area={{ id: SG_AREA_ID, name: "Singapore" }} triggers={sgAlertTriggers} />}
               {curMore === "vendor" && (
@@ -1712,8 +2081,46 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
             </div>
           )}
 
-          {area && tab === "comply" && <ComplianceBody areaId={area.id} areaName={area.name} result={modifiers.length ? result : null} planCount={modifiers.length} />}
+          {area && tab === "comply" && (
+            <>
+              <PlanTargets modifiers={modifiers} result={modifiers.length ? result : null} buildings={areaBuildings} asOf={TODAY} />
+              <div className="v2-sec">
+                <div className="v2-sec-head"><span className="v2-sec-title">Laws and rules in detail</span></div>
+                <ComplianceBody areaId={area.id} areaName={area.name} result={modifiers.length ? result : null} planCount={modifiers.length} />
+              </div>
+            </>
+          )}
+
+          {area && tab === "report" && (
+            <div>
+              <section className="v2-sec rounded-2xl border border-line bg-gradient-to-b from-white/[0.04] to-white/[0.01] p-5">
+                <div className="flex items-center gap-2 text-[15px] font-medium text-white"><FileText size={16} className="text-signal-300" aria-hidden /> Decision brief</div>
+                <p className="mt-2 text-[13px] leading-relaxed text-white/60">A verdict a committee can act on (fund, study or defer), the figures behind it, the risks, and a PowerPoint deck in your organisation's name.</p>
+                <button type="button" disabled={!(result && modifiers.length > 0)} onClick={() => setActOpen(true)} className="v2-btn-primary mt-4 w-full !h-11 !text-[13.5px]" data-tour="act">
+                  <FileText size={15} aria-hidden /> Open the decision brief
+                </button>
+                {!(result && modifiers.length > 0) && <p className="mt-2.5 text-[12px] leading-snug text-white/45">Add a change in Decide and let it run first.</p>}
+              </section>
+              {result && (
+                <section className="v2-sec">
+                  <div className="v2-sec-head"><span className="v2-sec-title">Compare two versions</span></div>
+                  <p className="mb-3 text-[12.5px] leading-snug text-white/55">Save the plan as it is now, change it, save again, then compare the two.</p>
+                  <div className="grid grid-cols-3 gap-2" data-tour="compare">
+                    <button onClick={() => setSlotA({ label: modifiers.length ? `${modifiers.length} changes` : "Policy only", count: modifiers.length, result })} className="v2-btn justify-center !h-10" data-active={!!slotA}>
+                      {slotA ? `A saved (${slotA.count})` : "Save as A"}
+                    </button>
+                    <button onClick={() => setSlotB({ label: modifiers.length ? `${modifiers.length} changes` : "Policy only", count: modifiers.length, result })} className="v2-btn justify-center !h-10" data-active={!!slotB}>
+                      {slotB ? `B saved (${slotB.count})` : "Save as B"}
+                    </button>
+                    <button onClick={() => setCompareOpen(true)} disabled={!(slotA && slotB)} className="v2-btn justify-center !h-10 disabled:opacity-35">Compare</button>
+                  </div>
+                </section>
+              )}
+            </div>
+          )}
+          </div>
         </div>
+        {area && !sideMode && stepNow && <AlsoHere tools={stepNow.also} value={openAlso?.key ?? null} onPick={goTool} />}
       </aside>
 
       {/* ── Master clock ──────────────────────────────────────────────── */}
@@ -1777,7 +2184,7 @@ export default function AreaWorkspace({ areaId: initialAreaId }: { areaId: strin
       {compareOpen && slotA && slotB && <ScenarioCompare a={slotA} b={slotB} currency={currency} onClose={() => setCompareOpen(false)} />}
       {pendingGeometry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setPendingGeometry(null)}>
-          <div className="max-h-[88vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="flex max-h-[92vh] max-w-[96vw] flex-col items-center gap-3 overflow-y-auto lg:flex-row-reverse lg:items-start" onClick={(e) => e.stopPropagation()}>
             {flags.newKinds && (
               <KindPicker
                 geometry={pendingGeometry}

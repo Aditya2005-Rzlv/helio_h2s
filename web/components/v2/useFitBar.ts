@@ -4,7 +4,7 @@
 // wider than the bar, the next level of compaction is applied through `data-fit` (1: short labels,
 // 2: drop the secondary items, 3: drop the optional ones, 4: drop the wordmark). CSS decides what each level hides, so
 // the bar adapts to its real content (a long area name, a status chip, a browser zoom level) and
-// not to a guessed window width.
+// not to a guessed window width. Once chosen for a width, a level is held: see `fit`.
 
 import { useLayoutEffect } from "react";
 
@@ -15,13 +15,24 @@ export function useFitBar(bar: HTMLElement | null) {
   useLayoutEffect(() => {
     if (!bar) return;
     let frame = 0;
+    // The layout is chosen once per bar width and then held. Content that arrives later (a chip
+    // loading, a result) can only make the bar more compact, never less, so the bar does not
+    // switch back and forth while the page works. A new width starts the choice again.
+    let held = 0;
+    let heldWidth = -1;
     const fit = () => {
-      let level = 0;
-      bar.dataset.fit = "0";
+      const width = bar.clientWidth;
+      if (Math.abs(width - heldWidth) > 8) {
+        held = 0;
+        heldWidth = width;
+      }
+      let level = held;
+      bar.dataset.fit = String(level);
       while (level < FIT_LEVELS && bar.scrollWidth > bar.clientWidth + 1) {
         level += 1;
         bar.dataset.fit = String(level);
       }
+      held = level;
       bar.scrollLeft = 0;
     };
     const schedule = () => {

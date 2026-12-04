@@ -1,6 +1,6 @@
 {
  "measuredAt": "2026-11-30",
- "table": "helios-cloud.helios.food_benchmark",
+ "table": "helios.food_benchmark",
  "what": "District staple-grain yield change (percent versus the district's own trend), forecast for the coming season, 2008-2024.",
  "methods": {
   "helios": "HELIOS district forecast. Each year's forecast was made from data before that year.",

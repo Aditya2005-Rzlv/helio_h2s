@@ -16,7 +16,7 @@ const MAX_MODIFIERS = 50;
 const MAX_SHOCKS = 10;
 
 /**
- * HELIO Flow scenario simulation. Frozen-JSON only — no live external API in
+ * HELIOS Flow scenario simulation. Frozen-JSON only — no live external API in
  * the demo hot path. Modifiers edit the world; agents react; carbon is emergent.
  */
 export async function POST(req: NextRequest) {

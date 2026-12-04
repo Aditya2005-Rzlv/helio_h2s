@@ -1,4 +1,4 @@
-// Shared types for the HELIO Compass engine and API.
+// Shared types for the HELIOS Compass engine and API.
 
 export interface HourlyCurve {
   tap_in: number[]; // length 24

@@ -7,7 +7,7 @@ import { policyYear } from "@/lib/compass/policy/applyPolicy";
 export const runtime = "nodejs";
 
 /**
- * Baseline diagnosis: the district's measured state plus HELIO's detected
+ * Baseline diagnosis: the district's measured state plus HELIOS's detected
  * problems — the "insight" that precedes the planner's action. Cached in
  * module scope; frozen JSON only.
  */

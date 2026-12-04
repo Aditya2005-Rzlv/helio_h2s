@@ -1,0 +1,855 @@
+{
+ "name": "HELIOS mid-season satellite update",
+ "purpose": "Measures how much a greenness reading at the end of June, July or August would have corrected the stored district yield forecast, on years the correction had not seen.",
+ "builtAt": "2026-11-29",
+ "label": "Every figure below is measured: computed by update.py on the stored forward test and the fetched NDVI maps.",
+ "data": {
+  "forecast": "web/data/food/backtest.json",
+  "signal": {
+   "name": "NDVI (satellite greenness)",
+   "product": "MODIS/Terra MOD13A3 monthly 1 km, read from NASA GIBS layer MODIS_Terra_L3_NDVI_Monthly",
+   "anomaly": "100 x (NDVI this month - the district's mean NDVI for the same month in earlier years) / that mean; at least 5 earlier years",
+   "district": "mean of valid pixels in a box of +/-0.25 degrees around the district centre; not clipped to the boundary, not masked to cropland",
+   "ndviYears": [
+    2000,
+    2024
+   ],
+   "clipPct": 40.0
+  },
+  "sources": "SOURCES.md",
+  "rows": 8894,
+  "districts": 689,
+  "rowsWithoutSignal": 7
+ },
+ "method": {
+  "type": "ridge regression through the origin on the forecast's past errors, rolling origin by year",
+  "ridgeAlpha": 1.0,
+  "minTrainYears": 3,
+  "minHistoryYears": 5,
+  "clipPct": 40.0,
+  "correctedYears": [
+   2011,
+   2024
+  ],
+  "selectionYears": [
+   2011,
+   2017
+  ],
+  "confirmationYears": [
+   2018,
+   2024
+  ],
+  "choiceRule": "lowest mean absolute error averaged over the three months, on the selection years only",
+  "chosen": {
+   "feature": "todate",
+   "shape": "linear",
+   "selectionMae": 17.5863
+  },
+  "candidates": [
+   {
+    "feature": "latest",
+    "shape": "linear",
+    "selectionMae": 17.607
+   },
+   {
+    "feature": "latest",
+    "shape": "twoslope",
+    "selectionMae": 17.6477
+   },
+   {
+    "feature": "todate",
+    "shape": "linear",
+    "selectionMae": 17.5863
+   },
+   {
+    "feature": "todate",
+    "shape": "twoslope",
+    "selectionMae": 17.6697
+   }
+  ],
+  "ranges": "split conformal, district-scaled score, from ml/yield-range/calibrate.py; at least 5 corrected years before a held-out year; stored and updated forecast calibrated on identical rows",
+  "reference": "boosted/trees: HistGradientBoostingRegressor on every anomaly so far, season rain, irrigated share, position and the forecast; scored only, not exported"
+ },
+ "results": {
+  "latest/linear": {
+   "1": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.609,
+     "gainPp": 0.014,
+     "gainCi90ByYear": [
+      -0.047,
+      0.078
+     ],
+     "yearsBetter": 6,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.591,
+     "gainPp": -0.037,
+     "gainCi90ByYear": [
+      -0.075,
+      -0.0
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.777,
+     "gainPp": 0.062,
+     "gainCi90ByYear": [
+      -0.053,
+      0.172
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   },
+   "2": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.602,
+     "gainPp": 0.021,
+     "gainCi90ByYear": [
+      -0.012,
+      0.055
+     ],
+     "yearsBetter": 8,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.549,
+     "gainPp": 0.005,
+     "gainCi90ByYear": [
+      -0.029,
+      0.038
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.802,
+     "gainPp": 0.037,
+     "gainCi90ByYear": [
+      -0.014,
+      0.088
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   },
+   "3": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.733,
+     "gainPp": -0.11,
+     "gainCi90ByYear": [
+      -0.193,
+      -0.035
+     ],
+     "yearsBetter": 7,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.681,
+     "gainPp": -0.127,
+     "gainCi90ByYear": [
+      -0.271,
+      -0.008
+     ],
+     "yearsBetter": 3,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.933,
+     "gainPp": -0.094,
+     "gainCi90ByYear": [
+      -0.195,
+      0.0
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   }
+  },
+  "latest/twoslope": {
+   "1": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.719,
+     "gainPp": -0.096,
+     "gainCi90ByYear": [
+      -0.194,
+      -0.009
+     ],
+     "yearsBetter": 6,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.713,
+     "gainPp": -0.159,
+     "gainCi90ByYear": [
+      -0.33,
+      0.004
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.877,
+     "gainPp": -0.038,
+     "gainCi90ByYear": [
+      -0.11,
+      0.04
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    }
+   },
+   "2": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.61,
+     "gainPp": 0.013,
+     "gainCi90ByYear": [
+      -0.033,
+      0.063
+     ],
+     "yearsBetter": 8,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.581,
+     "gainPp": -0.027,
+     "gainCi90ByYear": [
+      -0.076,
+      0.019
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.79,
+     "gainPp": 0.049,
+     "gainCi90ByYear": [
+      -0.02,
+      0.118
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   },
+   "3": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.685,
+     "gainPp": -0.062,
+     "gainCi90ByYear": [
+      -0.134,
+      0.001
+     ],
+     "yearsBetter": 4,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.649,
+     "gainPp": -0.095,
+     "gainCi90ByYear": [
+      -0.227,
+      -0.003
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.87,
+     "gainPp": -0.031,
+     "gainCi90ByYear": [
+      -0.1,
+      0.041
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    }
+   }
+  },
+  "todate/linear": {
+   "1": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.609,
+     "gainPp": 0.014,
+     "gainCi90ByYear": [
+      -0.047,
+      0.078
+     ],
+     "yearsBetter": 6,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.591,
+     "gainPp": -0.037,
+     "gainCi90ByYear": [
+      -0.075,
+      -0.0
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.777,
+     "gainPp": 0.062,
+     "gainCi90ByYear": [
+      -0.053,
+      0.172
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   },
+   "2": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.593,
+     "gainPp": 0.03,
+     "gainCi90ByYear": [
+      -0.023,
+      0.084
+     ],
+     "yearsBetter": 6,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.561,
+     "gainPp": -0.008,
+     "gainCi90ByYear": [
+      -0.037,
+      0.026
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.774,
+     "gainPp": 0.065,
+     "gainCi90ByYear": [
+      -0.031,
+      0.159
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   },
+   "3": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.635,
+     "gainPp": -0.013,
+     "gainCi90ByYear": [
+      -0.055,
+      0.028
+     ],
+     "yearsBetter": 5,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.607,
+     "gainPp": -0.053,
+     "gainCi90ByYear": [
+      -0.118,
+      -0.001
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.814,
+     "gainPp": 0.025,
+     "gainCi90ByYear": [
+      -0.026,
+      0.08
+     ],
+     "yearsBetter": 3,
+     "years": 7
+    }
+   }
+  },
+  "todate/twoslope": {
+   "1": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.719,
+     "gainPp": -0.096,
+     "gainCi90ByYear": [
+      -0.194,
+      -0.009
+     ],
+     "yearsBetter": 6,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.713,
+     "gainPp": -0.159,
+     "gainCi90ByYear": [
+      -0.33,
+      0.004
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.877,
+     "gainPp": -0.038,
+     "gainCi90ByYear": [
+      -0.11,
+      0.04
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    }
+   },
+   "2": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.649,
+     "gainPp": -0.027,
+     "gainCi90ByYear": [
+      -0.086,
+      0.029
+     ],
+     "yearsBetter": 7,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.637,
+     "gainPp": -0.083,
+     "gainCi90ByYear": [
+      -0.164,
+      -0.008
+     ],
+     "yearsBetter": 3,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.813,
+     "gainPp": 0.026,
+     "gainCi90ByYear": [
+      -0.043,
+      0.093
+     ],
+     "yearsBetter": 4,
+     "years": 7
+    }
+   },
+   "3": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 15.661,
+     "gainPp": -0.038,
+     "gainCi90ByYear": [
+      -0.109,
+      0.025
+     ],
+     "yearsBetter": 4,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 17.659,
+     "gainPp": -0.105,
+     "gainCi90ByYear": [
+      -0.232,
+      -0.002
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 13.816,
+     "gainPp": 0.023,
+     "gainCi90ByYear": [
+      -0.04,
+      0.094
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    }
+   }
+  },
+  "boosted/trees": {
+   "1": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 16.336,
+     "gainPp": -0.713,
+     "gainCi90ByYear": [
+      -1.089,
+      -0.364
+     ],
+     "yearsBetter": 3,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 18.661,
+     "gainPp": -1.107,
+     "gainCi90ByYear": [
+      -1.651,
+      -0.562
+     ],
+     "yearsBetter": 1,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 14.189,
+     "gainPp": -0.35,
+     "gainCi90ByYear": [
+      -0.6,
+      -0.078
+     ],
+     "yearsBetter": 2,
+     "years": 7
+    }
+   },
+   "2": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 16.347,
+     "gainPp": -0.724,
+     "gainCi90ByYear": [
+      -1.089,
+      -0.387
+     ],
+     "yearsBetter": 2,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 18.689,
+     "gainPp": -1.136,
+     "gainCi90ByYear": [
+      -1.655,
+      -0.619
+     ],
+     "yearsBetter": 1,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 14.182,
+     "gainPp": -0.343,
+     "gainCi90ByYear": [
+      -0.573,
+      -0.096
+     ],
+     "yearsBetter": 1,
+     "years": 7
+    }
+   },
+   "3": {
+    "all": {
+     "n": 8894,
+     "baselineMae": 15.623,
+     "updateMae": 16.34,
+     "gainPp": -0.718,
+     "gainCi90ByYear": [
+      -1.027,
+      -0.423
+     ],
+     "yearsBetter": 1,
+     "years": 14
+    },
+    "selection": {
+     "n": 4271,
+     "baselineMae": 17.554,
+     "updateMae": 18.655,
+     "gainPp": -1.101,
+     "gainCi90ByYear": [
+      -1.536,
+      -0.668
+     ],
+     "yearsBetter": 0,
+     "years": 7
+    },
+    "confirmation": {
+     "n": 4623,
+     "baselineMae": 13.839,
+     "updateMae": 14.202,
+     "gainPp": -0.363,
+     "gainCi90ByYear": [
+      -0.565,
+      -0.149
+     ],
+     "yearsBetter": 1,
+     "years": 7
+    }
+   }
+  }
+ },
+ "ranges": {
+  "1": {
+   "0.8": {
+    "n": 5875,
+    "years": [
+     2016,
+     2024
+    ],
+    "baseline": {
+     "inside": 4937,
+     "coverage": 0.8403,
+     "meanWidthPp": 49.99
+    },
+    "update": {
+     "inside": 4940,
+     "coverage": 0.8409,
+     "meanWidthPp": 49.98
+    },
+    "widthChangePp": -0.01,
+    "widthChangeCi90ByYear": [
+     -0.097,
+     0.082
+    ],
+    "yearsNarrower": 3
+   },
+   "0.9": {
+    "n": 5875,
+    "years": [
+     2016,
+     2024
+    ],
+    "baseline": {
+     "inside": 5494,
+     "coverage": 0.9351,
+     "meanWidthPp": 70.85
+    },
+    "update": {
+     "inside": 5509,
+     "coverage": 0.9377,
+     "meanWidthPp": 71.14
+    },
+    "widthChangePp": 0.29,
+    "widthChangeCi90ByYear": [
+     0.164,
+     0.423
+    ],
+    "yearsNarrower": 1
+   }
+  },
+  "2": {
+   "0.8": {
+    "n": 5875,
+    "years": [
+     2016,
+     2024
+    ],
+    "baseline": {
+     "inside": 4937,
+     "coverage": 0.8403,
+     "meanWidthPp": 49.99
+    },
+    "update": {
+     "inside": 4945,
+     "coverage": 0.8417,
+     "meanWidthPp": 49.91
+    },
+    "widthChangePp": -0.08,
+    "widthChangeCi90ByYear": [
+     -0.153,
+     -0.012
+    ],
+    "yearsNarrower": 6
+   },
+   "0.9": {
+    "n": 5875,
+    "years": [
+     2016,
+     2024
+    ],
+    "baseline": {
+     "inside": 5494,
+     "coverage": 0.9351,
+     "meanWidthPp": 70.85
+    },
+    "update": {
+     "inside": 5505,
+     "coverage": 0.937,
+     "meanWidthPp": 71.0
+    },
+    "widthChangePp": 0.15,
+    "widthChangeCi90ByYear": [
+     0.009,
+     0.284
+    ],
+    "yearsNarrower": 2
+   }
+  },
+  "3": {
+   "0.8": {
+    "n": 5875,
+    "years": [
+     2016,
+     2024
+    ],
+    "baseline": {
+     "inside": 4937,
+     "coverage": 0.8403,
+     "meanWidthPp": 49.99
+    },
+    "update": {
+     "inside": 4946,
+     "coverage": 0.8419,
+     "meanWidthPp": 50.01
+    },
+    "widthChangePp": 0.02,
+    "widthChangeCi90ByYear": [
+     -0.031,
+     0.06
+    ],
+    "yearsNarrower": 5
+   },
+   "0.9": {
+    "n": 5875,
+    "years": [
+     2016,
+     2024
+    ],
+    "baseline": {
+     "inside": 5494,
+     "coverage": 0.9351,
+     "meanWidthPp": 70.85
+    },
+    "update": {
+     "inside": 5503,
+     "coverage": 0.9367,
+     "meanWidthPp": 71.12
+    },
+    "widthChangePp": 0.27,
+    "widthChangeCi90ByYear": [
+     0.205,
+     0.336
+    ],
+    "yearsNarrower": 0
+   }
+  }
+ },
+ "exported": {
+  "1": {
+   "coef": [
+    -0.08100462656978238
+   ],
+   "quantiles": {
+    "0.8": {
+     "baselineQuantile": 0.9297173199826656,
+     "updateQuantile": 0.9269624265175116
+    },
+    "0.9": {
+     "baselineQuantile": 1.2921457946928239,
+     "updateQuantile": 1.288985704432374
+    }
+   }
+  },
+  "2": {
+   "coef": [
+    -0.09412904554839734
+   ],
+   "quantiles": {
+    "0.8": {
+     "baselineQuantile": 0.9297173199826656,
+     "updateQuantile": 0.9253867383657728
+    },
+    "0.9": {
+     "baselineQuantile": 1.2921457946928239,
+     "updateQuantile": 1.2876758062914917
+    }
+   }
+  },
+  "3": {
+   "coef": [
+    -0.07542918933822396
+   ],
+   "quantiles": {
+    "0.8": {
+     "baselineQuantile": 0.9297173199826656,
+     "updateQuantile": 0.9310443671868062
+    },
+    "0.9": {
+     "baselineQuantile": 1.2921457946928239,
+     "updateQuantile": 1.2897495941599109
+    }
+   }
+  }
+ },
+ "caveats": [
+  "The stored forecast already knew the whole season's rain as it turned out. The figures here are what greenness adds on top of that, not on top of a pre-season forecast.",
+  "Outcomes in one year move together across districts. The gain rests on 14 years, not on 8894 independent cases.",
+  "Greenness is read from a box around the district centre, including forest, towns and fallow, and monsoon cloud hides part of July and August.",
+  "The target is the whole crop year's foodgrain yield, which includes the winter (rabi) crop that a kharif-season reading does not see.",
+  "HELIOS does not fetch this season's greenness. The anomaly is entered by hand."
+ ]
+}

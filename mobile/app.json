@@ -1,0 +1,79 @@
+{
+  "expo": {
+    "name": "HELIOS Field",
+    "slug": "helios-field",
+    "scheme": "heliosfield",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.helios.field",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "HELIOS Field uses the camera to photograph a flood, a heat problem or a building site that you choose to report or check.",
+        "NSMicrophoneUsageDescription": "HELIOS Field uses the microphone when you record a spoken note or ask a question by voice.",
+        "NSLocationWhenInUseUsageDescription": "HELIOS Field reads your position once when you send a report, check a site, or ask for alerts near you.",
+        "NSPhotoLibraryUsageDescription": "HELIOS Field opens your photo library when you choose an existing photo for a report.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.helios.field",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "HELIOS Field uses the microphone when you record a spoken note or ask a question by voice."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "HELIOS Field uses the camera to photograph a flood, a heat problem or a building site that you choose to report or check.",
+          "photosPermission": "HELIOS Field opens your photo library when you choose an existing photo for a report.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "HELIOS Field reads your position once when you send a report, check a site, or ask for alerts near you."
+        }
+      ],
+      "expo-secure-store",
+      "expo-localization",
+      "expo-status-bar",
+      "expo-font",
+      "expo-asset",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "HELIOS Field uses the camera to photograph a flood, a heat problem or a building site that you choose to report or check, and to scan a site-check code.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "extra": {
+      "apiBase": "http://localhost:3000"
+    }
+  }
+}

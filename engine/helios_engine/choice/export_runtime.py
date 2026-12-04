@@ -3,7 +3,7 @@
 Two-level calibration, keeping concepts separate:
   1. National all-day constants under the NESTED model, solved so the trip-weighted baseline split
      over the Jurong East world graph equals what the accepted MNL baseline produced. The baseline
-     the judges saw does not move; only substitution behaviour (IIA fix) changes.
+     already shipped does not move; only substitution behaviour (IIA fix) changes.
   2. Planning-area RELATIVE effects  δ_rel(PA) = δ(PA) − δ(national), from GHS 2025 commute
      calibration. Applied per corridor by the planning area of its midpoint.
 

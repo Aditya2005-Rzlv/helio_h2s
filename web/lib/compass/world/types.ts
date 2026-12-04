@@ -1,4 +1,4 @@
-// HELIO Flow world model — shared types.
+// HELIOS Flow world model — shared types.
 //
 // The philosophy (see v3/HELIO_FLOW_V3_MASTERPLAN.md §5): nothing is a hardcoded
 // intervention. Users, policies and shocks produce generic WorldModifiers that edit

@@ -1,6 +1,6 @@
 "use client";
 
-// The HELIO Flow sandbox canvas: token-free deck.gl vector city (OSM buildings +
+// The HELIOS Flow sandbox canvas: token-free deck.gl vector city (OSM buildings +
 // roads from frozen JSON) with a lightweight point/line/polygon draw tool.
 // Drawn geometry becomes WorldModifiers — the map is the input device.
 
@@ -14,6 +14,18 @@ import { rampFor, type ModifierGeometry, type WorldModifier, type EvSite } from 
 import { useAgents } from "@/lib/compass/flow/useAgents";
 import { useIslandWorld, type PickedBuilding } from "@/lib/compass/flow/useIslandWorld";
 import type { ModeSplit } from "@/lib/compass/agents";
+
+export interface MapRing {
+  id: string;
+  pos: [number, number];
+  tone: "landed" | "refused";
+  /** performance.now() when it started. */
+  at: number;
+}
+
+/** How long a ring spreads for, and how far. */
+export const RING_MS = 1800;
+const RING_RADIUS_M = 260;
 
 export interface DetectedCorridor {
   id: string;
@@ -78,7 +90,7 @@ interface Props {
   demandFactor: number;
   /** Increments on each "watch the city evolve" press → a dramatic agent surge. */
   pulse: number;
-  /** HELIO-recommended EV sites (glowing pins; click to accept). */
+  /** HELIOS-recommended EV sites (glowing pins; click to accept). */
   evSites: EvSite[];
   onEvSiteClick: (site: EvSite) => void;
   /** Heat-exposure layer: corridors colored by effective heat. */
@@ -91,6 +103,8 @@ interface Props {
   boundary?: [number, number][][];
   /** Compliance markers: BCA buildings coloured by their Green Mark 2021 result. */
   markers?: { id: string; lng: number; lat: number; color: [number, number, number, number]; label: string }[];
+  /** Rings that spread from a spot on the map: a change that landed, or one that was refused. */
+  rings?: MapRing[];
   /** Camera target — changing it flies the camera there. */
   flyTo?: { longitude: number; latitude: number; zoom: number; pitch: number; bearing: number; key?: string } | null;
   onViewChange?: (v: { longitude: number; latitude: number; zoom: number }) => void;
@@ -104,19 +118,19 @@ interface Props {
   pickedBuilding?: PickedBuilding | null;
   /** Nature + physical-risk layer: reserves, nature areas, coastal habitat, PUB flood spots, heritage trees. */
   showNature?: boolean;
-  /** HELIOS: draw each change as a 3D object that appears at its build year (off = flat marks). */
+  /** HELIOS Next: draw each change as a 3D object that appears at its build year (off = flat marks). */
   objects3d?: boolean;
-  /** HELIOS: colour-blind-safe palette for plan surfaces. */
+  /** HELIOS Next: colour-blind-safe palette for plan surfaces. */
   colourBlind?: boolean;
-  /** HELIOS: change highlighted from chat or the plan list. */
+  /** HELIOS Next: change highlighted from chat or the plan list. */
   selectedModifierId?: string | null;
-  /** HELIOS: show the size of the shape being drawn. */
+  /** HELIOS Next: show the size of the shape being drawn. */
   showMeasure?: boolean;
-  /** HELIOS: name labels above each change. */
+  /** HELIOS Next: name labels above each change. */
   showObjectLabels?: boolean;
-  /** HELIOS: clicking a change on the map selects it. */
+  /** HELIOS Next: clicking a change on the map selects it. */
   onPickModifier?: (id: string) => void;
-  /** HELIOS: keep the WebGL frame readable so the tour can be recorded to video. */
+  /** HELIOS Next: keep the WebGL frame readable so the tour can be recorded to video. */
   recordable?: boolean;
 }
 
@@ -142,6 +156,7 @@ export default function FlowMap({
   boundary,
   markers = [],
   flyTo = null,
+  rings = [],
   onViewChange,
   island = false,
   carShareByArea,
@@ -384,7 +399,7 @@ export default function FlowMap({
     ];
   }, [flows, showFlows]);
 
-  // HELIO-detected shade-deficit corridors (status: problem), hovered one emphasized.
+  // HELIOS-detected shade-deficit corridors (status: problem), hovered one emphasized.
   const detectedLayer = useMemo(() => {
     if (!detected.length) return [];
     return [
@@ -494,7 +509,7 @@ export default function FlowMap({
     ];
   }, [showHeat, shadeSegs]);
 
-  // "Recommended by HELIO" EV opportunity pins — click to accept into the world.
+  // "Recommended by HELIOS" EV opportunity pins — click to accept into the world.
   const evLayer = useMemo(() => {
     if (!evSites.length) return [];
     return [
@@ -588,6 +603,55 @@ export default function FlowMap({
     ];
   }, [draft, showMeasure, drawMode]);
 
+  // Rings spread and fade from where a change landed (or was refused). The clock runs only while
+  // a ring is live. With reduced motion the ring is drawn once, still, and then removed.
+  const [ringNow, setRingNow] = useState(0);
+  useEffect(() => {
+    if (!rings.length) return;
+    const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const last = Math.max(...rings.map((r) => r.at)) + RING_MS;
+    if (still) {
+      setRingNow(-1);
+      timer = setTimeout(() => setRingNow(last + 1), Math.max(0, last - performance.now()));
+    } else {
+      const tick = () => {
+        const t = performance.now();
+        setRingNow(t);
+        if (t < last) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    return () => {
+      cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
+    };
+  }, [rings]);
+  const ringLayers = useMemo(() => {
+    const live = rings
+      .flatMap((r) => [0, 0.35].map((lag) => ({ r, t: ringNow < 0 ? 0.6 : (ringNow - r.at) / RING_MS - lag })))
+      .filter((x) => x.t > 0 && x.t < 1);
+    if (!live.length) return [];
+    return [
+      new ScatterplotLayer({
+        id: "change-rings",
+        data: live,
+        getPosition: (d: any) => d.r.pos,
+        getRadius: (d: any) => RING_RADIUS_M * (1 - (1 - d.t) ** 3),
+        radiusUnits: "meters",
+        radiusMinPixels: 4,
+        filled: true,
+        stroked: true,
+        getFillColor: (d: any) => (d.r.tone === "refused" ? [255, 92, 92, 40 * (1 - d.t)] : [94, 234, 212, 36 * (1 - d.t)]),
+        getLineColor: (d: any) => (d.r.tone === "refused" ? [255, 92, 92, 255 * (1 - d.t)] : [94, 234, 212, 255 * (1 - d.t)]),
+        lineWidthMinPixels: 2.5,
+        parameters: { depthTest: false },
+        updateTriggers: { getRadius: ringNow, getFillColor: ringNow, getLineColor: ringNow },
+      }),
+    ];
+  }, [rings, ringNow]);
+
   // Double-click finishes a line/polygon. The second click of the pair already
   // added a near-duplicate vertex via onClick — drop it before finishing.
   const finishDraft = () => {
@@ -615,7 +679,7 @@ export default function FlowMap({
           onViewChange?.(v);
         }}
         controller={{ doubleClickZoom: false, dragRotate: true }}
-        layers={[...islandLayers, ...cityLayers, ...natureLayer, ...railLayer, ...heatLayer, ...flowLayer, ...detectedLayer, nodeLayer, ...evLayer, ...modifierLayers, ...objectLayers, ...agentLayers, ...markerLayer, ...pickedLayer, ...draftLayers]}
+        layers={[...islandLayers, ...cityLayers, ...natureLayer, ...railLayer, ...heatLayer, ...flowLayer, ...detectedLayer, nodeLayer, ...evLayer, ...modifierLayers, ...objectLayers, ...agentLayers, ...markerLayer, ...pickedLayer, ...ringLayers, ...draftLayers]}
         getTooltip={({ object }: any) => (object?.label || object?.properties?.label ? { text: object.label ?? object.properties.label, style: { background: "#0b0e13", color: "#e6ebf1", fontSize: "11px", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "4px", padding: "6px 8px" } } : null)}
         getCursor={({ isDragging }) => (drawMode ? "crosshair" : isDragging ? "grabbing" : "grab")}
         {...(recordable ? { deviceProps: { webgl: { preserveDrawingBuffer: true } }, glOptions: { preserveDrawingBuffer: true } } as any : {})}

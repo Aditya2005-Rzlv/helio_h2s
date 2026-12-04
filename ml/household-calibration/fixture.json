@@ -1,0 +1,2801 @@
+{
+ "builtAt": "2026-11-29",
+ "engineParamsVersion": "food-params-2026-11-17",
+ "assumed": {
+  "household.size": 4.8,
+  "population.ruralShareFallback": 0.65,
+  "population.farmShareOfRural": 0.55,
+  "population.smallMarginalFallback": 0.85,
+  "population.urbanPoorShare": 0.3,
+  "groups.ownFoodShare": {
+   "small_farm": 0.45,
+   "large_farm": 0.85,
+   "rural_labour": 0.05,
+   "urban_poor": 0.0,
+   "urban_other": 0.0
+  },
+  "groups.incomeFallPerYieldFall": {
+   "small_farm": 0.3,
+   "large_farm": 0.35,
+   "rural_labour": 0.25,
+   "urban_poor": 0.05,
+   "urban_other": 0.0
+  },
+  "groups.rationUptake": {
+   "small_farm": 0.75,
+   "large_farm": 0.4,
+   "rural_labour": 0.85,
+   "urban_poor": 0.65,
+   "urban_other": 0.2
+  },
+  "groups.stapleShareOfFoodBudget": {
+   "small_farm": 0.4,
+   "large_farm": 0.3,
+   "rural_labour": 0.4,
+   "urban_poor": 0.35,
+   "urban_other": 0.2
+  },
+  "groups.cushion": {
+   "small_farm": 0.05,
+   "large_farm": 0.2,
+   "rural_labour": 0.03,
+   "urban_poor": 0.04,
+   "urban_other": 0.3
+  },
+  "groups.monthlyFoodBudgetInr": {
+   "small_farm": 6000,
+   "large_farm": 9000,
+   "rural_labour": 5000,
+   "urban_poor": 6000,
+   "urban_other": 12000
+  },
+  "groups.spread": 0.6,
+  "ladder.thresholds": {
+   "cheaper_staples": 0.02,
+   "rations": 0.06,
+   "borrow_sell": 0.12,
+   "cut_meals": 0.25,
+   "migrate": 0.4
+  },
+  "ration.fallbackKgPerPersonMonth": 5,
+  "children.baseShareAtRisk": 0.5,
+  "children.underweightFallbackPct": 32,
+  "calendar.seasonalStress": [
+   0.4,
+   0.4,
+   0.5,
+   0.6,
+   0.8,
+   1.0,
+   1.2,
+   1.4,
+   1.6,
+   1.7,
+   1.4,
+   1.0
+  ],
+  "shocks.pricePassThrough": 0.8
+ },
+ "cases": [
+  {
+   "lgd": 1,
+   "state": "Jammu & Kashmir",
+   "scenario": "elnino",
+   "yieldChangePct": -39.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 583271.6984192188,
+    "byGroup": {
+     "small_farm": 337276.09861277905,
+     "large_farm": 2135.1883811194753,
+     "rural_labour": 238308.57840435675,
+     "urban_poor": 5551.833020963421,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 1,
+   "state": "Jammu & Kashmir",
+   "scenario": "elnino",
+   "yieldChangePct": -39.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 396090.15786416084,
+    "byGroup": {
+     "small_farm": 313077.7955729141,
+     "large_farm": 1808.8660939407548,
+     "rural_labour": 81203.496197306,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 1,
+   "state": "Jammu & Kashmir",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -38.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 564414.2451773671,
+    "byGroup": {
+     "small_farm": 329320.7583095175,
+     "large_farm": 2031.3225243451839,
+     "rural_labour": 231026.44628851852,
+     "urban_poor": 2035.7180549859054,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 1,
+   "state": "Jammu & Kashmir",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -38.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 375435.2185125296,
+    "byGroup": {
+     "small_farm": 298290.4071376505,
+     "large_farm": 1638.366224768467,
+     "rural_labour": 75506.44515011071,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 18,
+   "state": "Himachal Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -24.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 493910.2137898416,
+    "byGroup": {
+     "small_farm": 310087.1422837398,
+     "large_farm": 0.0,
+     "rural_labour": 183823.07150610184,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 18,
+   "state": "Himachal Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -24.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 18,
+   "state": "Himachal Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -25.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 545316.0395865205,
+    "byGroup": {
+     "small_farm": 334771.92728322785,
+     "large_farm": 2361.57286668923,
+     "rural_labour": 208182.53943660346,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 18,
+   "state": "Himachal Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -25.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 35,
+   "state": "Punjab",
+   "scenario": "elnino",
+   "yieldChangePct": -9.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 35,
+   "state": "Punjab",
+   "scenario": "elnino",
+   "yieldChangePct": -9.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 35,
+   "state": "Punjab",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -9.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 35,
+   "state": "Punjab",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -9.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 52,
+   "state": "Uttarakhand",
+   "scenario": "elnino",
+   "yieldChangePct": -14.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 52,
+   "state": "Uttarakhand",
+   "scenario": "elnino",
+   "yieldChangePct": -14.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 52,
+   "state": "Uttarakhand",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -17.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 9450.112090235249,
+    "byGroup": {
+     "small_farm": 9450.112090235249,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 52,
+   "state": "Uttarakhand",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -17.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 69,
+   "state": "Haryana",
+   "scenario": "elnino",
+   "yieldChangePct": -20.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 120646.92647133442,
+    "byGroup": {
+     "small_farm": 85914.58624645614,
+     "large_farm": 0.0,
+     "rural_labour": 34732.34022487828,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 69,
+   "state": "Haryana",
+   "scenario": "elnino",
+   "yieldChangePct": -20.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 69,
+   "state": "Haryana",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -21.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 176190.11231677362,
+    "byGroup": {
+     "small_farm": 110718.20470423273,
+     "large_farm": 0.0,
+     "rural_labour": 65471.9076125409,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 69,
+   "state": "Haryana",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -21.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 95,
+   "state": "Rajasthan",
+   "scenario": "elnino",
+   "yieldChangePct": -26.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 523396.07696950866,
+    "byGroup": {
+     "small_farm": 293695.4611736261,
+     "large_farm": 17353.45338458482,
+     "rural_labour": 212347.1624112977,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 95,
+   "state": "Rajasthan",
+   "scenario": "elnino",
+   "yieldChangePct": -26.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 34923.62436083923,
+    "byGroup": {
+     "small_farm": 34923.62436083923,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 95,
+   "state": "Rajasthan",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -31.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 757674.9494251146,
+    "byGroup": {
+     "small_farm": 383613.14475241816,
+     "large_farm": 55948.70319401661,
+     "rural_labour": 318113.10147867986,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 95,
+   "state": "Rajasthan",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -31.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 237460.37859554545,
+    "byGroup": {
+     "small_farm": 208109.50874986974,
+     "large_farm": 0.0,
+     "rural_labour": 29350.869845675723,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 112,
+   "state": "Rajasthan",
+   "scenario": "elnino",
+   "yieldChangePct": -40.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 820883.4556810309,
+    "byGroup": {
+     "small_farm": 423591.96764572046,
+     "large_farm": 51443.192459153506,
+     "rural_labour": 343447.27622571524,
+     "urban_poor": 2401.019350441593,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 112,
+   "state": "Rajasthan",
+   "scenario": "elnino",
+   "yieldChangePct": -40.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 508811.97934918554,
+    "byGroup": {
+     "small_farm": 364674.5320185462,
+     "large_farm": 37548.56953238157,
+     "rural_labour": 106588.87779825782,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 112,
+   "state": "Rajasthan",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -60.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1118238.549078868,
+    "byGroup": {
+     "small_farm": 539392.3650691458,
+     "large_farm": 79454.24946516861,
+     "rural_labour": 467897.94446214585,
+     "urban_poor": 31493.990082407792,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 112,
+   "state": "Rajasthan",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -60.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 881425.4377446789,
+    "byGroup": {
+     "small_farm": 587117.278516651,
+     "large_farm": 85431.93131323262,
+     "rural_labour": 208876.22791479525,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 129,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -12.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 129,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -12.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 129,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -14.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 129,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -14.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 146,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -21.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 570189.8828965784,
+    "byGroup": {
+     "small_farm": 476793.26722969743,
+     "large_farm": 0.0,
+     "rural_labour": 93396.61566688099,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 146,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -21.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 146,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -20.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 381434.3365709359,
+    "byGroup": {
+     "small_farm": 379771.4679251512,
+     "large_farm": 0.0,
+     "rural_labour": 1662.868645784673,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 146,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -20.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 163,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -19.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 85628.76400809309,
+    "byGroup": {
+     "small_farm": 85628.76400809309,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 163,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -19.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 163,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.7,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 80899.29179772551,
+    "byGroup": {
+     "small_farm": 80899.29179772551,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 163,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.7,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 180,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -16.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 180,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -16.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 180,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -15.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 180,
+   "state": "Uttar Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -15.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 197,
+   "state": "Bihar",
+   "scenario": "elnino",
+   "yieldChangePct": -35.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1880622.931333155,
+    "byGroup": {
+     "small_farm": 1117102.6484353798,
+     "large_farm": 9884.59290245926,
+     "rural_labour": 753635.689995316,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 197,
+   "state": "Bihar",
+   "scenario": "elnino",
+   "yieldChangePct": -35.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 1175516.5335612544,
+    "byGroup": {
+     "small_farm": 624459.175729895,
+     "large_farm": 5240.162558405136,
+     "rural_labour": 545817.1952729541,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 197,
+   "state": "Bihar",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -35.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1874152.5222832048,
+    "byGroup": {
+     "small_farm": 1113777.9978114902,
+     "large_farm": 9817.570475655944,
+     "rural_labour": 750556.9539960589,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 197,
+   "state": "Bihar",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -35.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 1167108.0004567946,
+    "byGroup": {
+     "small_farm": 621003.3505079568,
+     "large_farm": 5178.493626199325,
+     "rural_labour": 540926.1563226386,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 214,
+   "state": "Bihar",
+   "scenario": "elnino",
+   "yieldChangePct": -27.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1416254.5150869444,
+    "byGroup": {
+     "small_farm": 884164.3411774258,
+     "large_farm": 17082.672840305742,
+     "rural_labour": 515007.501069213,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 214,
+   "state": "Bihar",
+   "scenario": "elnino",
+   "yieldChangePct": -27.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 352264.62137593015,
+    "byGroup": {
+     "small_farm": 308297.1938771983,
+     "large_farm": 0.0,
+     "rural_labour": 43967.42749873183,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 214,
+   "state": "Bihar",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -27.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1429550.1173823932,
+    "byGroup": {
+     "small_farm": 890560.6105398933,
+     "large_farm": 17721.490604326416,
+     "rural_labour": 521268.0162381736,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 214,
+   "state": "Bihar",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -27.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 368743.01570732903,
+    "byGroup": {
+     "small_farm": 314902.438391547,
+     "large_farm": 0.0,
+     "rural_labour": 53840.57731578203,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 231,
+   "state": "Arunachal Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -21.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1404.9664617386063,
+    "byGroup": {
+     "small_farm": 1404.9664617386063,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 231,
+   "state": "Arunachal Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -21.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 231,
+   "state": "Arunachal Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 465.8260995034212,
+    "byGroup": {
+     "small_farm": 465.8260995034212,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 231,
+   "state": "Arunachal Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 248,
+   "state": "Nagaland",
+   "scenario": "elnino",
+   "yieldChangePct": -21.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 4302.459660494297,
+    "byGroup": {
+     "small_farm": 4302.459660494297,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 248,
+   "state": "Nagaland",
+   "scenario": "elnino",
+   "yieldChangePct": -21.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 248,
+   "state": "Nagaland",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1150.5332727395828,
+    "byGroup": {
+     "small_farm": 1150.5332727395828,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 248,
+   "state": "Nagaland",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 265,
+   "state": "Mizoram",
+   "scenario": "elnino",
+   "yieldChangePct": -21.7,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 6200.00156096888,
+    "byGroup": {
+     "small_farm": 6200.00156096888,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 265,
+   "state": "Mizoram",
+   "scenario": "elnino",
+   "yieldChangePct": -21.7,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 265,
+   "state": "Mizoram",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -23.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 10214.115050403676,
+    "byGroup": {
+     "small_farm": 8854.327189271387,
+     "large_farm": 0.0,
+     "rural_labour": 1359.7878611322892,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 265,
+   "state": "Mizoram",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -23.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 282,
+   "state": "Assam",
+   "scenario": "elnino",
+   "yieldChangePct": -26.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 489173.9046701295,
+    "byGroup": {
+     "small_farm": 317025.3858799836,
+     "large_farm": 5015.120572805839,
+     "rural_labour": 167133.39821734006,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 282,
+   "state": "Assam",
+   "scenario": "elnino",
+   "yieldChangePct": -26.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 56365.863651371394,
+    "byGroup": {
+     "small_farm": 56365.863651371394,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 282,
+   "state": "Assam",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -26.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 523240.92316184874,
+    "byGroup": {
+     "small_farm": 332139.6957348283,
+     "large_farm": 8061.471597404853,
+     "rural_labour": 183039.75582961558,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 282,
+   "state": "Assam",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -26.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 75712.33101869698,
+    "byGroup": {
+     "small_farm": 75712.33101869698,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 299,
+   "state": "Assam",
+   "scenario": "elnino",
+   "yieldChangePct": -16.7,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 299,
+   "state": "Assam",
+   "scenario": "elnino",
+   "yieldChangePct": -16.7,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 299,
+   "state": "Assam",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -20.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 12946.963023237147,
+    "byGroup": {
+     "small_farm": 12946.963023237147,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 299,
+   "state": "Assam",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -20.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 317,
+   "state": "West Bengal",
+   "scenario": "elnino",
+   "yieldChangePct": -14.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 317,
+   "state": "West Bengal",
+   "scenario": "elnino",
+   "yieldChangePct": -14.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 317,
+   "state": "West Bengal",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -14.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 317,
+   "state": "West Bengal",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -14.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 334,
+   "state": "Jharkhand",
+   "scenario": "elnino",
+   "yieldChangePct": -47.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 583870.5522906856,
+    "byGroup": {
+     "small_farm": 301752.0065512092,
+     "large_farm": 27312.594150723802,
+     "rural_labour": 242026.50908590984,
+     "urban_poor": 12779.442502842712,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 334,
+   "state": "Jharkhand",
+   "scenario": "elnino",
+   "yieldChangePct": -47.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 494441.5952799226,
+    "byGroup": {
+     "small_farm": 268250.2757152763,
+     "large_farm": 25912.261055259427,
+     "rural_labour": 200279.0585093868,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 334,
+   "state": "Jharkhand",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -52.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 625596.6491219002,
+    "byGroup": {
+     "small_farm": 318484.91614091734,
+     "large_farm": 30040.156898368994,
+     "rural_labour": 259115.93710906658,
+     "urban_poor": 17955.638973547313,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 334,
+   "state": "Jharkhand",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -52.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 537900.182090417,
+    "byGroup": {
+     "small_farm": 288702.37461326923,
+     "large_farm": 28849.408545717295,
+     "rural_labour": 220348.39893143045,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 351,
+   "state": "Odisha",
+   "scenario": "elnino",
+   "yieldChangePct": -53.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 261702.00549534985,
+    "byGroup": {
+     "small_farm": 143319.53993070804,
+     "large_farm": 7381.043443849035,
+     "rural_labour": 108937.04961556634,
+     "urban_poor": 2064.372505226438,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 351,
+   "state": "Odisha",
+   "scenario": "elnino",
+   "yieldChangePct": -53.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 231015.7050442202,
+    "byGroup": {
+     "small_farm": 137372.51501735777,
+     "large_farm": 7501.057173551571,
+     "rural_labour": 86142.13285331086,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 351,
+   "state": "Odisha",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -60.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 281754.26122677024,
+    "byGroup": {
+     "small_farm": 152538.47554578242,
+     "large_farm": 8161.566113004406,
+     "rural_labour": 118100.14126931854,
+     "urban_poor": 2954.0782986648805,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 351,
+   "state": "Odisha",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -60.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 253609.46509863075,
+    "byGroup": {
+     "small_farm": 149184.02704746672,
+     "large_farm": 8387.597900762948,
+     "rural_labour": 96037.8401504011,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 368,
+   "state": "Odisha",
+   "scenario": "elnino",
+   "yieldChangePct": -45.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 461226.5887982873,
+    "byGroup": {
+     "small_farm": 247752.62769463746,
+     "large_farm": 20880.207710701194,
+     "rural_labour": 191319.90785806862,
+     "urban_poor": 1273.8455348800605,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 368,
+   "state": "Odisha",
+   "scenario": "elnino",
+   "yieldChangePct": -45.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 392691.2842172257,
+    "byGroup": {
+     "small_farm": 228790.07947233986,
+     "large_farm": 20736.660531948397,
+     "rural_labour": 143164.5442129374,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 368,
+   "state": "Odisha",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -57.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 544147.7641866028,
+    "byGroup": {
+     "small_farm": 284471.7802127951,
+     "large_farm": 26405.658131568416,
+     "rural_labour": 229192.3236653356,
+     "urban_poor": 4078.002176903646,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 368,
+   "state": "Odisha",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -57.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 487134.2011730048,
+    "byGroup": {
+     "small_farm": 275907.6471844048,
+     "large_farm": 27012.414919426632,
+     "rural_labour": 184214.13906917346,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 385,
+   "state": "Chhattisgarh",
+   "scenario": "elnino",
+   "yieldChangePct": -26.7,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 344853.99557203375,
+    "byGroup": {
+     "small_farm": 213161.01470450003,
+     "large_farm": 8068.204893836281,
+     "rural_labour": 123624.77597369744,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 385,
+   "state": "Chhattisgarh",
+   "scenario": "elnino",
+   "yieldChangePct": -26.7,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 156867.67396863375,
+    "byGroup": {
+     "small_farm": 142067.3425916795,
+     "large_farm": 251.00948792268102,
+     "rural_labour": 14549.321889031551,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 385,
+   "state": "Chhattisgarh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -33.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 574414.3023199523,
+    "byGroup": {
+     "small_farm": 309227.0153042924,
+     "large_farm": 35108.81741947183,
+     "rural_labour": 230078.46959618802,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 385,
+   "state": "Chhattisgarh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -33.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 423821.2800053102,
+    "byGroup": {
+     "small_farm": 281049.0302756233,
+     "large_farm": 34909.1913847653,
+     "rural_labour": 107863.05834492156,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 402,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -27.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 494793.90021220944,
+    "byGroup": {
+     "small_farm": 261025.61133163303,
+     "large_farm": 26666.534986100763,
+     "rural_labour": 207101.75389447567,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 402,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -27.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 148091.72074743613,
+    "byGroup": {
+     "small_farm": 132947.4537191102,
+     "large_farm": 0.0,
+     "rural_labour": 15144.267028325923,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 402,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -28.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 548653.7974517732,
+    "byGroup": {
+     "small_farm": 280269.81111740356,
+     "large_farm": 37199.224819123105,
+     "rural_labour": 231184.76151524656,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 402,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -28.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 201638.93466022174,
+    "byGroup": {
+     "small_farm": 163126.6012918158,
+     "large_farm": 0.0,
+     "rural_labour": 38512.33336840593,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 419,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -31.7,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 368954.102728312,
+    "byGroup": {
+     "small_farm": 194695.61252641698,
+     "large_farm": 21873.82040327899,
+     "rural_labour": 152384.66979861606,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 419,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -31.7,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 205278.44167641347,
+    "byGroup": {
+     "small_farm": 142242.2794781765,
+     "large_farm": 11771.94792297146,
+     "rural_labour": 51264.21427526553,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 419,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -36.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 453980.8781106073,
+    "byGroup": {
+     "small_farm": 229799.18188436105,
+     "large_farm": 32905.63854617948,
+     "rural_labour": 191276.0576800667,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 419,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -36.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 313275.6319929644,
+    "byGroup": {
+     "small_farm": 197272.9402483603,
+     "large_farm": 27067.597550509574,
+     "rural_labour": 88935.09419409455,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 436,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -30.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 288368.36309870123,
+    "byGroup": {
+     "small_farm": 157858.23117052863,
+     "large_farm": 16367.96231111683,
+     "rural_labour": 114142.16961705577,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 436,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -30.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 131787.56012221045,
+    "byGroup": {
+     "small_farm": 101859.50867352604,
+     "large_farm": 4880.813528593476,
+     "rural_labour": 25047.237920090934,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 436,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -29.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 271592.6172550293,
+    "byGroup": {
+     "small_farm": 151038.17436329246,
+     "large_farm": 14139.923085176404,
+     "rural_labour": 106414.51980656046,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 436,
+   "state": "Madhya Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -29.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 110708.20357973287,
+    "byGroup": {
+     "small_farm": 91263.17360355244,
+     "large_farm": 1797.748742034961,
+     "rural_labour": 17647.281234145474,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 453,
+   "state": "Gujarat",
+   "scenario": "elnino",
+   "yieldChangePct": -13.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 453,
+   "state": "Gujarat",
+   "scenario": "elnino",
+   "yieldChangePct": -13.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 453,
+   "state": "Gujarat",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -15.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 453,
+   "state": "Gujarat",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -15.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 470,
+   "state": "Maharashtra",
+   "scenario": "elnino",
+   "yieldChangePct": -35.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1483455.631118867,
+    "byGroup": {
+     "small_farm": 759982.523577336,
+     "large_farm": 98454.30619080323,
+     "rural_labour": 625018.8013507278,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 470,
+   "state": "Maharashtra",
+   "scenario": "elnino",
+   "yieldChangePct": -35.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 969081.070846023,
+    "byGroup": {
+     "small_farm": 521712.54149674193,
+     "large_farm": 64147.75271261141,
+     "rural_labour": 383220.77663666965,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 470,
+   "state": "Maharashtra",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -54.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 2154473.528946115,
+    "byGroup": {
+     "small_farm": 1010629.6088874808,
+     "large_farm": 172189.7052267324,
+     "rural_labour": 899409.8061148048,
+     "urban_poor": 72244.40871709722,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 470,
+   "state": "Maharashtra",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -54.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 1739893.165713789,
+    "byGroup": {
+     "small_farm": 843677.2277462622,
+     "large_farm": 147530.1143151185,
+     "rural_labour": 748685.8236524082,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 489,
+   "state": "Maharashtra",
+   "scenario": "elnino",
+   "yieldChangePct": -38.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 957666.3651965277,
+    "byGroup": {
+     "small_farm": 457170.20158475684,
+     "large_farm": 92632.48017644639,
+     "rural_labour": 407863.68343532446,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 489,
+   "state": "Maharashtra",
+   "scenario": "elnino",
+   "yieldChangePct": -38.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 671679.1478230194,
+    "byGroup": {
+     "small_farm": 331321.7078122062,
+     "large_farm": 66299.52675052373,
+     "rural_labour": 274057.9132602895,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 489,
+   "state": "Maharashtra",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -58.6,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1401524.573667557,
+    "byGroup": {
+     "small_farm": 593251.0315577534,
+     "large_farm": 149754.19555733292,
+     "rural_labour": 569145.9301855874,
+     "urban_poor": 89373.41636688309,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 489,
+   "state": "Maharashtra",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -58.6,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 1122622.105977229,
+    "byGroup": {
+     "small_farm": 505011.62533975363,
+     "large_farm": 130802.85036974582,
+     "rural_labour": 486807.63026772963,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 506,
+   "state": "Andhra Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -28.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1505685.1300172908,
+    "byGroup": {
+     "small_farm": 900811.9037409165,
+     "large_farm": 24053.54366764629,
+     "rural_labour": 580819.682608728,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 506,
+   "state": "Andhra Pradesh",
+   "scenario": "elnino",
+   "yieldChangePct": -28.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 457861.00635265675,
+    "byGroup": {
+     "small_farm": 264069.82498687564,
+     "large_farm": 0.0,
+     "rural_labour": 193791.18136578114,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 506,
+   "state": "Andhra Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -28.7,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 1574144.633634977,
+    "byGroup": {
+     "small_farm": 933490.752186958,
+     "large_farm": 27867.13447866001,
+     "rural_labour": 612786.746969359,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 506,
+   "state": "Andhra Pradesh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -28.7,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 545694.1423197023,
+    "byGroup": {
+     "small_farm": 289735.068722139,
+     "large_farm": 982.2004604017628,
+     "rural_labour": 254976.87313716148,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 524,
+   "state": "Karnataka",
+   "scenario": "elnino",
+   "yieldChangePct": -36.4,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 859029.1285277233,
+    "byGroup": {
+     "small_farm": 385145.0064260134,
+     "large_farm": 107833.0343683659,
+     "rural_labour": 366051.0877333439,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 524,
+   "state": "Karnataka",
+   "scenario": "elnino",
+   "yieldChangePct": -36.4,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 568756.3138267808,
+    "byGroup": {
+     "small_farm": 271378.8175555245,
+     "large_farm": 72972.2217125458,
+     "rural_labour": 224405.27455871046,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 524,
+   "state": "Karnataka",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -40.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 962850.0284910615,
+    "byGroup": {
+     "small_farm": 420401.33581023914,
+     "large_farm": 129296.26275914605,
+     "rural_labour": 412442.9333980539,
+     "urban_poor": 709.4965236223301,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 524,
+   "state": "Karnataka",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -40.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 697601.191267726,
+    "byGroup": {
+     "small_farm": 316400.5493100548,
+     "large_farm": 97372.88270858393,
+     "rural_labour": 283827.7592490873,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 541,
+   "state": "Karnataka",
+   "scenario": "elnino",
+   "yieldChangePct": -13.3,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 541,
+   "state": "Karnataka",
+   "scenario": "elnino",
+   "yieldChangePct": -13.3,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 541,
+   "state": "Karnataka",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -14.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 541,
+   "state": "Karnataka",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -14.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 559,
+   "state": "Kerala",
+   "scenario": "elnino",
+   "yieldChangePct": -15.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 559,
+   "state": "Kerala",
+   "scenario": "elnino",
+   "yieldChangePct": -15.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 559,
+   "state": "Kerala",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -17.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 559,
+   "state": "Kerala",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -17.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 577,
+   "state": "Tamil Nadu",
+   "scenario": "elnino",
+   "yieldChangePct": -13.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 577,
+   "state": "Tamil Nadu",
+   "scenario": "elnino",
+   "yieldChangePct": -13.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 577,
+   "state": "Tamil Nadu",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -13.9,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 577,
+   "state": "Tamil Nadu",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -13.9,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 594,
+   "state": "Tamil Nadu",
+   "scenario": "elnino",
+   "yieldChangePct": -23.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 167772.41001543292,
+    "byGroup": {
+     "small_farm": 119853.75623637681,
+     "large_farm": 0.0,
+     "rural_labour": 47918.65377905613,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 594,
+   "state": "Tamil Nadu",
+   "scenario": "elnino",
+   "yieldChangePct": -23.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 594,
+   "state": "Tamil Nadu",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -26.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 291972.92991049174,
+    "byGroup": {
+     "small_farm": 175713.871220682,
+     "large_farm": 6662.409047177149,
+     "rural_labour": 109596.64964263259,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 594,
+   "state": "Tamil Nadu",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -26.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 21577.62030524864,
+    "byGroup": {
+     "small_farm": 21577.62030524864,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 613,
+   "state": "Nagaland",
+   "scenario": "elnino",
+   "yieldChangePct": -22.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 3663.367671355845,
+    "byGroup": {
+     "small_farm": 3386.1727824502545,
+     "large_farm": 0.0,
+     "rural_labour": 277.19488890559006,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 613,
+   "state": "Nagaland",
+   "scenario": "elnino",
+   "yieldChangePct": -22.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 613,
+   "state": "Nagaland",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -21.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 3207.214191790491,
+    "byGroup": {
+     "small_farm": 3207.214191790491,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 613,
+   "state": "Nagaland",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -21.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 630,
+   "state": "Karnataka",
+   "scenario": "elnino",
+   "yieldChangePct": -43.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 812621.5307890255,
+    "byGroup": {
+     "small_farm": 439275.1978712199,
+     "large_farm": 30665.274835028344,
+     "rural_labour": 334148.7759059149,
+     "urban_poor": 8532.282176862314,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 630,
+   "state": "Karnataka",
+   "scenario": "elnino",
+   "yieldChangePct": -43.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 610249.5060274433,
+    "byGroup": {
+     "small_farm": 342743.43229742214,
+     "large_farm": 24307.062688665974,
+     "rural_labour": 243199.01104135526,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 630,
+   "state": "Karnataka",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -44.1,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 831187.7878506244,
+    "byGroup": {
+     "small_farm": 446704.10005845857,
+     "large_farm": 31632.170741722875,
+     "rural_labour": 341634.29542180884,
+     "urban_poor": 11217.221628634135,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 630,
+   "state": "Karnataka",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -44.1,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 630459.252633462,
+    "byGroup": {
+     "small_farm": 352250.16350910644,
+     "large_farm": 25408.322569372438,
+     "rural_labour": 252800.76655498316,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 647,
+   "state": "Chhattisgarh",
+   "scenario": "elnino",
+   "yieldChangePct": -25.5,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 211631.92974361635,
+    "byGroup": {
+     "small_farm": 143020.27761928365,
+     "large_farm": 607.9989698484569,
+     "rural_labour": 68003.65315448426,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 647,
+   "state": "Chhattisgarh",
+   "scenario": "elnino",
+   "yieldChangePct": -25.5,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 81271.25675119445,
+    "byGroup": {
+     "small_farm": 81271.25675119445,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 647,
+   "state": "Chhattisgarh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -38.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 492860.0004441065,
+    "byGroup": {
+     "small_farm": 272038.7466137679,
+     "large_farm": 20583.307552109523,
+     "rural_labour": 200237.9462782291,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 647,
+   "state": "Chhattisgarh",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -38.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 400208.1206789429,
+    "byGroup": {
+     "small_farm": 268036.5839017695,
+     "large_farm": 22189.160185577235,
+     "rural_labour": 109982.3765915962,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 664,
+   "state": "West Bengal",
+   "scenario": "elnino",
+   "yieldChangePct": -20.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 52032.82173655106,
+    "byGroup": {
+     "small_farm": 52032.82173655106,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 664,
+   "state": "West Bengal",
+   "scenario": "elnino",
+   "yieldChangePct": -20.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 664,
+   "state": "West Bengal",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.8,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 33320.05818869689,
+    "byGroup": {
+     "small_farm": 33320.05818869689,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 664,
+   "state": "West Bengal",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -19.8,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 683,
+   "state": "Telangana",
+   "scenario": "elnino",
+   "yieldChangePct": -21.2,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 39640.706418097885,
+    "byGroup": {
+     "small_farm": 39640.706418097885,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 683,
+   "state": "Telangana",
+   "scenario": "elnino",
+   "yieldChangePct": -21.2,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 0.0,
+    "byGroup": {
+     "small_farm": 0.0,
+     "large_farm": 0.0,
+     "rural_labour": 0.0,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 683,
+   "state": "Telangana",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -28.0,
+   "mode": "assumed",
+   "expected": {
+    "cutting": 179119.47803261626,
+    "byGroup": {
+     "small_farm": 105880.98156755086,
+     "large_farm": 5774.800431376744,
+     "rural_labour": 67463.69603368867,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  },
+  {
+   "lgd": 683,
+   "state": "Telangana",
+   "scenario": "elnino_strong",
+   "yieldChangePct": -28.0,
+   "mode": "calibrated",
+   "expected": {
+    "cutting": 69874.81064865485,
+    "byGroup": {
+     "small_farm": 56257.93679434855,
+     "large_farm": 247.4784137077222,
+     "rural_labour": 13369.395440598586,
+     "urban_poor": 0.0,
+     "urban_other": 0.0
+    }
+   }
+  }
+ ]
+}

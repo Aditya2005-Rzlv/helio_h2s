@@ -42,6 +42,28 @@ export function quoteCheck(m: Pick<WorldModifier, "geometry" | "economics">): Qu
   return { feeCents, checkerCents, lines };
 }
 
+/** The largest fee, in cents, that may be released without a person once every check has passed. */
+export const AUTO_RELEASE_CAP_CENTS = 1200;
+
+/**
+ * Whether a check may be paid without a person's click. All of these must hold: the planner chose
+ * automatic release when ordering, the fee is within the limit they accepted, every gate passed,
+ * both photo readers agree the change is built, and nothing was flagged for a person.
+ */
+export function mayAutoRelease(opt: { capCents: number } | null | undefined, feeCents: number, decision: Pick<Decision, "recommendation">, verdict: Verdict | null): boolean {
+  return !!opt && feeCents <= opt.capCents && opt.capCents <= AUTO_RELEASE_CAP_CENTS && decision.recommendation === "pay" && verdict === "built";
+}
+
+/**
+ * Half now, half on proof. The first half is paid when the check is ordered; the rest is held until
+ * the photo is accepted. Offered only for fees within the automatic limit, so the amount that can
+ * leave before any proof is at most half that limit.
+ */
+export function advanceSplit(q: Pick<Quote, "feeCents" | "checkerCents">): { feeCents: number; payCents: number } | null {
+  if (q.feeCents > AUTO_RELEASE_CAP_CENTS) return null;
+  return { feeCents: Math.floor(q.feeCents / 2), payCents: Math.floor(q.checkerCents / 2) };
+}
+
 export const usd = (cents: number) => `US$${(cents / 100).toFixed(2)}`;
 
 // ---- Geometry -----------------------------------------------------------------------------------

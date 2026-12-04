@@ -64,6 +64,9 @@ export default function Map3D({
   const pickSequence = useRef(0);
   const onPickLocationRef = useRef(onPickLocation);
   onPickLocationRef.current = onPickLocation;
+  // The latest target, read by the opening flight so it never overrides a location chosen on arrival.
+  const targetRef = useRef(target);
+  targetRef.current = target;
   drawingModeRef.current = drawingMode;
   onDrawVertexRef.current = onDrawVertex;
   useEffect(() => { pickSequence.current++; }, [target, drawingMode, initialCenter?.lat, initialCenter?.lng]);
@@ -121,7 +124,7 @@ export default function Map3D({
       dispose = () => { map.removeEventListener("gmp-click", handleClick); map.remove(); if (mapElRef.current === map) mapElRef.current = null; };
 
       frame = requestAnimationFrame(() => {
-        if (cancelled) return;
+        if (cancelled || targetRef.current) return;
         map.flyCameraTo({
           endCamera: {
             altitudeMode: cameraAltitudeMode,

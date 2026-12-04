@@ -1,4 +1,4 @@
-// HELIO — Hanoi EV Grid Decarbonization Engine
+// HELIOS — Hanoi EV Grid Decarbonization Engine
 //
 // Per-site carbon-shifting model. Each candidate site has a charging profile
 // determined by its category (university=solar window, metro=commuter peaks,

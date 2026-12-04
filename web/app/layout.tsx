@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./access.css";
 import CityTransitionProvider from "@/components/city/CityTransitionProvider";
+import AccessPanel from "@/components/next/AccessPanel";
+import WalkthroughBar from "@/components/next/WalkthroughBar";
 
 export const metadata: Metadata = {
   title: "HELIOS — planning and early warning for cities and districts",
@@ -24,7 +27,11 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-bg">
-        <CityTransitionProvider>{children}</CityTransitionProvider>
+        <CityTransitionProvider>
+          {children}
+          <WalkthroughBar />
+        </CityTransitionProvider>
+        <AccessPanel />
       </body>
     </html>
   );

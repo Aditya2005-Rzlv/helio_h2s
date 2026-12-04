@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": "Existing chargers: OSM Overpass API \u2014 amenity=charging_station nodes within Hanoi bounding box (20.95,105.70,21.15,106.02), ingested via ingest/hanoi_chargers.py. Candidate sites: HELIO optimizer \u2014 ranked workplace/transit locations for managed charging deployment, not from any API.",
+    "source": "Existing chargers: OSM Overpass API \u2014 amenity=charging_station nodes within Hanoi bounding box (20.95,105.70,21.15,106.02), ingested via ingest/hanoi_chargers.py. Candidate sites: HELIOS optimizer \u2014 ranked workplace/transit locations for managed charging deployment, not from any API.",
     "existing_count": 203,
     "candidate_count": 20
   },

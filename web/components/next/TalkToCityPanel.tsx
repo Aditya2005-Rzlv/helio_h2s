@@ -9,6 +9,7 @@
 // Nothing plays and no microphone opens until the user presses a button.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { recordedTalkFor, type RecordedTurn } from "@/lib/next/live/recorded";
 import { AlertTriangle, Loader2, MessageSquare, Mic, MicOff, Send, Square, Volume2 } from "lucide-react";
 import { Label } from "@/components/v2/ui";
 import type { ScenarioResult, WorldModifier } from "@/lib/compass/world/types";
@@ -272,6 +273,29 @@ export default function TalkToCityPanel({ modifiers, result, shocks, lang, onToo
     s.sendText(t);
   };
 
+  // A saved conversation for this area: the answers are recordings of real sessions; edits run now.
+  const recorded = useMemo(() => recordedTalkFor(areaName), [areaName]);
+  const [recordedStep, setRecordedStep] = useState(0);
+  const clipRef = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => () => clipRef.current?.pause(), []);
+  const playRecorded = async (turn: RecordedTurn, index: number) => {
+    if (!recorded || disabled) return;
+    clipRef.current?.pause();
+    stop();
+    const n = ++seq.current;
+    push({ kind: "say", id: `ru${n}`, role: "user", text: turn.ask, final: true, typed: true });
+    const clip = new Audio(turn.audio);
+    clipRef.current = clip;
+    void clip.play().catch(() => note("The recording could not be played here; its words are shown instead."));
+    if (turn.tool) {
+      const res = await handleTool(turn.tool.name, turn.tool.args);
+      push({ kind: "tool", id: `rt${n}`, text: chipText({ id: `rt${n}`, name: turn.tool.name, args: turn.tool.args, status: res.ok ? "done" : "failed", result: res } as ToolCallEvent), status: res.ok ? "done" : "failed" });
+    }
+    push({ kind: "say", id: `rm${n}`, role: "model", text: turn.say, final: true });
+    note(`Recorded answer from a live session on ${new Date(recorded.recordedAt).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" })}. The plan change, if any, was made just now by code.`);
+    setRecordedStep(index + 1);
+  };
+
   const running = state === "connecting" || state === "listening" || state === "speaking";
   const langName = useMemo(() => langOf(lang).name, [lang]);
   const unavailable = support !== null && !support.ok;
@@ -289,7 +313,7 @@ export default function TalkToCityPanel({ modifiers, result, shocks, lang, onToo
   return (
     <div className="space-y-3 text-[12px] text-white/80">
       <div>
-        <Label>Talk to the city</Label>
+        <Label>Gaia · talk to the city</Label>
         <div className="mt-0.5 text-[11px] leading-snug text-white/50">
           Speak with {areaName} about this plan, in {langName}. Ask what a change does, or ask for one. Figures are read from the model results, never made up by the voice.
         </div>
@@ -348,6 +372,20 @@ export default function TalkToCityPanel({ modifiers, result, shocks, lang, onToo
         </div>
       )}
 
+      {recorded && (
+        <div className="rounded-[4px] border border-line bg-white/[0.02] px-2.5 py-2">
+          <div className="mono text-[9.5px] uppercase tracking-wider text-white/45">Recorded conversation · {recorded.title}</div>
+          <div className="mt-0.5 text-[10.5px] leading-snug text-white/45">Gaia's saved answers from a live session, played at once. Plan changes still run for real.</div>
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {recorded.turns.map((t, i) => (
+              <button key={t.audio} type="button" disabled={disabled} onClick={() => void playRecorded(t, i)} className={`rounded-[3px] border px-1.5 py-[3px] text-left text-[11px] leading-snug transition-colors disabled:opacity-40 ${i === recordedStep ? "border-signal-300/60 text-signal-300" : i < recordedStep ? "border-line text-white/40" : "border-line text-white/70 hover:border-signal-300/50"}`}>
+                {i + 1}. {t.ask}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* The correction for the latest answer stays in view here; the same line in the conversation below is the one screen readers announce. */}
       {guardLine && <div className="rounded-[4px] border border-risk-400/45 bg-risk-400/[0.07] px-2.5 py-1.5 text-[11.5px] leading-snug text-risk-300">{guardLine}</div>}
 
@@ -366,7 +404,7 @@ export default function TalkToCityPanel({ modifiers, result, shocks, lang, onToo
           it.kind === "say" ? (
             <div key={it.id} className={`flex ${it.role === "user" ? "justify-end" : "justify-start"}`}>
               <div className={`max-w-[88%] rounded-[4px] border px-2 py-1 text-[12px] leading-snug ${it.role === "user" ? "border-line bg-white/[0.05] text-white/85" : "border-signal-300/30 bg-signal-300/[0.06] text-white/90"} ${it.final ? "" : "opacity-70"}`}>
-                <span className="mono mr-1.5 text-[9.5px] uppercase tracking-wider text-white/40">{it.role === "user" ? (it.typed ? "You typed" : "You") : areaName}</span>
+                <span className="mono mr-1.5 text-[9.5px] uppercase tracking-wider text-white/40">{it.role === "user" ? (it.typed ? "You typed" : "You") : "Gaia"}</span>
                 {it.text}
                 {it.interrupted && <span className="mono ml-1.5 text-[9.5px] uppercase tracking-wider text-white/35">interrupted</span>}
               </div>
@@ -413,7 +451,7 @@ export default function TalkToCityPanel({ modifiers, result, shocks, lang, onToo
       </form>
 
       <div className="text-[10.5px] leading-snug text-white/40">
-        The voice is generated by Gemini Live. Every figure it speaks is compared with the model results afterwards; a figure that does not match is flagged here and in the guard log, because speech cannot be taken back. Typed text gets a spoken answer too.
+        The voice is generated by Gemini Live. Every figure it speaks is compared with the model results. Typed text gets a spoken answer too.
       </div>
     </div>
   );

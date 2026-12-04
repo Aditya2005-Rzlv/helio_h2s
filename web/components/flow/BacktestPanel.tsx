@@ -1,9 +1,9 @@
 "use client";
 
-// Back-test evidence — runs the live HELIO engine against real measured
+// Back-test evidence — runs the live HELIOS engine against real measured
 // before/after outcomes and shows, per project, whether the model moves the
 // right way and how conservative it is vs the field result. The honest headline:
-// HELIO reproduces the direction of every measured effect and under-claims by
+// HELIOS reproduces the direction of every measured effect and under-claims by
 // design (it models a whole-district elasticity, not a single treated segment).
 
 import { useEffect, useState } from "react";
@@ -37,7 +37,7 @@ export default function BacktestPanel({ compact = false }: { compact?: boolean }
     <div className="space-y-1.5">
       {!compact && (
         <div className="text-[10px] text-white/50 print:text-black/60">
-          Each row runs the live HELIO engine on a representative corridor and compares to a real measured outcome.
+          Each row runs the live HELIOS engine on a representative corridor and compares to a real measured outcome.
         </div>
       )}
       <div className="text-[10px] text-white/70 print:text-black/70">
@@ -53,7 +53,7 @@ export default function BacktestPanel({ compact = false }: { compact?: boolean }
               <span className={`text-[9px] ${v.cls}`}>{r.direction === "match" ? "✓" : "✗"} {v.label}</span>
             </div>
             <div className="text-[9.5px] text-white/55 print:text-black/60 mt-0.5">
-              measured <span className="text-white/80 print:text-black">+{r.measuredLoPct}–{r.measuredHiPct}%</span> (corridor, {r.city}) · HELIO{" "}
+              measured <span className="text-white/80 print:text-black">+{r.measuredLoPct}–{r.measuredHiPct}%</span> (corridor, {r.city}) · HELIOS{" "}
               <span className="text-white/80 print:text-black">+{r.modelledUpliftPct}%</span> (district model) · {r.co2AvoidedT} t, {r.tripsShiftedPerDay.toLocaleString()} trips/day
             </div>
             <div className="text-[8.5px] text-white/35 print:text-black/45 mt-0.5">{r.metric} — {r.source}</div>
@@ -61,8 +61,8 @@ export default function BacktestPanel({ compact = false }: { compact?: boolean }
         );
       })}
       <div className="text-[8.5px] text-white/40 print:text-black/50 leading-snug">
-        Scope note: measured values are corridor/site field measurements; HELIO models a whole-district elasticity, so its uplift is
-        expected to be smaller. Conservative = HELIO under-claims vs the field result (impact numbers are floors, not hype).
+        Scope note: measured values are corridor/site field measurements; HELIOS models a whole-district elasticity, so its uplift is
+        expected to be smaller. Conservative = HELIOS under-claims vs the field result (impact numbers are floors, not hype).
       </div>
     </div>
   );

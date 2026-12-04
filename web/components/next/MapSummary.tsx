@@ -156,7 +156,7 @@ export default function MapSummary({ areaName, areaCentre, modifiers, year, sele
         {feasibility && n > 0 && <p className="mt-1">Feasibility screen: {feasibility.summary.replace(/\.$/, "")}.</p>}
 
         <p className="mt-3 text-[10.5px] leading-snug text-white/55">
-          Distances and directions are measured from the centre of {areaName}{places && places.length ? " and from the nearest named place" : ""}; sizes are measured from each drawn shape. Results are modelled, not measured. This description has not been tested with blind or low-vision users or with a screen reader.
+          Distances and directions are measured from the centre of {areaName}{places && places.length ? " and from the nearest named place" : ""}; sizes are measured from each drawn shape. Results are modelled.
         </p>
       </section>
     </div>

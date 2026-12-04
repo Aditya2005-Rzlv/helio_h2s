@@ -1,7 +1,7 @@
 "use client";
 
 // Model-vs-reality calibration — what the model was checked against.
-// Compares HELIO's parameters/outputs to officially measured Singapore figures.
+// Compares HELIOS's parameters/outputs to officially measured Singapore figures.
 // Honest strength labels: direct match / conservative / directional.
 
 import calib from "@/data/assumptions/calibration.json";
@@ -21,7 +21,7 @@ export default function CalibrationPanel({ compact = false }: { compact?: boolea
     <div className="space-y-1.5">
       {!compact && (
         <div className="text-[10px] text-white/50 print:text-black/60">
-          HELIO parameters checked against measured Singapore outcomes — validation, not just assumption.
+          HELIOS parameters checked against measured Singapore outcomes — validation, not just assumption.
         </div>
       )}
       {checks.map((c) => {

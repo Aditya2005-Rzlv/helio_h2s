@@ -7,6 +7,8 @@
 // Every figure carries a label: measured, modelled or assumed.
 
 import { useEffect, useMemo, useState } from "react";
+import MapInWords, { PageSkipLinks } from "@/components/next/MapInWords";
+import { foodWords } from "@/lib/next/mapWords";
 import Link from "next/link";
 import {
   DECISION_KINDS,
@@ -293,6 +295,7 @@ export default function FoodExplorer({ place }: { place?: string } = {}) {
 
   return (
     <main className="min-h-screen bg-[#0b0f17] text-white">
+      <PageSkipLinks />
       <header className="border-b border-white/10 px-4 py-3">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-2">
           <WorldSwitcher current={place ?? "Food supply"} />
@@ -329,6 +332,20 @@ export default function FoodExplorer({ place }: { place?: string } = {}) {
           </div>
 
           <div className="relative rounded-[6px] border border-white/10 bg-white/[0.02] p-2">
+            <MapInWords
+              className="px-1 pb-2"
+              title="Map description: food by district"
+              words={foodWords({
+                districts: districts?.length ?? 0,
+                colourBy: tab === "past" ? `${year}: ${pastShow === "actual" ? "what happened" : pastShow === "pred" ? "what was forecast" : "how far the forecast missed"}` : mapMode === "yield" ? "harvest change" : "share of people cutting meals",
+                scenario: SCENARIO_LABEL[scenario],
+                totalCutting: national?.total ?? null,
+                top: (national?.top ?? []).slice(0, 10).map((r) => ({ lgd: r.d.lgd, name: r.d.name, state: r.d.state, cutting: r.cutting ?? 0 })),
+                selectedLgd: lgd,
+                selectedName: district ? `${district.name}, ${district.state}` : null,
+              })}
+              onSelect={(id) => setLgd(Number(id))}
+            />
             <div className="flex flex-wrap items-center gap-1.5 px-1 pb-1 text-[11px]">
               {tab === "past" ? (
                 <>
@@ -661,10 +678,6 @@ export default function FoodExplorer({ place }: { place?: string } = {}) {
               </section>
               <LeadTimeTable />
               <BenchmarkNote />
-              <section className="rounded-[6px] border border-amber-400/25 bg-amber-400/[0.04] p-3">
-                <h2 className="text-[12.5px] font-semibold">What it cannot do</h2>
-                <ul className="mt-1 list-disc space-y-1 pl-5 text-[11.5px] leading-snug text-white/75">{card.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul>
-              </section>
               <section className="rounded-[6px] border border-white/10 bg-white/[0.02] p-3">
                 <h2 className="text-[12.5px] font-semibold">Where the data comes from</h2>
                 <table className="mt-1 w-full text-[11.5px]">

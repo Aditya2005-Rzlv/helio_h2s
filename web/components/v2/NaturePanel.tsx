@@ -269,11 +269,6 @@ export function AreaNature({ areaId, areaName, showLayer, onToggleLayer }: { are
               <span className="text-white/60 capitalize">{k.replace("_", " ")}:</span> {v}
             </li>
           ))}
-          {CAVEATS.map((c) => (
-            <li key={c} className="text-white/40">
-              — {c}
-            </li>
-          ))}
         </ul>
       </details>
     </div>

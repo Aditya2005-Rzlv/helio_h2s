@@ -1,0 +1,300 @@
+{
+  "name": "HELIOS fast scenario model",
+  "purpose": "Orders candidate changes before the engine is run. The engine still gives every final figure.",
+  "trainedAt": "2026-12-01T14:45:34Z",
+  "label": "Every figure below is measured: computed by train.py on engine runs the models were not trained on.",
+  "scope": {
+    "districtId": "jurong_east",
+    "startYear": 2026,
+    "endYear": 2036,
+    "pathway": "target_achieved",
+    "evDisplacement": "base",
+    "note": "One area, one policy pathway, one EV setting, preset shocks at their default years, none to two at a time. Outside this the model is untested."
+  },
+  "data": {
+    "source": "web/scripts/gen-surrogate-runs.ts (the engine called directly)",
+    "generatedAt": "2026-12-01T14:44:27.264Z",
+    "seed": 20261129,
+    "sampledPlans": 4000,
+    "trainingPlans": 3200,
+    "heldOutPlans": 800,
+    "searchSets": 30,
+    "searchSetRuns": 326,
+    "engineRuns": 4326,
+    "engineMsPerRun": 543.4,
+    "generationSeconds": 2360.9
+  },
+  "model": {
+    "type": "sklearn GradientBoostingRegressor, one per metric",
+    "trees": 500,
+    "maxDepth": 4,
+    "learningRate": 0.06,
+    "subsample": 0.8,
+    "features": 85,
+    "target": "change against the same years with no plan (index points cut, tonnes avoided)",
+    "fileBytes": 872250,
+    "trainSeconds": 63.5
+  },
+  "heldOut": {
+    "label": "measured",
+    "plans": 800,
+    "top5Of50": "2,000 draws of 50 held-out plans; chance is 0.10",
+    "metrics": {
+      "heat": {
+        "unit": "index points",
+        "r2": 0.9906,
+        "mae": 24.871,
+        "p90AbsError": 59.88,
+        "rankCorrelation": 0.9965,
+        "top5Of50HitRate": 0.9995,
+        "targetMean": 465.69,
+        "targetStd": 485.59
+      },
+      "heat_decade": {
+        "unit": "index points",
+        "r2": 0.9933,
+        "mae": 171.334,
+        "p90AbsError": 354.203,
+        "rankCorrelation": 0.9962,
+        "top5Of50HitRate": 1.0,
+        "targetMean": 3338.28,
+        "targetStd": 3702.5
+      },
+      "co2": {
+        "unit": "tonnes",
+        "r2": 0.9785,
+        "mae": 62.987,
+        "p90AbsError": 149.4,
+        "rankCorrelation": 0.9866,
+        "top5Of50HitRate": 0.9985,
+        "targetMean": 844.06,
+        "targetStd": 662.94
+      }
+    }
+  },
+  "heldOutByNewRoad": {
+    "label": "measured",
+    "what": "The same held-out plans, split by whether the plan holds a new road. A new road changes none of the three figures in the engine (its construction carbon is counted in net CO2, which this model does not predict), so the model has to learn to ignore it.",
+    "trainingPlansWithNewRoad": 359,
+    "withNewRoad": {
+      "heat": {
+        "plans": 79,
+        "r2": 0.972,
+        "mae": 39.007,
+        "p90AbsError": 102.08,
+        "bias": 0.072,
+        "rankCorrelation": 0.9873
+      },
+      "heat_decade": {
+        "plans": 79,
+        "r2": 0.9803,
+        "mae": 250.072,
+        "p90AbsError": 635.04,
+        "bias": 25.291,
+        "rankCorrelation": 0.9895
+      },
+      "co2": {
+        "plans": 79,
+        "r2": 0.9728,
+        "mae": 75.542,
+        "p90AbsError": 185.829,
+        "bias": 11.506,
+        "rankCorrelation": 0.9817
+      }
+    },
+    "withoutNewRoad": {
+      "heat": {
+        "plans": 721,
+        "r2": 0.992,
+        "mae": 23.323,
+        "p90AbsError": 54.083,
+        "bias": -0.244,
+        "rankCorrelation": 0.997
+      },
+      "heat_decade": {
+        "plans": 721,
+        "r2": 0.9941,
+        "mae": 162.706,
+        "p90AbsError": 330.682,
+        "bias": 10.722,
+        "rankCorrelation": 0.9966
+      },
+      "co2": {
+        "plans": 721,
+        "r2": 0.9789,
+        "mae": 61.612,
+        "p90AbsError": 147.347,
+        "bias": 2.196,
+        "rankCorrelation": 0.9869
+      }
+    }
+  },
+  "searchSets": {
+    "label": "measured",
+    "what": "A starting plan plus each usable candidate in turn, never trained on. The model ranks the candidates by modelled gain; the engine's gains are the truth. Per-dollar rows rank by gain over cost, as the search does.",
+    "metrics": {
+      "heat": {
+        "sets": 30,
+        "candidatesPerSet": 9.9,
+        "top1HitRate": 0.9333,
+        "top3HitRate": 1.0,
+        "top1HitRatePerDollar": 0.9333,
+        "top3HitRatePerDollar": 1.0,
+        "meanRankCorrelation": 0.9871,
+        "meanShortfallOfTopPickPct": 0.12
+      },
+      "heat_decade": {
+        "sets": 30,
+        "candidatesPerSet": 9.9,
+        "top1HitRate": 0.9667,
+        "top3HitRate": 1.0,
+        "top1HitRatePerDollar": 0.9667,
+        "top3HitRatePerDollar": 1.0,
+        "meanRankCorrelation": 0.9829,
+        "meanShortfallOfTopPickPct": 0.37
+      },
+      "co2": {
+        "sets": 30,
+        "candidatesPerSet": 9.9,
+        "top1HitRate": 0.7333,
+        "top3HitRate": 0.9,
+        "top1HitRatePerDollar": 1.0,
+        "top3HitRatePerDollar": 1.0,
+        "meanRankCorrelation": 0.8934,
+        "meanShortfallOfTopPickPct": 3.22
+      }
+    }
+  },
+  "sizeCapCost": {
+    "label": "measured",
+    "what": "Held-out fit of the shipped model against a larger one (900 trees, depth 6) that is not shipped.",
+    "metrics": {
+      "heat": {
+        "shippedR2": 0.9906,
+        "largerR2": 0.9915,
+        "shippedMae": 24.871,
+        "largerMae": 22.519
+      },
+      "heat_decade": {
+        "shippedR2": 0.9933,
+        "largerR2": 0.9935,
+        "shippedMae": 171.334,
+        "largerMae": 157.815
+      },
+      "co2": {
+        "shippedR2": 0.9785,
+        "largerR2": 0.977,
+        "shippedMae": 62.987,
+        "largerMae": 60.035
+      }
+    }
+  },
+  "permutationImportance": {
+    "label": "measured",
+    "what": "Drop in held-out R2 when one feature is shuffled (10 repeats). Top features per metric.",
+    "metrics": {
+      "heat": [
+        {
+          "feature": "shade_cap_fin",
+          "r2Drop": 1.386
+        },
+        {
+          "feature": "shade_h_fin",
+          "r2Drop": 0.0709
+        },
+        {
+          "feature": "rain_h_fin",
+          "r2Drop": 0.0073
+        },
+        {
+          "feature": "shade_h_dec",
+          "r2Drop": 0.0044
+        },
+        {
+          "feature": "length_m",
+          "r2Drop": 0.0029
+        },
+        {
+          "feature": "shade_cap_dec",
+          "r2Drop": 0.0018
+        },
+        {
+          "feature": "walk_h_fin",
+          "r2Drop": 0.0015
+        },
+        {
+          "feature": "n_road_to_green",
+          "r2Drop": 0.0014
+        }
+      ],
+      "heat_decade": [
+        {
+          "feature": "shade_cap_dec",
+          "r2Drop": 0.7955
+        },
+        {
+          "feature": "shade_h_dec",
+          "r2Drop": 0.2827
+        },
+        {
+          "feature": "shade_cap_fin",
+          "r2Drop": 0.0466
+        },
+        {
+          "feature": "shade_h_fin",
+          "r2Drop": 0.0134
+        },
+        {
+          "feature": "reach_x_pandemic",
+          "r2Drop": 0.0029
+        },
+        {
+          "feature": "walk_c_dec",
+          "r2Drop": 0.0023
+        },
+        {
+          "feature": "shade_x_heatwave",
+          "r2Drop": 0.0022
+        },
+        {
+          "feature": "cyc_c_dec",
+          "r2Drop": 0.002
+        }
+      ],
+      "co2": [
+        {
+          "feature": "ev_kw_dec",
+          "r2Drop": 0.377
+        },
+        {
+          "feature": "solar_mwh_dec",
+          "r2Drop": 0.3428
+        },
+        {
+          "feature": "ev_solar_pair",
+          "r2Drop": 0.063
+        },
+        {
+          "feature": "shelter_gain_dec",
+          "r2Drop": 0.0383
+        },
+        {
+          "feature": "n_changes",
+          "r2Drop": 0.0374
+        },
+        {
+          "feature": "shade_cap_dec",
+          "r2Drop": 0.0241
+        },
+        {
+          "feature": "shade_cap_fin",
+          "r2Drop": 0.0147
+        },
+        {
+          "feature": "rain_c_dec",
+          "r2Drop": 0.0118
+        }
+      ]
+    }
+  }
+}

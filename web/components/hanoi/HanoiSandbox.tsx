@@ -1,6 +1,6 @@
 "use client";
 
-// HELIO Hanoi — Click-to-Deploy EV Charging & Grid Decarbonization sandbox.
+// HELIOS Hanoi — Click-to-Deploy EV Charging & Grid Decarbonization sandbox.
 //
 // The planner's decision: which candidate sites to fund with a fixed budget.
 // Click a pin to deploy → budget deducts, CO₂ counter updates, emission
@@ -10,6 +10,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState, useMemo, useCallback } from "react";
+import MapInWords, { PageSkipLinks } from "@/components/next/MapInWords";
+import { chargingWords } from "@/lib/next/mapWords";
 import { AnimatePresence, motion } from "framer-motion";
 import { Zap, Sparkles, RotateCcw, AlertTriangle } from "lucide-react";
 import EmissionChart from "@/components/hanoi/EmissionChart";
@@ -131,8 +133,8 @@ export default function HanoiPage() {
   const hanoiDemo: DemoStep[] = [
     {
       title: "Stop 3 of 4 · Hanoi: where should the chargers go?",
-      criteria: [{ id: "impact", proof: "A <b>real policy deadline</b>: Hanoi's July 2026 petrol-motorbike ban inside Ring Road 1, turned into a budgeted charger plan on a coal-heavy grid." }],
-      body: "From July 2026, petrol motorbikes are banned inside Ring Road 1: over 450,000 bikes go electric on a coal-heavy grid. Each pin is a candidate charging site, scored for coverage gap, nearest existing charger and demand. Click a pin to deploy it, or let HELIOS choose.",
+      criteria: [{ id: "impact", proof: "A <b>real policy</b>: Hanoi's low-emission zones, piloted from July 2026 on the way to petrol-free streets inside Ring Road 1, turned into a budgeted charger plan on a coal-heavy grid." }],
+      body: "Since July 2026 Hanoi has been piloting low-emission zones in the Hoan Kiem core, with free buses inside Ring Road 1 until June 2027, as the first phase of taking petrol motorbikes off the streets inside Ring Road 1. More than 450,000 bikes there have to go electric, on a coal-heavy grid. Each pin is a candidate charging site, scored for coverage gap, nearest existing charger and demand. Click a pin to deploy it, or let HELIOS choose.",
     },
     {
       element: '[data-tour="hanoi-budget"]',
@@ -171,6 +173,14 @@ export default function HanoiPage() {
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-bg text-white grain">
       <h1 className="sr-only">Hanoi electric vehicle charging</h1>
+      <PageSkipLinks />
+      <MapInWords
+        className="absolute bottom-16 left-5 z-30"
+        light
+        title="Map description: charging sites in Hanoi"
+        words={chargingWords({ existing: existingChargers.length, candidates: candidates.map((c) => ({ id: c.id, name: c.name, district: c.district, capexUsd: c.capex_usd, dailyEvs: c.daily_evs })), chosenIds: deployedIds, selectedId: selectedSiteId, remainingBudgetUsd: remainingBudget })}
+        onSelect={setSelectedSiteId}
+      />
       <div role="img" aria-label={`Map of Hanoi. ${existingChargers.length} existing charging sites, ${candidates.length} candidate sites, ${deployedIds.size} chosen.`} className="contents">
       <HanoiMap
         existingChargers={existingChargers}
@@ -234,9 +244,9 @@ export default function HanoiPage() {
         <div className="glass rounded-2xl px-4 py-3 flex items-start gap-3">
           <AlertTriangle size={15} className="text-amber-400 mt-0.5 shrink-0" />
           <div>
-            <div className="text-[11px] font-medium text-amber-300">ICE Ban — July 1, 2026</div>
+            <div className="text-[11px] font-medium text-amber-300">Low-emission zones — piloted from July 2026</div>
             <div className="text-[10px] text-white/50 mt-0.5 leading-snug">
-              450,000+ motorbikes go electric inside Ring Road 1 (Directive 20/CT-TTg).
+              The first phase of Directive 20/CT-TTg: 450,000+ motorbikes inside Ring Road 1 are to go electric.
               Without managed charging, evening coal peaks reach 762 gCO&#8322;/kWh.
             </div>
           </div>
@@ -272,7 +282,7 @@ export default function HanoiPage() {
               onClick={autoOptimize}
               className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-400/15 text-emerald-300 text-[11px] font-medium hover:bg-emerald-400/25 transition-colors border border-emerald-400/20"
             >
-              <Sparkles size={12} /> HELIO Recommends
+              <Sparkles size={12} /> HELIOS Recommends
             </button>
             <button
               onClick={clearAll}
@@ -381,7 +391,7 @@ export default function HanoiPage() {
         <div className="glass rounded-xl px-3 py-2.5 text-[10px] flex flex-col gap-1.5">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500/60 border border-red-400/60 inline-block" />
-            <span className="text-white/60">Ring Road 1 — ICE ban zone</span>
+            <span className="text-white/60">Ring Road 1 — planned petrol-free zone</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#a0a0aa] inline-block" />

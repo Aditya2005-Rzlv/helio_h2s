@@ -6,7 +6,7 @@ import { REPLAY_YEARS, packArchive, replayPeriod, type PackedArchive } from "@/l
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Warning rule design (HELIOS, behind the warningTriggers switch on the client).
+// Warning rule design (HELIOS Next, behind the warningTriggers switch on the client).
 //   GET ?city=<slug>&sample=<id>    daily record for one forecast sample point of the early-warning grid
 //   GET ?city=<slug>&cell=<id>      the same, for the sample point that cell belongs to
 // Data: Open-Meteo Historical Weather API (reanalysis), the same archive the early-warning history

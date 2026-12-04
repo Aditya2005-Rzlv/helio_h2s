@@ -1,4 +1,4 @@
-// GET /api/compass/evidence — the validation & provenance bundle behind every HELIO number.
+// GET /api/compass/evidence — the validation & provenance bundle behind every HELIOS number.
 // Reads the engine's calibrated outputs from disk (no live service is called to answer).
 
 import { NextResponse } from "next/server";

@@ -1,5 +1,5 @@
 {
-  "_note": "B2G intervention finance for HELIO Flow. Costs stored in USD; UI converts to local currency. Every value labelled per COMPASS_DATA_LEDGER. Numbers are defensible ballparks from official Singapore programmes — realistic, not audited estimates.",
+  "_note": "B2G intervention finance for HELIOS Flow. Costs stored in USD; UI converts to local currency. Every value labelled per COMPASS_DATA_LEDGER. Numbers are defensible ballparks from official Singapore programmes — realistic, not audited estimates.",
   "discount_rate_social": { "value": 0.04, "label": "literature-derived", "source": "Public-sector social discount rate; UK Green Book 3.5%, ADB 6-9% Asia infra — 4% mid, shown in UI" },
   "horizon_years": 10,
   "district_budget_usd": { "value": 1500000, "label": "speculative", "source": "Demo framing: ~S$2M district low-carbon infrastructure envelope" },

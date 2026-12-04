@@ -3,6 +3,7 @@ import { geminiFetch, geminiConfigured } from "@/lib/gemini";
 import { CHALLENGE_FEATURE, challengeFacts, challengePrompt, checkObjections, parseChallengeRequest } from "@/lib/next/challenger";
 import { guardFromCheck, guardReasonForError, guardWithRecorded, guardWithoutModel, type GuardReason } from "@/lib/next/guard";
 import { recordedFrom } from "@/lib/replay";
+import { savedRoute } from "@/lib/savedRoute";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -20,7 +21,7 @@ const strip = (s: string) => s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\
  * reports the number check; `guard.recorded` is set when the answer was a recorded response
  * (lib/replay.ts). When the model gives nothing usable, `objections` is empty and `note` says why.
  */
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const request = parseChallengeRequest(body);
   if (!request) return NextResponse.json({ error: "a plan with at least one change and its result figures are required" }, { status: 400 });
@@ -58,3 +59,5 @@ export async function POST(req: NextRequest) {
     return none(reason === "timeout" ? "The language model did not answer in time, so only the fixed checks are shown." : reason === "format" ? "The language model's answer could not be read, so only the fixed checks are shown." : "The language model could not be reached, so only the fixed checks are shown.", reason);
   }
 }
+
+export const POST = savedRoute("next.challenge", handlePOST, undefined, (body) => Array.isArray(body.objections) && body.objections.length > 0);

@@ -1,4 +1,4 @@
-// HELIOS — the decision passport: one change followed from idea to payment.
+// HELIOS Next — the decision passport: one change followed from idea to payment.
 //
 // Each stage is decided by code from state the app already holds. Nothing here stores anything;
 // a stage is done only when the feature behind it has actually produced its result.
@@ -25,6 +25,8 @@ export interface PassportInput {
   supplier?: { needed: boolean; listed: number; /** Of those listed, how many the directory records with take-back, second-life reuse or recycled content. */ circular?: number; record: { vendor: string; decision: "proceed" | "proceed with conditions" | "do not proceed" } | null } | null;
   /** An application for this change: drafted by the agent, or sent by the planner. */
   application: "none" | "drafted" | "sent";
+  /** False when no tender or funding form applies to this kind of change; the stage is then left out. */
+  applyNeeded?: boolean;
   /** Latest photo-check reading for this change. */
   check: { verdict: "built" | "partly_built" | "not_visible" | "cannot_judge" } | null;
   /** State of a paid site check on this change. */
@@ -45,7 +47,7 @@ export function passport(i: PassportInput): Stage[] {
   const v = i.votes, total = v ? v.support + v.oppose : 0;
   const sup = i.supplier ?? null;
   const stage = (id: StageId, label: string, done: boolean, active: boolean, detail: string): Stage => ({ id, label, done: has && done, active: has && !done && active, detail: has ? detail : "Add a change to the plan first." });
-  return [
+  const all = [
     stage("said", "Said", true, false, i.change?.createdBy === "optimizer" ? "Proposed by the plan search and added to the plan." : "Added to the plan."),
     stage("seen", "Seen", i.inScene, false, i.inScene ? "Drawn in the 3D city." : "Not drawn yet."),
     stage("tested", "Tested", i.simulated, false, i.simulated ? "Simulated year by year with the rest of the plan." : "Waiting for a simulation."),
@@ -74,6 +76,7 @@ export function passport(i: PassportInput): Stage[] {
     ),
     stage("paid", "Paid", i.pay === "paid", i.pay === "open" || i.pay === "review" || i.pay === "payout", i.pay === "paid" ? "PayPal confirms the checker was paid." : i.pay === "payout" ? "Fee charged. The payout is not confirmed yet." : i.pay === "open" || i.pay === "review" ? "Fee held. Released only after the photo passes and you approve." : "No payment."),
   ];
+  return i.applyNeeded === false ? all.filter((x) => x.id !== "applied") : all;
 }
 
 /** How far along the change is: the count of finished stages. */
@@ -88,12 +91,12 @@ export const STAGE_ACTION: Record<StageId, string> = {
   asked: "Share with residents",
   sourced: "Screen a supplier",
   applied: "Draft the funding application",
-  verified: "Check it was built",
-  paid: "Order a paid site check",
+  verified: "Order a site check",
+  paid: "See the payment",
 };
 
 /** Stages the app finishes on its own once a change is in the plan; the rest need a person. */
 export const AUTOMATIC: readonly StageId[] = ["said", "seen", "tested", "cleared"];
 
-/** The first stage that is not finished, or null when all nine are. */
+/** The first stage that is not finished, or null when all are. */
 export const nextStage = (s: Stage[]): Stage | null => s.find((x) => !x.done) ?? null;

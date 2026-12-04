@@ -13,7 +13,7 @@ const PAY_KEYS = "helios-pay-keys";
 interface PayState { pay: PassportInput["pay"]; check: PassportInput["check"] }
 
 /** Latest paid site check this browser ordered for the change. */
-function usePayState(changeId: string | null): PayState {
+export function usePayState(changeId: string | null): PayState {
   const [state, setState] = useState<PayState>({ pay: "none", check: null });
   useEffect(() => {
     if (!changeId) return setState({ pay: "none", check: null });
@@ -47,16 +47,19 @@ export interface DecisionPassportProps {
   simulated: boolean;
   votes: { support: number; oppose: number } | null;
   application?: PassportInput["application"];
+  applyNeeded?: boolean;
+  /** Leave out the row of stage chips; the panel that holds this already shows the steps. */
+  compact?: boolean;
   screen?: PassportInput["screen"];
   supplier?: PassportInput["supplier"];
   onOpen?: (stage: StageId) => void;
   className?: string;
 }
 
-export default function DecisionPassport({ change, inScene, simulated, votes, application = "none", screen = null, supplier = null, onOpen, className = "" }: DecisionPassportProps) {
+export default function DecisionPassport({ change, inScene, simulated, votes, application = "none", applyNeeded, compact = false, screen = null, supplier = null, onOpen, className = "" }: DecisionPassportProps) {
   const { pay, check } = usePayState(change?.id ?? null);
   const stages = useMemo(
-    () => passport({ change: change ? { id: change.id, label: change.label, createdBy: change.metadata?.createdBy } : null, inScene, simulated, votes, application, check, pay, screen, supplier }),
+    () => passport({ change: change ? { id: change.id, label: change.label, createdBy: change.metadata?.createdBy } : null, inScene, simulated, votes, application, applyNeeded, check, pay, screen, supplier }),
     [change, inScene, simulated, votes, application, check, pay, screen, supplier],
   );
   const [open, setOpen] = useState<StageId | null>(null);
@@ -71,7 +74,7 @@ export default function DecisionPassport({ change, inScene, simulated, votes, ap
           <div className="uppercase tracking-wide">Where this change stands</div>
           <div className="truncate text-white/85" title={change?.label}>{change ? change.label : "No change yet"} · {stagesDone(stages)} of {stages.length}</div>
         </div>
-        <ol className="flex flex-wrap items-center gap-1">
+        {!compact && <ol className="flex flex-wrap items-center gap-1">
           {stages.map((s) => (
             <li key={s.id} className="flex items-center gap-1">
               <button
@@ -89,7 +92,7 @@ export default function DecisionPassport({ change, inScene, simulated, votes, ap
               </button>
             </li>
           ))}
-        </ol>
+        </ol>}
       </div>
       {shown && <div className="mt-1 text-[10.5px] leading-snug text-white/65">{shown.label}: {shown.detail}</div>}
       {change && (
@@ -99,13 +102,13 @@ export default function DecisionPassport({ change, inScene, simulated, votes, ap
               <button type="button" onClick={() => onOpen?.(next.id)} className="inline-flex items-center gap-1 rounded-[4px] border border-signal-300/60 bg-signal-300/10 px-2 py-1 text-[11px] text-signal-300 hover:bg-signal-300/20">
                 Next: {STAGE_ACTION[next.id]} <ArrowRight size={11} aria-hidden />
               </button>
-              <span className="min-w-0 flex-1 text-[10.5px] leading-snug text-white/60">{next.detail}</span>
+              <span className="order-last basis-full text-[11px] leading-snug text-white/60">{next.detail}</span>
             </>
           ) : (
-            <span className="flex-1 text-[11px] text-emerald-200">All nine steps are done for this change.</span>
+            <span className="flex-1 text-[11px] text-emerald-200">All steps are done for this change.</span>
           )}
-          <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="inline-flex items-center gap-0.5 text-[10.5px] text-white/55 hover:text-white">
-            {all ? "Hide the steps" : "All nine steps"} <ChevronDown size={11} aria-hidden className={all ? "rotate-180" : ""} />
+          <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="ml-auto inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[10.5px] text-white/55 hover:text-white">
+            {all ? "Hide the steps" : `All ${stages.length} steps`} <ChevronDown size={11} aria-hidden className={all ? "rotate-180" : ""} />
           </button>
         </div>
       )}

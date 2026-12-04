@@ -1,5 +1,5 @@
 "use client";
-// HELIOS — warning rule design for heat and heavy rain (behind the warningTriggers switch).
+// HELIOS Next — warning rule design for heat and heavy rain (behind the warningTriggers switch).
 // The officer writes a warning rule for one part of a city and sees how it would have done over the
 // past daily record: warnings issued, events caught and missed, false alarms, lead time, and how those
 // move as the warning threshold moves. The record is a reanalysis, not station data, and events are

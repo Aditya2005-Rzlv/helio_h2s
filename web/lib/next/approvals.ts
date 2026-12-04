@@ -9,6 +9,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { randomBytes } from "crypto";
+import { recordStore } from "@/lib/next/pay/store";
 
 export const DECISIONS = ["applied", "declined"] as const;
 export type Decision = (typeof DECISIONS)[number];
@@ -73,10 +74,24 @@ const dir = (override?: string) => override || process.env.APPROVALS_DATA_DIR ||
 // File names start with the time so a directory listing is already in order.
 const NAME = /^(\d{13})-[a-f0-9]{12}\.json$/;
 
+// With Firestore configured every instance of the service shares the record
+// (lib/next/pay/store.ts). A folder passed in `opts.dir` always uses files.
+interface StoredApproval {
+  id: string;
+  createdAt: string;
+  record: ApprovalRecord;
+}
+const shared = recordStore<StoredApproval>("approvals", () => dir());
+const useShared = (d?: string) => !d && shared.kind() === "firestore";
+
 export async function saveApproval(value: Omit<ApprovalRecord, "id" | "at">, opts: ApprovalStoreOptions = {}): Promise<ApprovalRecord> {
   const now = opts.now ?? Date.now();
   const id = `${String(now).padStart(13, "0")}-${randomBytes(6).toString("hex")}`;
   const record: ApprovalRecord = { id, at: new Date(now).toISOString(), ...value };
+  if (useShared(opts.dir)) {
+    await shared.save({ id, createdAt: record.at, record });
+    return record;
+  }
   await fs.mkdir(dir(opts.dir), { recursive: true });
   const target = path.join(dir(opts.dir), `${id}.json`);
   const tmp = `${target}.${randomBytes(4).toString("hex")}.tmp`;
@@ -88,6 +103,10 @@ export async function saveApproval(value: Omit<ApprovalRecord, "id" | "at">, opt
 /** The most recent decisions, newest first. Records older than the keep period are removed as they are met. */
 export async function listApprovals(opts: ApprovalStoreOptions & { limit?: number } = {}): Promise<ApprovalRecord[]> {
   const now = opts.now ?? Date.now();
+  if (useShared(opts.dir)) {
+    const from = new Date(now - APPROVAL_LIMITS.keepDays * 86_400_000).toISOString();
+    return (await shared.since(from, Math.min(opts.limit ?? APPROVAL_LIMITS.listed, APPROVAL_LIMITS.listed))).map((r) => r.record);
+  }
   let names: string[];
   try {
     names = await fs.readdir(dir(opts.dir));

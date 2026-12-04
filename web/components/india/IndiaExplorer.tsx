@@ -79,7 +79,7 @@ export default function IndiaExplorer() {
       <header className="relative z-10 flex items-center justify-between gap-4 px-5 py-5 sm:px-8 border-b border-white/10">
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Back to Mission Control" className="glass rounded-xl p-3 text-white/70 hover:text-solar-200"><ArrowLeft size={18} /></Link>
-          <div><Link href="/" className="font-display text-lg text-solar-gradient flex items-center gap-2"><Globe2 size={19} className="text-solar-400" /> HELIO</Link><p className="mt-0.5 text-[11px] text-white/45">Mission Control / India</p></div>
+          <div><Link href="/" className="font-display text-lg text-solar-gradient flex items-center gap-2"><Globe2 size={19} className="text-solar-400" /> HELIOS</Link><p className="mt-0.5 text-[11px] text-white/45">Mission Control / India</p></div>
         </div>
         <span className="rounded-full border border-solar-400/25 bg-solar-400/10 px-3 py-1.5 text-[11px] text-solar-200">🇮🇳 India · 8 cities</span>
       </header>
@@ -97,7 +97,7 @@ export default function IndiaExplorer() {
             <div className="flex items-center gap-2 text-solar-200"><MapPin size={15} /><span className="font-display">{city.name}</span></div>
             <p className="mt-1 text-xs text-white/50">{city.region}</p>
             <Link href={`/india/${city.slug}/sandbox`} className="mt-3 inline-flex items-center gap-2 text-xs text-solar-200 hover:text-white">Open urban sandbox <ArrowRight size={14} /></Link>
-            <Link href="/india/food" className="mt-2 flex items-center gap-2 text-xs text-emerald-200 hover:text-white">Food: test decisions for every district <ArrowRight size={14} /></Link>
+            <Link href="/india?layer=food" className="mt-2 flex items-center gap-2 text-xs text-emerald-200 hover:text-white">Food: test decisions for every district <ArrowRight size={14} /></Link>
           </div>
         </section>
         <aside className="relative z-10 border-t lg:border-t-0 lg:border-l border-white/10 bg-bg/95 px-5 py-6 sm:px-7 lg:overflow-y-auto" aria-label="India cities">

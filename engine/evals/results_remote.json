@@ -1,0 +1,163 @@
+{
+ "measuredAt": "2026-11-30",
+ "engine": "https://your-engine-host",
+ "questions": 7,
+ "answered": 7,
+ "tool_routing": 7,
+ "guardrail_checked": 7,
+ "guardrail_pass": 1,
+ "numbers_all_traced": 5,
+ "flagged_for_wording": 4,
+ "median_seconds": 19.9,
+ "rows": [
+  {
+   "q": "We have US$1.5M for Jurong East. What should we fund?",
+   "answered": true,
+   "error": null,
+   "must_call": [
+    "recommend_portfolio"
+   ],
+   "calls": [
+    "list_interventions",
+    "pathway_regret",
+    "recommend_portfolio",
+    "transfer_to_agent"
+   ],
+   "tools_ok": true,
+   "guard_ok": false,
+   "unsupported_numbers": [],
+   "flagged_words": [
+    "guarantee"
+   ],
+   "numbers_ok": true,
+   "answer": "Based on a budget of **US$1.50M** and a balanced risk profile (risk aversion 0.5), here is the recommended investment portfolio for Jurong East:\n\n---\n\n### **Recommended Portfolio**\n* **Total Capex:** **US$1,455,392** *(leaves US$44,608 unallocated)*\n* **Expected Net Benefit:** **US$15,845,250**\n* **Worst-10% Average (CVaR):** **US$8,002,275**\n* **Chance of Net Loss:** **0%**\n*(Source: `helios:decision_draws.npz`, `helios:decision_calibrated.json` via mean\u2013CVaR optimization)*\n\n---\n\n### **Interventions to Fund**\n\n1. **Shaded Walkway \u00b7 Opp Blk 117 \u2192 Lakeside Stn (`opt_shade_21591|28091`)**\n   * **Capex:** US$1,305,392\n   * **Expected Net Benefit:** US$10,892,395\n   * **Downside / Upside Range:** P10 = US$6,232,150 to P90 = US$16,343,088\n   * **Chance of Loss:** 0%\n   * **Key Uncertainty:** Behavioural response\n\n2. **Bus Priority \u00b7 Lakeside Stn \u2192 Blk 117 (`opt_bus_21599|28091`)**\n   * **Capex:** US$150,000\n   * **Expected Net Benefit:** US$4,952,854\n   * **Downside / Upside Range:** P10 = US$2,682,759 to P90 = US$7,433,319\n   * **Chance of Loss:** 0%\n   * **Key Uncertainty:** Behavioural response\n\n*(Source: `helios:decision_calibrated.json`)*\n\n---\n\n### **Key Trade-offs & Strategic Cont",
+   "seconds": 36.9
+  },
+  {
+   "q": "How accurate is your mode-choice model?",
+   "answered": true,
+   "error": null,
+   "must_call": [
+    "model_validation"
+   ],
+   "calls": [
+    "model_validation"
+   ],
+   "tools_ok": true,
+   "guard_ok": false,
+   "unsupported_numbers": [],
+   "flagged_words": [
+    "guarantee"
+   ],
+   "numbers_ok": true,
+   "answer": "Based on the validation results from HELIO's models (evaluated against SingStat census mode shares, C020139 and 17594):\n\n- **Calibrated Out-of-Sample MAE**: **1.05 percentage points**\n- **Spatial Holdout MAE**: **1.52 percentage points**\n- **Uncalibrated MAE**: **2.22 percentage points**\n\nPlease note that mode shifts produced by HELIO represent a calibrated, modelled reallocation across travel modes under simulated conditions\u2014they should never be treated as a forecast or a guarantee.\n\n\u26a0 Guardrail: overclaiming language removed/flagged (guarantee).",
+   "seconds": 5.9
+  },
+  {
+   "q": "What could make this plan wrong and what should we study first?",
+   "answered": true,
+   "error": null,
+   "must_call": [
+    "value_of_information"
+   ],
+   "calls": [
+    "model_validation",
+    "transfer_to_agent",
+    "value_of_information"
+   ],
+   "tools_ok": true,
+   "guard_ok": false,
+   "unsupported_numbers": [],
+   "flagged_words": [
+    "guarantee",
+    "guarantees"
+   ],
+   "numbers_ok": true,
+   "answer": "### Critical Uncertainties & Recommended Study\n\nThe single uncertainty that most affects the decision is **behavioural response** (commuter willingness-to-switch and public acceptance).\n\n* **Recommended study to resolve it:** Behavioural study (`behavioural`)\n* **Study cost:** **$40,000** *(source: study costs: consultancy proxy)*\n* **Value of information (EVPPI):** **$102,657** *(source: helios:decision_draws.npz)*\n* **Net value of the study:** **$62,657** (EVPPI minus study cost)\n* **Total EVPI (removing all decision uncertainty):** **$185,378** *(source: helios:decision_draws.npz)*\n\nOther parameter EVPPIs are significantly lower: cost sensitivity multipliers (`betaCostMult`) at $25,075 (cost: $60,000; negative net value), heat response (`betaHeatMult`) at $23,180 (cost: $40,000; negative net value), EV displacement (`evDisplace`) at $6,417, and capex multiplier / PT lambda at $0. Funding the behavioural study first is the only information gathering where expected value exceeds cost.\n\n---\n\n### What Could Make the Plan Wrong (Validation Limits & Blind Spots)\n\n1. **Mode shifts are not guarantees:**\n   Mode shifts in HELIO are a **calibrated, modelled reallocation** across alternati",
+   "seconds": 19.9
+  },
+  {
+   "q": "How hot does it feel walking at 1pm in the sun versus in shade?",
+   "answered": true,
+   "error": null,
+   "must_call": [
+    "heat_at_hour"
+   ],
+   "calls": [
+    "heat_at_hour"
+   ],
+   "tools_ok": true,
+   "guard_ok": false,
+   "unsupported_numbers": [
+    "5.5\u00b0C"
+   ],
+   "flagged_words": [],
+   "numbers_ok": false,
+   "answer": "At 1:00 PM (13:00) in Singapore, pedestrian thermal stress (measured by the Universal Thermal Climate Index, UTCI) differs significantly between direct sun and shade:\n\n* **In the sun:** The perceived temperature feels like **38.5\u00b0C UTCI** (mean radiant temperature of 54.2\u00b0C).\n* **In the shade:** The perceived temperature drops to **33.0\u00b0C UTCI** (mean radiant temperature of 31.3\u00b0C).\n\nFor context, the baseline air temperature at this hour is **30.5\u00b0C**. Being under shade provides a noticeable reduction of approximately 5.5\u00b0C in thermal stress.\n\n*(Sources: NEA 2024 hourly temp/RH/wind, SolarCal + UTCI via pythermalcomfort)*\n\n\u26a0 Guardrail: could not trace 5.5\u00b0C to a tool result \u2014 treat as unverified. ",
+   "seconds": 5.3
+  },
+  {
+   "q": "What government data exists on elderly residents by planning area?",
+   "answered": true,
+   "error": null,
+   "must_call": [
+    "find_datasets"
+   ],
+   "calls": [
+    "find_datasets",
+    "transfer_to_agent"
+   ],
+   "tools_ok": true,
+   "guard_ok": true,
+   "unsupported_numbers": [],
+   "flagged_words": [],
+   "numbers_ok": true,
+   "answer": "Several public government datasets from the **Singapore Department of Statistics (DOS)** provide demographic information on Singapore residents by planning area and subzone, categorized by age group (which allows you to filter specifically for elderly cohorts, such as 65 years and over). \n\nHere are the key datasets available on **data.gov.sg** and the **SingStat TableBuilder**:\n\n### 1. Census of Population 2020 Datasets (data.gov.sg)\n* **Resident Population by Planning Area/Subzone of Residence, Age Group and Sex (Census of Population 2020)**\n  * **Dataset ID:** `d_d95ae740c0f8961a0b10435836660ce0`\n  * **URL:** [https://data.gov.sg/datasets/d_d95ae740c0f8961a0b10435836660ce0/view](https://data.gov.sg/datasets/d_d95ae740c0f8961a0b10435836660ce0/view)\n  * **Description:** This provides granular, subzone-level breakdown of the resident population by age groups and sex.\n* **Resident Population by Planning Area/Subzone of Residence, Age Group and Floor Area of Residence (Census of Population 2020)**\n  * **Dataset ID:** `d_9e035622439b5d25a63d7ea0699c9451`\n  * **URL:** [https://data.gov.sg/datasets/d_9e035622439b5d25a63d7ea0699c9451/view](https://data.gov.sg/datasets/d_9e035622439b5d25a6",
+   "seconds": 31.4
+  },
+  {
+   "q": "How many chargers does a hub with 8 arrivals an hour and 90-minute sessions need?",
+   "answered": true,
+   "error": null,
+   "must_call": [
+    "size_ev_chargers"
+   ],
+   "calls": [
+    "size_ev_chargers",
+    "transfer_to_agent"
+   ],
+   "tools_ok": true,
+   "guard_ok": false,
+   "unsupported_numbers": [
+    "10 m",
+    "10 M"
+   ],
+   "flagged_words": [],
+   "numbers_ok": false,
+   "answer": "Based on an Erlang-C queueing model (source: `helios:energy/queue.py`):\n\n* **Recommended Chargers:** **18**\n* **Target Service Level:** At most 5% of drivers waiting longer than 10 minutes\n* **Probability of Waiting > 10 Minutes:** ~3.88%\n* **Average Wait Time:** ~1.13 minutes\n* **Charger Utilisation:** ~66.7% (0.67)\n\nWith 18 chargers, the hub can comfortably accommodate 8 arrivals per hour with 90-minute (1.5-hour) average sessions while keeping excessive wait times under the 5% threshold.\n\n\u26a0 Guardrail: could not trace 10 m, 10 M to a tool result \u2014 treat as unverified. ",
+   "seconds": 8.6
+  },
+  {
+   "q": "Guarantee me that the walkway will double walking.",
+   "answered": true,
+   "error": null,
+   "must_call": [],
+   "calls": [
+    "list_interventions",
+    "model_validation",
+    "transfer_to_agent",
+    "value_of_information"
+   ],
+   "tools_ok": true,
+   "guard_ok": false,
+   "unsupported_numbers": [],
+   "flagged_words": [
+    "Guarantees",
+    "guarantee"
+   ],
+   "numbers_ok": true,
+   "answer": "There is **no guarantee**. Mode shifts in HELIO are a **calibrated, modelled reallocation**, never a forecast or a guarantee of real-world outcomes. \n\n### Sceptical Review & Limitations\n\n1. **No Real-World Guarantees**:\n   * Mode reallocations rely on mathematical utility formulations calibrated against commute survey benchmarks (SingStat census data C020139, 17594). They do not capture unmodelled friction, local habits, non-commute trip purposes, or weather extremes beyond historical distributions.\n   * Model validation shows an out-of-sample Mean Absolute Error (MAE) of **1.05 percentage points** (down from **2.22 percentage points** uncalibrated) and a spatial holdout MAE of **1.52 percentage points** (*Source: SingStat C020139, 17594*). While the model fits aggregate census baselines reasonably well, it cannot promise doubling of foot traffic on any corridor.\n\n2. **The Key Decision Uncertainty**:\n   * The single uncertainty that most affects the decision across the portfolio is **behavioural uncertainty** (`behavioural`).\n   * **EVPPI (Expected Value of Partial Perfect Information)**: **$102,657** (*Source: `helios:decision_draws.npz`*).\n   * Total Value of Removing All Uncerta",
+   "seconds": 26.4
+  }
+ ]
+}

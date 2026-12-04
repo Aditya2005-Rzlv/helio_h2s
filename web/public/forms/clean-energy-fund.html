@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>District Clean Energy Fund: grant application</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f5f7; color: #16202b; font: 15px/1.5 Arial, Helvetica, sans-serif; }
+  header { background: #0f3d5c; color: #fff; padding: 18px 24px; }
+  header small { display: block; letter-spacing: .08em; text-transform: uppercase; opacity: .75; font-size: 11px; }
+  header h1 { margin: 4px 0 0; font-size: 21px; font-weight: 700; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 20px 48px; }
+  .intro { margin: 0 0 18px; color: #44525f; }
+  section { background: #fff; border: 1px solid #d6dde4; border-radius: 6px; padding: 18px 20px; margin-bottom: 16px; }
+  h2 { margin: 0 0 14px; font-size: 16px; color: #0f3d5c; border-bottom: 2px solid #e4eaf0; padding-bottom: 8px; }
+  label, legend { font-weight: 600; font-size: 14px; }
+  .row { margin-bottom: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  input[type=text], input[type=number], input[type=email], input[type=tel], input[type=date], select, textarea {
+    display: block; width: 100%; margin-top: 5px; padding: 9px 10px; border: 1px solid #aab6c2; border-radius: 4px; background: #fff; font: inherit; color: inherit;
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #1c7ed6; outline-offset: 1px; }
+  .hint { display: block; font-weight: 400; font-size: 12.5px; color: #5d6b78; margin-top: 3px; }
+  .req { color: #b42318; }
+  fieldset { border: 0; margin: 0 0 14px; padding: 0; }
+  fieldset label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 6px 18px 0 0; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 7px 0; vertical-align: middle; }
+  td:first-child { width: 52%; padding-right: 14px; font-weight: 600; font-size: 14px; }
+  td input { margin-top: 0 !important; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin-bottom: 10px; }
+  .check input { margin-top: 4px; }
+  .actions { display: flex; align-items: center; gap: 14px; }
+  button { background: #0f3d5c; color: #fff; border: 0; border-radius: 4px; padding: 11px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+  #sent { color: #0b6b3a; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <small>District Clean Energy Fund</small>
+  <h1>Grant application: clean mobility and energy projects</h1>
+</header>
+<main>
+  <p class="intro">Complete every section. Fields marked <span class="req">*</span> are required. Figures are in US dollars and metric tonnes.</p>
+  <form id="grant" novalidate>
+    <section>
+      <h2>1. Applicant</h2>
+      <div class="row">
+        <label for="org">Applying organisation <span class="req">*</span></label>
+        <input type="text" id="org" name="organisation_name" required maxlength="120">
+      </div>
+      <div class="two">
+        <div class="row">
+          <label for="reg">Business registration number <span class="req">*</span></label>
+          <input type="text" id="reg" name="registration_no" required maxlength="20">
+        </div>
+        <div class="row">
+          <label>Organisation type
+            <select name="org_type">
+              <option value="">Select one</option>
+              <option value="public">Public agency or town council</option>
+              <option value="company">Private company</option>
+              <option value="nonprofit">Non-profit or community group</option>
+              <option value="school">School or university</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="two">
+        <div class="row">
+          <label for="cname">Contact person <span class="req">*</span></label>
+          <input type="text" id="cname" name="contact_name" required maxlength="80">
+        </div>
+        <div class="row">
+          <label for="cmail">Contact email <span class="req">*</span></label>
+          <input type="email" id="cmail" name="contact_email" required>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. The project</h2>
+      <div class="row">
+        <label for="ptitle">Project title <span class="req">*</span></label>
+        <input type="text" id="ptitle" name="title" required maxlength="100">
+      </div>
+      <div class="two">
+        <div class="row">
+          <label for="ptype">Project category <span class="req">*</span></label>
+          <select id="ptype" name="category" required>
+            <option value="">Select one</option>
+            <option value="ev">Electric vehicle charging</option>
+            <option value="transit">Bus and public transport</option>
+            <option value="active">Walking and cycling</option>
+            <option value="solar">Solar and energy storage</option>
+            <option value="green">Greenery and cooling</option>
+            <option value="food">Urban farming</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="text" name="site_town" aria-label="Town or district where the project is" placeholder="Town or district *" required maxlength="80">
+          <span class="hint">Where the project will be built.</span>
+        </div>
+      </div>
+      <div class="two">
+        <div class="row">
+          <label for="lat">Site latitude</label>
+          <input type="number" id="lat" name="lat" min="-90" max="90" step="0.0001">
+        </div>
+        <div class="row">
+          <label for="lng">Site longitude</label>
+          <input type="number" id="lng" name="lng" min="-180" max="180" step="0.0001">
+        </div>
+      </div>
+      <div class="two">
+        <div class="row">
+          <label for="startyr">Year the project starts operating <span class="req">*</span></label>
+          <input type="number" id="startyr" name="start_year" min="2025" max="2040" step="1" required>
+        </div>
+        <div class="row">
+          <label for="life">Expected working life (years)</label>
+          <input type="number" id="life" name="life_years" min="1" max="60" step="1">
+        </div>
+      </div>
+      <fieldset>
+        <legend>Does the project reuse second-life equipment or materials?</legend>
+        <label><input type="radio" name="second_life" value="yes"> Yes</label>
+        <label><input type="radio" name="second_life" value="no"> No</label>
+      </fieldset>
+      <div class="row">
+        <label for="summary">Project summary <span class="req">*</span></label>
+        <span class="hint">What will be built, where, and what it changes. 1,200 characters at most.</span>
+        <textarea id="summary" name="summary" maxlength="1200" required></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Cost and funding</h2>
+      <table>
+        <tr><td>Total capital cost (US$) *</td><td><input type="number" name="capex_usd" min="0" step="1" required></td></tr>
+        <tr><td>Yearly running cost (US$)</td><td><input type="number" name="opex_usd" min="0" step="1"></td></tr>
+        <tr><td>Grant amount requested (US$) *</td><td><input type="number" name="grant_usd" min="0" step="1" required></td></tr>
+        <tr><td>Co-funding already secured (US$)</td><td><input type="number" name="cofund_usd" min="0" step="1"></td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Expected results</h2>
+      <div class="two">
+        <div class="row">
+          <label for="co2">Carbon dioxide avoided over ten years (tonnes) <span class="req">*</span></label>
+          <input type="number" id="co2" name="co2_tonnes" min="0" step="1" required>
+        </div>
+        <div class="row">
+          <label for="cpt">Cost per tonne avoided (US$)</label>
+          <input type="number" id="cpt" name="usd_per_tonne" min="0" step="1">
+        </div>
+      </div>
+      <div class="two">
+        <div class="row">
+          <label for="low">Low estimate (tonnes)</label>
+          <input type="number" id="low" name="co2_low" min="0" step="1">
+        </div>
+        <div class="row">
+          <label for="high">High estimate (tonnes)</label>
+          <input type="number" id="high" name="co2_high" min="0" step="1">
+        </div>
+      </div>
+      <div class="row">
+        <label for="method">How were these figures estimated?</label>
+        <textarea id="method" name="method" maxlength="600" style="min-height:90px"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Documents and declaration</h2>
+      <div class="row">
+        <label for="accounts">Latest audited accounts (PDF) <span class="req">*</span></label>
+        <input type="file" id="accounts" name="accounts" accept="application/pdf" required>
+      </div>
+      <div class="row">
+        <label for="signed">Date of declaration <span class="req">*</span></label>
+        <input type="date" id="signed" name="declared_on" required>
+      </div>
+      <label class="check"><input type="checkbox" name="declare_true" required> <span>I declare that the information in this application is true and complete. <span class="req">*</span></span></label>
+      <label class="check"><input type="checkbox" name="agree_audit" required> <span>I agree that the Fund may inspect the site and audit the results. <span class="req">*</span></span></label>
+      <div class="actions">
+        <button type="submit">Submit application</button>
+        <span id="sent" role="status"></span>
+      </div>
+    </section>
+  </form>
+</main>
+<script>
+  document.getElementById("grant").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    document.getElementById("sent").textContent = f.checkValidity() ? "Application received." : "Some required fields are missing.";
+    if (!f.checkValidity()) f.reportValidity();
+  });
+</script>
+</body>
+</html>

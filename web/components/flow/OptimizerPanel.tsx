@@ -1,6 +1,6 @@
 "use client";
 
-// HELIO Suggest-Changes: engine-scored recommendations under a budget.
+// HELIOS Suggest-Changes: engine-scored recommendations under a budget.
 // Recommendation → decision → action: every item is accept / reject.
 
 import { Plus, Sparkles, X, ShieldAlert } from "lucide-react";
@@ -20,7 +20,7 @@ interface Props {
 export default function OptimizerPanel({ result, acceptedIds, onAccept, onClose, currency = "SGD" }: Props) {
   const pkg = result.package;
   const selected = result.suggestions.filter((s) => s.selected && !acceptedIds.has(s.modifier.id));
-  // Candidates HELIO refused to recommend because they shift the problem.
+  // Candidates HELIOS refused to recommend because they shift the problem.
   const rejected = result.suggestions.filter((s) => s.regrettable);
 
   return (
@@ -73,7 +73,7 @@ export default function OptimizerPanel({ result, acceptedIds, onAccept, onClose,
       {/* Trade-off frontier — the recommendation is one point on it. */}
       <ParetoChart suggestions={result.suggestions} packages={result.paretoPackages} currency={currency} />
 
-      {/* Showcase the avoidance: what HELIO refused to recommend, and why. */}
+      {/* Showcase the avoidance: what HELIOS refused to recommend, and why. */}
       {rejected.length > 0 && (
         <div className="mt-3 rounded-lg border border-rose-400/30 bg-rose-400/[0.06] px-2.5 py-2">
           <div className="flex items-center gap-1.5 text-[10.5px] text-rose-300 mb-1">
@@ -87,7 +87,7 @@ export default function OptimizerPanel({ result, acceptedIds, onAccept, onClose,
             ))}
           </div>
           <div className="mt-1 text-[8.5px] text-white/35">
-            HELIO won&apos;t recommend solving one problem by creating another.
+            HELIOS won&apos;t recommend solving one problem by creating another.
           </div>
         </div>
       )}

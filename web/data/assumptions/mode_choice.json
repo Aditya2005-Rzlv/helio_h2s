@@ -1,5 +1,5 @@
 {
-  "_note": "Generalized mode-choice coefficients for the HELIO Flow world engine. Illustrative, calibrated to a plausible Singapore baseline split — a modelled reallocation, NOT a ridership forecast.",
+  "_note": "Generalized mode-choice coefficients for the HELIOS Flow world engine. Illustrative, calibrated to a plausible Singapore baseline split — a modelled reallocation, NOT a ridership forecast.",
   "betas": {
     "time_per_min": { "value": -0.06, "label": "literature-derived", "source": "V2 calibration; within Rahman et al. IJTTE 2020 range (-0.02..-0.08)" },
     "cost_per_usd": { "value": -0.3, "label": "literature-derived", "source": "Set so that time and cost together give the Singapore value of travel time: S$16.39 an hour (Hess, Murphy, Le and Leong 2017, stated-choice study for the Land Transport Authority) = US$12.1 at 1.35; 0.06 x 60 / 12.1 = 0.30. Was -0.18, which implied US$20 an hour." },

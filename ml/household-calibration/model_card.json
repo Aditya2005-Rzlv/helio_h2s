@@ -1,0 +1,1055 @@
+{
+ "name": "HELIOS household model calibration",
+ "purpose": "Checks each assumed household parameter of the food engine against a published survey table and proposes a replacement where one exists.",
+ "builtAt": "2026-11-29",
+ "label": "Survey figures are measured by the surveys cited. Values built from them by a stated rule are modelled. Everything else is assumed.",
+ "engineParamsVersion": "food-params-2026-11-17",
+ "extraction": {
+  "rows": 699,
+  "checks": "Each table is checked against its own totals, printed all-India lines, or a second table; the run stops on any mismatch.",
+  "indicators": [
+   "agricultural households among rural households",
+   "cereals consumed that came from home produce (quantity)",
+   "cereals share of consumption spending",
+   "children under five underweight",
+   "consumption spending per person per month",
+   "crop income share of income, agricultural households with over 2 ha",
+   "crop income share of income, agricultural households with up to 2 ha",
+   "crop income share of income, all agricultural households",
+   "food share of consumption spending",
+   "food spending per person per month",
+   "households not getting two square meals a day in some or all months",
+   "mean household size",
+   "operational holdings that are marginal or small (up to 2 ha)",
+   "people covered for subsidised grain under the Act",
+   "pulses and gram share of consumption spending",
+   "pulses consumed that came from home produce (quantity)",
+   "spending per person, casual labour in agriculture",
+   "spending per person, lowest 30% of people",
+   "spending per person, self-employed in agriculture",
+   "spending per person, upper 70% of people"
+  ]
+ },
+ "parameters": [
+  {
+   "id": "groups.stapleShareOfFoodBudget",
+   "status": "calibrated",
+   "basis": "measured",
+   "recommendedForEngine": true,
+   "assumed": {
+    "small_farm": 0.4,
+    "large_farm": 0.3,
+    "rural_labour": 0.4,
+    "urban_poor": 0.35,
+    "urban_other": 0.2
+   },
+   "calibratedNational": {
+    "small_farm": 0.198,
+    "large_farm": 0.198,
+    "rural_labour": 0.198,
+    "urban_poor": 0.154,
+    "urban_other": 0.154
+   },
+   "statesWithOwnValue": 36,
+   "gap": {
+    "rural": -0.194,
+    "urban": -0.091,
+    "assumedRuralMean": 0.392,
+    "assumedUrbanMean": 0.245
+   },
+   "sources": [
+    "hces2324: Statements 11R and 11U, rows 1-4 and 15, p. 129-140"
+   ]
+  },
+  {
+   "id": "groups.monthlyFoodBudgetInr",
+   "status": "calibrated",
+   "basis": "modelled",
+   "recommendedForEngine": true,
+   "assumed": {
+    "small_farm": 6000,
+    "large_farm": 9000,
+    "rural_labour": 5000,
+    "urban_poor": 6000,
+    "urban_other": 12000
+   },
+   "calibratedNational": {
+    "small_farm": 8840,
+    "large_farm": 8840,
+    "rural_labour": 8100,
+    "urban_poor": 6440,
+    "urban_other": 15170
+   },
+   "statesWithOwnValue": 36,
+   "gap": null,
+   "sources": [
+    "hces2324: Statements 10R and 10U row 15; Statement 13R cols 2, 6, 9; Statement 2U, p. 117-128, 143, 82",
+    "nfhs5: Table 2.14, p. 86"
+   ]
+  },
+  {
+   "id": "groups.rationUptake",
+   "status": "calibrated",
+   "basis": "modelled",
+   "recommendedForEngine": true,
+   "assumed": {
+    "small_farm": 0.75,
+    "large_farm": 0.4,
+    "rural_labour": 0.85,
+    "urban_poor": 0.65,
+    "urban_other": 0.2
+   },
+   "calibratedNational": {
+    "small_farm": 0.726,
+    "large_farm": 0.387,
+    "rural_labour": 0.822,
+    "urban_poor": 0.97,
+    "urban_other": 0.299
+   },
+   "statesWithOwnValue": 34,
+   "gap": {
+    "rural": -0.016,
+    "urban": 0.165,
+    "assumedRuralMean": 0.766,
+    "assumedUrbanMean": 0.335
+   },
+   "sources": [
+    "nfsa: Percentage coverage based on 2011-12 NSSO data, p. About NFSA"
+   ]
+  },
+  {
+   "id": "groups.incomeFallPerYieldFall",
+   "status": "calibrated",
+   "basis": "modelled",
+   "recommendedForEngine": false,
+   "assumed": {
+    "small_farm": 0.3,
+    "large_farm": 0.35,
+    "rural_labour": 0.25,
+    "urban_poor": 0.05,
+    "urban_other": 0.0
+   },
+   "calibratedNational": {
+    "small_farm": 0.27,
+    "large_farm": 0.67,
+    "rural_labour": 0.25,
+    "urban_poor": 0.05,
+    "urban_other": 0.0
+   },
+   "statesWithOwnValue": 0,
+   "gap": {
+    "small_farm": -0.028,
+    "large_farm": 0.321
+   },
+   "sources": [
+    "nss587: Statement 5.1B cols 4 and 7, weighted by Statement 1.3 (all social groups), p. 116, 77"
+   ]
+  },
+  {
+   "id": "household.size",
+   "status": "calibrated",
+   "basis": "measured",
+   "recommendedForEngine": true,
+   "assumed": 4.8,
+   "calibratedNational": 4.4,
+   "statesWithOwnValue": 0,
+   "gap": -0.4,
+   "sources": [
+    "nfhs5: Table 2.14, p. 86"
+   ]
+  },
+  {
+   "id": "population.farmShareOfRural",
+   "status": "calibrated",
+   "basis": "measured",
+   "recommendedForEngine": true,
+   "assumed": 0.55,
+   "calibratedNational": 0.54,
+   "statesWithOwnValue": 28,
+   "gap": -0.01,
+   "sources": [
+    "nss587: Statement 1.1.1 col 5 (all India also Statement 1.1), p. 130, 75"
+   ]
+  },
+  {
+   "id": "population.smallMarginalFallback",
+   "status": "calibrated",
+   "basis": "measured",
+   "recommendedForEngine": true,
+   "assumed": 0.85,
+   "calibratedNational": 0.89,
+   "statesWithOwnValue": 0,
+   "gap": 0.04,
+   "sources": [
+    "nss587: Statement 2.9 col 2, marginal plus small, p. 88"
+   ]
+  },
+  {
+   "id": "children.underweightFallbackPct",
+   "status": "calibrated",
+   "basis": "measured",
+   "recommendedForEngine": true,
+   "assumed": 32,
+   "calibratedNational": 32.1,
+   "statesWithOwnValue": 36,
+   "gap": 0.1,
+   "sources": [
+    "nfhs5: Table 10.2, weight-for-age below -2 SD, p. 427-429"
+   ]
+  },
+  {
+   "id": "groups.ownFoodShare",
+   "status": "checked",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": {
+    "small_farm": 0.45,
+    "large_farm": 0.85,
+    "rural_labour": 0.05,
+    "urban_poor": 0.0,
+    "urban_other": 0.0
+   },
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": -0.009,
+   "sources": [
+    "nss565: Statement 7-A col 3, p. 36"
+   ]
+  },
+  {
+   "id": "ladder.thresholds",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": {
+    "cheaper_staples": 0.02,
+    "rations": 0.06,
+    "borrow_sell": 0.12,
+    "cut_meals": 0.25,
+    "migrate": 0.4
+   },
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": [
+    "nss547: Table S2 cols 4-5, p. 23"
+   ]
+  },
+  {
+   "id": "ration.fallbackKgPerPersonMonth",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": 5,
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": []
+  },
+  {
+   "id": "population.urbanPoorShare",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": 0.3,
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": []
+  },
+  {
+   "id": "population.ruralShareFallback",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": 0.65,
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": []
+  },
+  {
+   "id": "groups.cushion",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": {
+    "small_farm": 0.05,
+    "large_farm": 0.2,
+    "rural_labour": 0.03,
+    "urban_poor": 0.04,
+    "urban_other": 0.3
+   },
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": []
+  },
+  {
+   "id": "groups.spread",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": 0.6,
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": []
+  },
+  {
+   "id": "children.baseShareAtRisk",
+   "status": "assumed",
+   "basis": "assumed",
+   "recommendedForEngine": false,
+   "assumed": 0.5,
+   "calibratedNational": null,
+   "statesWithOwnValue": 0,
+   "gap": null,
+   "sources": []
+  }
+ ],
+ "thresholdFit": {
+  "target": "Share of households not getting two square meals a day in some or all months, July 2009 - June 2010, major States, rural and urban (NSS Report no. 547, Table S2, page 23).",
+  "model": "The engine's no-response case run for every district with a 2009 crop-year outcome in the back-test file, using that year's measured yield change, summed to State and sector.",
+  "indirect": "This is an indirect fit. The survey records what households said about a whole year; the engine counts people past a threshold in the worst month. District population and ration grain are today's, not 2009's. The survey's own text warns that proportions this small are estimated from very few sample households.",
+  "shockYear": 2009,
+  "districtsUsed": 473,
+  "split": {
+   "rule": "States in alphabetical order; every second one is held out.",
+   "train": [
+    "Andhra Pradesh",
+    "Bihar",
+    "Gujarat",
+    "Jharkhand",
+    "Kerala",
+    "Maharashtra",
+    "Punjab",
+    "Tamil Nadu",
+    "West Bengal"
+   ],
+   "heldOut": [
+    "Assam",
+    "Chhattisgarh",
+    "Haryana",
+    "Karnataka",
+    "Madhya Pradesh",
+    "Odisha",
+    "Rajasthan",
+    "Uttar Pradesh"
+   ]
+  },
+  "adoptionRule": "Adopt only if, on held-out States, the rank correlation is at least 0.3, the mean absolute error beats predicting the training mean, and the fitted value is not at the edge of the search grid.",
+  "grid": [
+   0.02,
+   1.2,
+   0.005
+  ],
+  "withCalibratedParameters": {
+   "fittedThreshold": 0.9,
+   "atGridEdge": false,
+   "train": {
+    "points": 18,
+    "maePp": 0.595,
+    "rho": -0.071
+   },
+   "heldOut": {
+    "points": 16,
+    "maePp": 0.746,
+    "rho": 0.181,
+    "baselineMaePp": 0.633,
+    "meanModelledPct": 0.073,
+    "meanObservedPct": 0.706
+   },
+   "atAssumedThreshold": {
+    "threshold": 0.25,
+    "meanModelledPct": 3.31,
+    "meanObservedPct": 0.653
+   },
+   "points": [
+    {
+     "state": "Andhra Pradesh",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 13,
+     "observedPct": 0.6,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.488
+    },
+    {
+     "state": "Andhra Pradesh",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 13,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Assam",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 23,
+     "observedPct": 1.3,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Assam",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 23,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Bihar",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 37,
+     "observedPct": 1.9,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 3.287
+    },
+    {
+     "state": "Bihar",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 37,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Chhattisgarh",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 16,
+     "observedPct": 1.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 9.763
+    },
+    {
+     "state": "Chhattisgarh",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 16,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Gujarat",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 25,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 8.146
+    },
+    {
+     "state": "Gujarat",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 25,
+     "observedPct": 0.3,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Haryana",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 19,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Haryana",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 19,
+     "observedPct": 0.6,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Jharkhand",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 22,
+     "observedPct": 0.2,
+     "modelledPct": 0.195,
+     "modelledAtAssumedPct": 48.703
+    },
+    {
+     "state": "Jharkhand",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 22,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.058
+    },
+    {
+     "state": "Karnataka",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 27,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Karnataka",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 27,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Kerala",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 14,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Kerala",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 14,
+     "observedPct": 0.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Madhya Pradesh",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 48,
+     "observedPct": 0.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.485
+    },
+    {
+     "state": "Madhya Pradesh",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 48,
+     "observedPct": 1.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Maharashtra",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 33,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 2.323
+    },
+    {
+     "state": "Maharashtra",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 33,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Odisha",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 30,
+     "observedPct": 4.1,
+     "modelledPct": 0.167,
+     "modelledAtAssumedPct": 7.955
+    },
+    {
+     "state": "Odisha",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 30,
+     "observedPct": 1.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.257
+    },
+    {
+     "state": "Punjab",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 17,
+     "observedPct": 0.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Punjab",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 17,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Rajasthan",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 32,
+     "observedPct": 0.1,
+     "modelledPct": 0.997,
+     "modelledAtAssumedPct": 30.962
+    },
+    {
+     "state": "Rajasthan",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 32,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.097
+    },
+    {
+     "state": "Tamil Nadu",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 29,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 29,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 70,
+     "observedPct": 0.6,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 70,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "West Bengal",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 18,
+     "observedPct": 4.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "West Bengal",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 18,
+     "observedPct": 0.9,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    }
+   ],
+   "passes": false
+  },
+  "withAssumedParameters": {
+   "fittedThreshold": 1.09,
+   "atGridEdge": false,
+   "train": {
+    "points": 18,
+    "maePp": 0.595,
+    "rho": -0.071
+   },
+   "heldOut": {
+    "points": 16,
+    "maePp": 0.871,
+    "rho": 0.181,
+    "baselineMaePp": 0.633,
+    "meanModelledPct": 0.198,
+    "meanObservedPct": 0.706
+   },
+   "atAssumedThreshold": {
+    "threshold": 0.25,
+    "meanModelledPct": 5.058,
+    "meanObservedPct": 0.653
+   },
+   "points": [
+    {
+     "state": "Andhra Pradesh",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 13,
+     "observedPct": 0.6,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 2.408
+    },
+    {
+     "state": "Andhra Pradesh",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 13,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Assam",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 23,
+     "observedPct": 1.3,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Assam",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 23,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Bihar",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 37,
+     "observedPct": 1.9,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 7.371
+    },
+    {
+     "state": "Bihar",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 37,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.035
+    },
+    {
+     "state": "Chhattisgarh",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 16,
+     "observedPct": 1.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 16.247
+    },
+    {
+     "state": "Chhattisgarh",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 16,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.288
+    },
+    {
+     "state": "Gujarat",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 25,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 14.956
+    },
+    {
+     "state": "Gujarat",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 25,
+     "observedPct": 0.3,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.485
+    },
+    {
+     "state": "Haryana",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 19,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Haryana",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 19,
+     "observedPct": 0.6,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Jharkhand",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 22,
+     "observedPct": 0.2,
+     "modelledPct": 0.205,
+     "modelledAtAssumedPct": 58.363
+    },
+    {
+     "state": "Jharkhand",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 22,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 5.392
+    },
+    {
+     "state": "Karnataka",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 27,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.539
+    },
+    {
+     "state": "Karnataka",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 27,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Kerala",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 14,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Kerala",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 14,
+     "observedPct": 0.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Madhya Pradesh",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 48,
+     "observedPct": 0.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.688
+    },
+    {
+     "state": "Madhya Pradesh",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 48,
+     "observedPct": 1.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Maharashtra",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 33,
+     "observedPct": 0.5,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 4.429
+    },
+    {
+     "state": "Maharashtra",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 33,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Odisha",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 30,
+     "observedPct": 4.1,
+     "modelledPct": 0.164,
+     "modelledAtAssumedPct": 11.719
+    },
+    {
+     "state": "Odisha",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 30,
+     "observedPct": 1.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 1.552
+    },
+    {
+     "state": "Punjab",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 17,
+     "observedPct": 0.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Punjab",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 17,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Rajasthan",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 32,
+     "observedPct": 0.1,
+     "modelledPct": 3.005,
+     "modelledAtAssumedPct": 41.457
+    },
+    {
+     "state": "Rajasthan",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 32,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 5.878
+    },
+    {
+     "state": "Tamil Nadu",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 29,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 29,
+     "observedPct": 0.0,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "sector": "rural",
+     "heldOut": true,
+     "districts": 70,
+     "observedPct": 0.6,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "sector": "urban",
+     "heldOut": true,
+     "districts": 70,
+     "observedPct": 0.1,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    },
+    {
+     "state": "West Bengal",
+     "sector": "rural",
+     "heldOut": false,
+     "districts": 18,
+     "observedPct": 4.4,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.148
+    },
+    {
+     "state": "West Bengal",
+     "sector": "urban",
+     "heldOut": false,
+     "districts": 18,
+     "observedPct": 0.9,
+     "modelledPct": 0.0,
+     "modelledAtAssumedPct": 0.0
+    }
+   ],
+   "passes": false
+  },
+  "adopted": false
+ },
+ "sources": {
+  "hces2324": {
+   "title": "Survey on Household Consumption Expenditure: 2023-24 (NSS Report no. 592)",
+   "publisher": "National Sample Survey Office, Ministry of Statistics and Programme Implementation",
+   "url": "https://mospi.gov.in/sites/default/files/publication_reports/Final_Report_HCES_2023-24L.pdf",
+   "file": "raw/hces_2023_24_report/hces_2023_24_report.pdf",
+   "period": "August 2023 - July 2024"
+  },
+  "nfhs5": {
+   "title": "National Family Health Survey (NFHS-5), 2019-21: India report",
+   "publisher": "International Institute for Population Sciences and ICF, for the Ministry of Health and Family Welfare",
+   "url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf",
+   "file": "raw/nfhs5_national_report/nfhs5_fr375.pdf",
+   "period": "2019-21"
+  },
+  "nss587": {
+   "title": "Situation Assessment of Agricultural Households and Land and Livestock Holdings of Households in Rural India, 2019 (NSS Report no. 587)",
+   "publisher": "National Statistical Office, Ministry of Statistics and Programme Implementation",
+   "url": "https://mospi.gov.in/sites/default/files/publication_reports/Report_587m_0.pdf",
+   "file": "raw/nss77_report587/nss77_report587.pdf",
+   "period": "July 2018 - June 2019"
+  },
+  "nss565": {
+   "title": "Public Distribution System and Other Sources of Household Consumption, 2011-12 (NSS Report no. 565)",
+   "publisher": "National Sample Survey Office, Ministry of Statistics and Programme Implementation",
+   "url": "https://mospi.gov.in/sites/default/files/publication_reports/report_565_26june2015.pdf",
+   "file": "raw/nss68_report565/nss68_report565.pdf",
+   "period": "July 2011 - June 2012"
+  },
+  "nss547": {
+   "title": "Perceived Adequacy of Food Consumption in Indian Households, 2009-10 (NSS Report no. 547)",
+   "publisher": "National Sample Survey Office, Ministry of Statistics and Programme Implementation",
+   "url": "https://mospi.gov.in/sites/default/files/publication_reports/nss_report_547.pdf",
+   "file": "raw/nss66_report547/nss66_report547.pdf",
+   "period": "July 2009 - June 2010"
+  },
+  "nfsa": {
+   "title": "National Food Security Act portal, About NFSA: percentage coverage by State",
+   "publisher": "Department of Food and Public Distribution, Government of India",
+   "url": "https://www.nfsa.gov.in/portal/AboutUs",
+   "file": "raw/nfsa_about_us/nfsa_about_us.html",
+   "period": "coverage fixed under the Act from 2011-12 survey data; page as fetched"
+  }
+ }
+}

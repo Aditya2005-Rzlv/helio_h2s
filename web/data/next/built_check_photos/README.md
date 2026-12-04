@@ -1,0 +1,1 @@
+Real site photos must be added here by the team (none ship with the repo). File names and the verdict each photo should get are listed in `../built_check_cases.json`; the entries there are placeholders until real photos replace them. Run `GEMINI_API_KEY=... npx tsx scripts/eval-built-check.ts` to score the check against them.

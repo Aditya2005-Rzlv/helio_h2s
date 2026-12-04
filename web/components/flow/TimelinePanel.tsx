@@ -28,10 +28,13 @@ export default function TimelinePanel({
   result,
   yearIdx,
   currency = "SGD",
+  hideHead = false,
 }: {
   result: ScenarioResult;
   yearIdx: number;
   currency?: CurrencyCode;
+  /** Leave out the headline numbers, the verdict and the graph when the page shows them itself. */
+  hideHead?: boolean;
 }) {
   const [showAssumptions, setShowAssumptions] = useState(false);
   const [showCalibration, setShowCalibration] = useState(false);
@@ -40,15 +43,16 @@ export default function TimelinePanel({
   const money = (usd: number) => formatMoney(usd, currency);
 
   return (
-    <div className="glass rounded-2xl p-4 w-full max-w-[440px] shadow-panel">
+    <div className="glass rounded-2xl p-3 sm:p-4 w-full min-w-0 shadow-panel">
+      {!hideHead && <>
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] text-white/50">
+        <span className="text-[11.5px] text-white/55">
           vs <span className="text-violet-300">{result.policyPathway.label}</span> baseline —
           credited only beyond the planned transition
         </span>
       </div>
       {/* The three impact metrics — golden-focus: put them everywhere. */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(104px,1fr))]">
         <Kpi
           label="CO₂ avoided (10 yr)"
           value={`${fmt(s.cumulativeCO2AvoidedTonnes)} t`}
@@ -69,20 +73,26 @@ export default function TimelinePanel({
 
       {/* The decision moment: cost-per-tonne → verdict at a glance. */}
       <div className="mt-2 flex items-center justify-between gap-2 bg-white/[0.03] rounded-lg px-2.5 py-1.5">
-        <span className="text-[10px] text-white/45">Carbon value of this plan</span>
+        <span className="text-[11.5px] text-white/45">Carbon value of this plan</span>
         <VerdictBadge costPerTonneUsd={s.costPerTonneUsd} />
       </div>
+      </>}
+      {hideHead && (
+        <div className="mb-1 text-[11.5px] leading-snug text-white/50">
+          Measured against <span className="text-violet-300">{result.policyPathway.label}</span>: only what the plan adds beyond the planned transition is counted.
+        </div>
+      )}
 
       {/* Lifecycle: net after embodied build carbon + payback year. */}
       {s.embodiedCO2Tonnes > 0 && (
         <div className="mt-2 rounded-lg bg-white/[0.03] px-2.5 py-2">
-          <div className="flex items-center justify-between text-[10px]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11.5px]">
             <span className="text-white/45">Lifecycle · net after build carbon</span>
             <span className={s.netNegativeOnCarbon ? "text-rose-300" : "text-emerald-300"}>
               {s.netCO2AvoidedTonnes >= 0 ? "+" : ""}{fmt(s.netCO2AvoidedTonnes)} t net
             </span>
           </div>
-          <div className="mt-1 flex items-center justify-between text-[9.5px] text-white/40">
+          <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11px] text-white/40">
             <span>embodied −{fmt(s.embodiedCO2Tonnes)} t (cradle-to-gate)</span>
             <span>
               {s.carbonPaybackYear
@@ -96,13 +106,13 @@ export default function TimelinePanel({
             const risk = substitutionRisk(s);
             if (risk.regrettable)
               return (
-                <div className="mt-1.5 rounded-md bg-rose-400/10 border border-rose-400/30 px-2 py-1.5 text-[9px] text-rose-300 leading-snug">
+                <div className="mt-1.5 rounded-md bg-rose-400/10 border border-rose-400/30 px-2 py-1.5 text-[10.5px] text-rose-300 leading-snug">
                   ⚠ Regrettable substitution — this shifts the problem, it doesn&apos;t solve it. {risk.reasons[0]}
                 </div>
               );
             if (risk.tradeoffNote)
               return (
-                <div className="mt-1 text-[9px] text-amber-300/80 leading-snug">{risk.tradeoffNote}</div>
+                <div className="mt-1 text-[10.5px] text-amber-300/80 leading-snug">{risk.tradeoffNote}</div>
               );
             return null;
           })()}
@@ -112,26 +122,26 @@ export default function TimelinePanel({
       {/* Finance (B2G): does it pay back, is it a good deal, does it fit budget. */}
       {s.capexUsd > 0 && (
         <div className="mt-2 rounded-lg bg-white/[0.03] px-2.5 py-2">
-          <div className="flex items-center justify-between text-[10px]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11.5px]">
             <span className="text-white/45">Finance · {currency}</span>
             <span className={s.socialNpvUsd >= 0 ? "text-emerald-300" : "text-white/60"} title="Social NPV: priced carbon + energy value − capex − O&M, discounted at 4%. Not private-investor NPV.">
               Social NPV {money(s.socialNpvUsd)} @ 4%
             </span>
           </div>
-          <div className="mt-1 flex items-center justify-between text-[9.5px] text-white/40">
+          <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11px] text-white/40">
             <span>build {money(s.capexUsd)} · {s.budgetSharePct}% of budget</span>
             <span className={s.moneyPaybackYear ? "text-emerald-300/80" : ""}>
               {s.moneyPaybackYear ? `pays back ${s.moneyPaybackYear}` : "no cash payback in 10 yr"}
             </span>
           </div>
           {typeof s.benefitCostRatio === "number" && (
-            <div className="mt-1 flex items-center justify-between text-[9.5px]" title="Traveller benefit = change in nested-logit logsum ÷ |β_cost| (Small & Rosen 1981): the dollar value of time, cost, comfort and shade gains to people travelling. Benefit–cost ratio = (social NPV + PV traveller benefit + PV cost) ÷ PV cost, all at 4%.">
+            <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11px]" title="Traveller benefit = change in nested-logit logsum ÷ |β_cost| (Small & Rosen 1981): the dollar value of time, cost, comfort and shade gains to people travelling. Benefit–cost ratio = (social NPV + PV traveller benefit + PV cost) ÷ PV cost, all at 4%.">
               <span className="text-white/45">traveller benefit {money(s.userBenefitUsdPerYear ?? 0)}/yr</span>
               <span className={s.benefitCostRatio >= 1 ? "text-emerald-300" : "text-rose-300"}>benefit–cost ratio {s.benefitCostRatio.toFixed(1)}</span>
             </div>
           )}
           {s.equity && (
-            <div className="mt-1 flex items-center justify-between text-[9.5px]" title="Who benefits: share of the traveller benefit landing in planning areas weighted by their residents aged 65+ and low-income households (GHS 2025), compared with those groups' share of all trips. ×1.0 = proportional. Area-level attribution, not individuals.">
+            <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11px]" title="Who benefits: share of the traveller benefit landing in planning areas weighted by their residents aged 65+ and low-income households (GHS 2025), compared with those groups' share of all trips. ×1.0 = proportional. Area-level attribution, not individuals.">
               <span className="text-white/45">who benefits</span>
               <span className="text-white/70">
                 seniors ×{s.equity.seniorIncidenceRatio.toFixed(2)} · low-income ×{s.equity.lowIncomeIncidenceRatio.toFixed(2)}
@@ -139,7 +149,7 @@ export default function TimelinePanel({
             </div>
           )}
           {s.people && (
-            <div className="mt-1 text-[9.5px] leading-snug text-white/60" title="From the area's sampled residents (drawn from the census tables, not real people), each placed in a home: public-housing residents on public-housing blocks, others on other buildings.">
+            <div className="mt-1 text-[11px] leading-snug text-white/60" title="From the area's sampled residents (drawn from the census tables, not real people), each placed in a home: public-housing residents on public-housing blocks, others on other buildings.">
               <span className="text-white/45">residents closer to a stop or station </span>
               <span className="text-white/80">{s.people.residentsCloser.toLocaleString()}</span>
               {s.people.sharesReliable && (
@@ -154,16 +164,16 @@ export default function TimelinePanel({
             </div>
           )}
           {!s.moneyPaybackYear && (
-            <div className="mt-1 text-[9px] text-white/35 leading-snug">
+            <div className="mt-1 text-[10.5px] text-white/35 leading-snug">
               Public-good spend — returns are heat/comfort/access, not cash. Solar & EV self-fund; walkways don&apos;t.
             </div>
           )}
         </div>
       )}
 
-      <Chart result={result} yearIdx={yearIdx} />
+      {!hideHead && <Chart result={result} yearIdx={yearIdx} />}
 
-      <div className="mt-2 flex items-center justify-between text-[10px] text-white/45">
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11.5px] text-white/45">
         <span>
           Corridors touched: <span className="text-white/70">{result.affectedEdges}</span> · baseline{" "}
           <span className="text-white/70">{fmt(result.baselineCO2Tpy)} tCO₂/yr</span>
@@ -172,7 +182,7 @@ export default function TimelinePanel({
           <button
             onClick={() => setShowCalibration(!showCalibration)}
             className="flex items-center gap-1 text-emerald-300/80 hover:text-emerald-300"
-            title="HELIO parameters checked against measured Singapore outcomes"
+            title="HELIOS parameters checked against measured Singapore outcomes"
           >
             ✓ Validated {showCalibration ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
           </button>
@@ -213,12 +223,6 @@ export default function TimelinePanel({
           ))}
         </div>
       )}
-
-      {showMethod && (
-        <div className="mt-2 text-[9.5px] leading-snug text-white/35 border-t border-white/10 pt-2">
-          {result.caveat}
-        </div>
-      )}
     </div>
   );
 }
@@ -226,9 +230,9 @@ export default function TimelinePanel({
 function Kpi({ label, value, sub, warn = false }: { label: string; value: string; sub: string; warn?: boolean }) {
   return (
     <div className="bg-white/[0.04] rounded-xl px-2.5 py-2">
-      <div className="text-[9.5px] uppercase tracking-wide text-white/40">{label}</div>
+      <div className="text-[11px] uppercase tracking-wide text-white/40">{label}</div>
       <div className={`font-display text-lg leading-tight mt-0.5 ${warn ? "text-amber-300" : "text-white"}`}>{value}</div>
-      <div className={`text-[9.5px] mt-0.5 ${warn ? "text-amber-300/80" : "text-white/40"}`}>{sub}</div>
+      <div className={`text-[11px] mt-0.5 ${warn ? "text-amber-300/80" : "text-white/40"}`}>{sub}</div>
     </div>
   );
 }
@@ -269,7 +273,7 @@ function Chart({ result, yearIdx }: { result: ScenarioResult; yearIdx: number })
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between">
-        <div className="text-[10px] text-white/50">District transport CO₂ · tonnes/yr</div>
+        <div className="text-[11.5px] text-white/55">District transport CO₂ · tonnes/yr</div>
         <div className="flex items-center gap-3 text-[10px] text-white/55">
           <span className="flex items-center gap-1">
             <span className="w-3 h-0.5 rounded" style={{ background: BASELINE_COLOR }} /> Baseline

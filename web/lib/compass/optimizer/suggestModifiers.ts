@@ -1,4 +1,4 @@
-// HELIO Suggest-Changes: the optimizer proposes world changes, scores every
+// HELIOS Suggest-Changes: the optimizer proposes world changes, scores every
 // candidate through the REAL simulation engine (no shortcut math), then greedy-
 // selects a package under budget and simulates the chosen package jointly.
 //

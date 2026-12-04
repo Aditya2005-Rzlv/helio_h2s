@@ -82,7 +82,7 @@ export function KindPicker({ geometry, year, speculative, onSpeculativeChange, m
   const fits = KIND_PRESETS.filter((p) => p.geometry.includes(geometry.type));
   const shape = geometry.type === "Point" ? "point" : geometry.type === "LineString" ? "corridor" : "zone";
   return (
-    <div className="v2-panel p-3 w-[340px] mb-2">
+    <div className="v2-panel p-4 w-[min(92vw,380px)] shrink-0">
       <div className="mono text-[9.5px] uppercase tracking-wider text-white/40 mb-1">Or make this {shape} a…</div>
       {fits.filter((p) => !p.speculative || speculative).length === 0 && <div className="text-[11px] text-white/40">No ready-made type fits a {shape}. Use the options below.</div>}
       <div className="grid gap-1.5">

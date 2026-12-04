@@ -1,4 +1,4 @@
-// HELIO Compliance evaluator — pure, deterministic.
+// HELIOS Compliance evaluator — pure, deterministic.
 //
 //   evaluate(facts, rules, { asOf }) → Finding[]
 //

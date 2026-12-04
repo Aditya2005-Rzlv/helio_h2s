@@ -10,6 +10,7 @@
 //   • both readings answered by the same model → "needs review" (they are not two independent readers)
 // A model never decides the outcome: each reader fills a form and this file compares the forms.
 
+import type { PhotoDecision } from "./decisions";
 import { cleanPhrase, type ExpectedEvidence, type PhotoProblem, type Verdict } from "./builtCheck";
 import type { ScreenAnswer } from "./evidence";
 
@@ -175,6 +176,10 @@ export interface DualItem {
 }
 
 export interface DualRead {
+  /** Google's decision model's probability for each expected item, when it was asked. Advisory: it never changes the outcome. */
+  decision?: PhotoDecision;
+  /** Set when both readers passed the main item and the decision model doubts it. */
+  decisionNote?: string;
   outcome: DualOutcome;
   outcomeWords: string;
   /** The single verdict this outcome maps to, or null when a person must decide. */
@@ -263,6 +268,10 @@ export interface ReaderView {
 }
 
 export interface DualView {
+  /** Google's decision model's probability for each expected item, when it was asked. Advisory: it never changes the outcome. */
+  decision?: PhotoDecision;
+  /** Set when both readers passed the main item and the decision model doubts it. */
+  decisionNote?: string;
   outcome: DualOutcome;
   outcomeWords: string;
   items: DualItem[];
@@ -278,7 +287,7 @@ export function dualView(d: DualRead): DualView {
     r.ok
       ? { id: r.reader.id, label: r.reader.label, model: r.reader.model, answeredBy: r.answeredBy ?? null, ok: true, verdict: r.verdict, items: r.items, screenOrPrint: r.screenOrPrint, count: r.count, reason: r.reason }
       : { id: r.reader.id, label: r.reader.label, model: r.reader.model, answeredBy: null, ok: false, verdict: null, items: [], screenOrPrint: null, count: null, reason: "error" in r ? r.error : "The reader gave no answer." };
-  return { outcome: d.outcome, outcomeWords: d.outcomeWords, items: d.items, readers: [reader(d.readers[0]), reader(d.readers[1])], triggers: d.triggers, independentModels: d.independentModels, independenceNote: d.independenceNote };
+  return { outcome: d.outcome, outcomeWords: d.outcomeWords, items: d.items, readers: [reader(d.readers[0]), reader(d.readers[1])], triggers: d.triggers, independentModels: d.independentModels, independenceNote: d.independenceNote, ...(d.decision ? { decision: d.decision } : {}), ...(d.decisionNote ? { decisionNote: d.decisionNote } : {}) };
 }
 
 /** Whether a photo's reading may count towards coverage: the readers agreed and saw something. */

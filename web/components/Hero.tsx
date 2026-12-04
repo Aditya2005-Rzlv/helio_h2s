@@ -68,7 +68,7 @@ export default function Hero({ visible, demos, country, onPick, onPickDemo, onCo
             transition={{ duration: 0.7, delay: 0.35 }}
             className="text-center text-white/55 text-[17px] max-w-[50ch] mb-10 leading-relaxed"
           >
-            HELIO Scout turns any rooftop into a 60-second solar pre-feasibility
+            HELIOS Scout turns any rooftop into a 60-second solar pre-feasibility
             report — combining verified geospatial solar data where available
             with AI-assisted estimation and transparent confidence bands where
             data is missing.

@@ -1,6 +1,6 @@
 "use client";
 
-// The "I'm lost" button. HELIO Flow is dense, so this is a slide-out legend +
+// The "I'm lost" button. HELIOS Flow is dense, so this is a slide-out legend +
 // dictionary: what each map lens means, what every metric means, and what the
 // decision terms mean. Purely explanatory — no state touched.
 
@@ -12,7 +12,7 @@ import { BookOpen, X, Eye, PersonStanding, Zap, Flame } from "lucide-react";
 const LENSES = [
   { icon: Eye, tint: "text-white/70", name: "Flows", def: "Thin arcs = real fare-card trips between corridors. Thicker = more people travel it today. This is demand." },
   { icon: PersonStanding, tint: "text-solar-200", name: "Agents", def: "The moving cars/buses/trains/people. Their mix follows the simulated year's mode share — scrub time and the street population changes. This is behaviour." },
-  { icon: Zap, tint: "text-sky-300", name: "EV zones", def: "HELIO-recommended charging pins. Click one to drop it into the world. This is opportunity." },
+  { icon: Zap, tint: "text-sky-300", name: "EV zones", def: "HELIOS-recommended charging pins. Click one to drop it into the world. This is opportunity." },
   { icon: Flame, tint: "text-rose-300", name: "Heat", def: "Corridors shaded by how hot they are to walk (darker = hotter, from OSM building shadows). This is climate stress." },
 ];
 
@@ -27,7 +27,7 @@ const METRICS = [
 
 const DECISION = [
   ["Fund · Study · Defer", "The verdict. Fund = act now; Study = promising but needs a load/feasibility check; Defer = doesn't clear the bar."],
-  ["Regrettable substitution", "A fix that just moves the problem — emits more to build than it ever saves, with no co-benefit. HELIO rejects these."],
+  ["Regrettable substitution", "A fix that just moves the problem — emits more to build than it ever saves, with no co-benefit. HELIOS rejects these."],
   ["Pareto frontier", "The set of options where nothing beats them on carbon, heat AND cost at once. The recommendation sits on it."],
   ["Back-test", "The engine re-run against real built projects (Ang Mo Kio cycling, TransJakarta) to check it predicts the right direction."],
   ["Embodied vs operational carbon", "Embodied = CO₂ to manufacture/build. Operational = CO₂ saved in use. Net avoided = operational − embodied."],

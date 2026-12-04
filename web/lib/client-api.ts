@@ -38,6 +38,8 @@ export interface RenderPairResult {
   before: string;
   after: string;
   imagery_source: "solar_rgb" | "static_maps";
+  /** Set when the pair was made earlier and saved; the ISO time it was made. */
+  recordedAt?: string;
 }
 
 export async function renderPair(opts: {
@@ -57,6 +59,7 @@ export async function renderPair(opts: {
     before: `data:image/png;base64,${data.before}`,
     after: `data:image/png;base64,${data.after}`,
     imagery_source: data.imagery_source,
+    ...(typeof data.recorded?.at === "string" ? { recordedAt: data.recorded.at } : {}),
   };
 }
 

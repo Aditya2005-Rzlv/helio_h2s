@@ -1,0 +1,12 @@
+.venv/
+work/
+__pycache__/
+*.pyc
+# model outputs (fine-tune checkpoints, merged model, ONNX export)
+runs/
+model/
+model-merged/
+onnx-out/
+data/*.jsonl
+.venv-train/
+.venv-export/

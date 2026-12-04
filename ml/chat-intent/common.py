@@ -75,7 +75,7 @@ def load_eval() -> list[dict]:
 
 
 def load_hard() -> list[dict]:
-    """The harder hand-written test set (data_hard/HARD_TEST_CARD.txt). Never used for training."""
+    """The harder hand-written test set (data_hard/HARD_TEST_CARD.md). Never used for training."""
     if not HARD_PATH.exists():
         return []
     return [json.loads(l) for l in open(HARD_PATH) if l.strip()]

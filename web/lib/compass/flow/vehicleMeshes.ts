@@ -1,6 +1,7 @@
 // Singapore traffic meshes. Metres; +Y forward, +Z up; tyre contact z=0.
 // Vehicle liveries are vertex colours; vehicle mesh layers must use white instance colour.
 import { Geometry } from "@luma.gl/engine";
+import { RIDER, WALKER, type FigureData } from "./figureMeshData";
 type V = [number, number, number];
 type Box = [number, number, number, number, number, number];
 const PAINT: V = [0.91, 0.92, 0.93], GLASS: V = [0.075, 0.12, 0.16];
@@ -74,6 +75,14 @@ class Mesh {
         this.face([point(cursor+start,row),point(cursor+col+1,row),point(cursor+col+1,row+1),point(cursor+start,row+1)],color);
       }
       cursor+=g[0].length+1;
+    }
+  }
+  /** A modelled figure, moved by (dx, dy, dz). Its winding is flipped if the axis change mirrored it. */
+  figure(f: FigureData, dx = 0, dy = 0, dz = 0) {
+    for (const k of f.i) {
+      this.p.push(f.p[k*3]+dx, f.p[k*3+1]+dy, f.p[k*3+2]+dz);
+      this.n.push(f.n[k*3], f.n[k*3+1], f.n[k*3+2]);
+      this.c.push(f.c[k*3], f.c[k*3+1], f.c[k*3+2]); this.uv.push(0,0);
     }
   }
   geometry() {return new Geometry({topology:"triangle-list", attributes:{
@@ -214,28 +223,22 @@ function mrt():Geometry {
   return m.geometry();
 }
 
-const CYCLE: Box[] = [
+// The bicycle is boxes; the person on it and the person on foot are modelled figures.
+const BICYCLE: Box[] = [
   // wheels (thin verticals)
   [0, 0.55, 0, 0.12, 0.75, 0.75], [0, -0.55, 0, 0.12, 0.75, 0.75],
   // frame
   [0, 0, 0.4, 0.14, 1.15, 0.3],
   // handlebar
   [0, 0.5, 0.95, 0.55, 0.1, 0.12],
-  // rider torso + head
-  [0, -0.15, 0.75, 0.42, 0.5, 0.75],
-  [0, -0.1, 1.55, 0.3, 0.3, 0.3],
 ];
-
-const WALK: Box[] = [
-  // legs
-  [-0.11, 0, 0, 0.16, 0.22, 0.5], [0.11, 0, 0, 0.16, 0.22, 0.5],
-  // torso
-  [0, 0, 0.5, 0.5, 0.28, 0.65],
-  // arms
-  [-0.31, 0, 0.55, 0.12, 0.2, 0.55], [0.31, 0, 0.55, 0.12, 0.2, 0.55],
-  // head
-  [0, 0, 1.2, 0.3, 0.3, 0.32],
-];
+function walker(): Geometry { const m = new Mesh(); m.figure(WALKER); return m.geometry(); }
+function cyclist(): Geometry {
+  const m = new Mesh();
+  for (const b of BICYCLE) m.box(...b);
+  m.figure(RIDER, 0, -0.12, 0.22);
+  return m.geometry();
+}
 
 export type VehicleKind = "car" | "bus" | "mrt" | "walk" | "cycle";
 
@@ -245,8 +248,8 @@ export function buildVehicleMeshes(): Record<VehicleKind, Geometry> {
     car: car(),
     bus: bus(),
     mrt: mrt(),
-    walk: buildGeometry(WALK),
-    cycle: buildGeometry(CYCLE),
+    walk: walker(),
+    cycle: cyclist(),
   };
 }
 

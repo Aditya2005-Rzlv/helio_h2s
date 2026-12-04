@@ -19,7 +19,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * HELIO Suggest-Changes: engine-scored recommendations under a budget.
+ * HELIOS Suggest-Changes: engine-scored recommendations under a budget.
  * Frozen JSON only; every candidate goes through the real simulation.
  */
 export async function POST(req: NextRequest) {

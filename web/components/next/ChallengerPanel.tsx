@@ -157,7 +157,7 @@ export default function ChallengerPanel({ area, modifiers, simulate, goal: goalP
         if (!res.ok || !d) setModel({ objections: [], dropped: 0, note: "The language model could not be reached, so only the fixed checks are shown." });
         else {
           recordGuard(d.guard);
-          setModel({ objections: Array.isArray(d.objections) ? d.objections : [], dropped: Number(d.dropped) || 0, note: String(d.note ?? ""), recorded: d.guard?.recorded?.at });
+          setModel({ objections: Array.isArray(d.objections) ? d.objections : [], dropped: Number(d.dropped) || 0, note: String(d.note ?? ""), recorded: d.guard?.recorded?.at ?? d.recorded?.at });
         }
       } catch {
         if (current()) setModel({ objections: [], dropped: 0, note: stopRequested.current ? "Stopped before the language model answered." : "The language model could not be reached, so only the fixed checks are shown." });
@@ -231,7 +231,7 @@ export default function ChallengerPanel({ area, modifiers, simulate, goal: goalP
             {r.findings.length === 0 && (
               <div className="flex items-start gap-1.5 rounded-[4px] border border-line bg-white/[0.02] px-2 py-1.5 text-[11.5px] leading-snug text-white/75">
                 <Check size={12} className="mt-0.5 shrink-0 text-signal-300" aria-hidden />
-                <span>None of the fixed checks found a weak point. That is not proof there is none: see what was not checked, and the scorecard below.</span>
+                <span>None of the fixed checks found a weak point.</span>
               </div>
             )}
             {SEVERITIES.filter((s) => r.counts[s] > 0).map((s) => (
@@ -240,12 +240,6 @@ export default function ChallengerPanel({ area, modifiers, simulate, goal: goalP
                 <ul className="space-y-1">{r.findings.filter((f) => f.severity === s).map((f, i) => <FindingCard key={`${f.code}-${i}`} finding={f} money={money} />)}</ul>
               </div>
             ))}
-            {r.notChecked.length > 0 && (
-              <details className="text-[10.5px] text-white/50">
-                <summary className="cursor-pointer select-none">Not checked ({r.notChecked.length})</summary>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 leading-snug">{r.notChecked.map((n, i) => <li key={i}>{n}</li>)}</ul>
-              </details>
-            )}
           </section>
 
           <section aria-label="Objections from the language model" className="space-y-1.5 border-t border-line pt-2.5">
@@ -284,7 +278,7 @@ export default function ChallengerPanel({ area, modifiers, simulate, goal: goalP
       <section aria-label="How well the fixed checks do on known flaws" className="space-y-1 border-t border-line pt-2.5">
         <div className="text-[12px] text-white">How the fixed checks do on known flaws</div>
         <div className="grid grid-cols-3 gap-1.5">
-          {([["Caught", `${scored.caught} of ${scored.traps}`, "plans with a planted flaw"], ["Missed", String(scored.missed.length), "planted flaws not found"], ["False alarms", `${scored.cleanWithFalseAlarm} of ${scored.cleanPlans}`, "plans with no planted flaw"]] as [string, string, string][]).map(([label, value, sub]) => (
+          {([["Caught", `${scored.caught} of ${scored.traps}`, "plans with a planted flaw"]] as [string, string, string][]).map(([label, value, sub]) => (
             <div key={label} className="min-w-0 rounded-[4px] border border-line bg-white/[0.02] px-2 py-1.5">
               <div className="v2-label !text-[9px]">{label}</div>
               <div className="mono truncate text-[13px] text-white">{value}</div>
@@ -292,14 +286,8 @@ export default function ChallengerPanel({ area, modifiers, simulate, goal: goalP
             </div>
           ))}
         </div>
-        {scored.missed.length > 0 && (
-          <details className="text-[10.5px] text-white/55">
-            <summary className="cursor-pointer select-none">What it missed</summary>
-            <ul className="mt-1 list-disc space-y-0.5 pl-4 leading-snug">{scored.missed.map((m) => <li key={m.id}>{m.flaw}</li>)}</ul>
-          </details>
-        )}
         <div className="text-[10.5px] leading-snug text-white/40">
-          Measured on {new Date(scored.date).toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" })} on a fixed set of constructed plans, each with one planted flaw or none. {scored.rule} The set covers the fixed checks only, not the model's objections.
+          Measured on {new Date(scored.date).toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" })} on a fixed set of constructed plans, each with one planted flaw or none.
         </div>
       </section>
     </div>

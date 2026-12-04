@@ -14,7 +14,7 @@ import { loadGoogleMaps } from '@/lib/google-maps';
 import IndiaUrbanMap, { type UrbanLayer } from './IndiaUrbanMap';
 import { useFlags } from '@/lib/next/flags';
 import type { PlanSite } from '@/components/next/IndiaEarlyWarning';
-// HELIOS: only loaded and shown when the indiaWarning switch is on.
+// HELIOS Next: only loaded and shown when the indiaWarning switch is on.
 const IndiaEarlyWarning=dynamic(()=>import('@/components/next/IndiaEarlyWarning'),{ssr:false});
 const WarningTriggerPanel=dynamic(()=>import('@/components/next/WarningTriggerPanel'),{ssr:false});
 
@@ -83,7 +83,7 @@ export default function IndiaUrbanWorkspace({city}:{city:IndiaCity}){
    const p=roofPolygon(points,city.bounds);invalidateAi();setVertices(points);setFocus(p.center);setDrawing(false);setError('');setRun(null);setPlanNote('');
   }catch(e){setError(fieldError(e));}
  };
- // HELIOS (indiaWarning): a warning grid cell is about 4 km², the sandbox takes at most 10 ha,
+ // HELIOS Next (indiaWarning): a warning grid cell is about 4 km², the sandbox takes at most 10 ha,
  // so place a 300 m square (9 ha) at the cell centre through the normal study-area path.
  const planHere=(s:PlanSite)=>{
   const dLat=150/111320,dLng=150/(111320*Math.cos(s.lat*Math.PI/180));

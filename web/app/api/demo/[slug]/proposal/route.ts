@@ -24,7 +24,7 @@ export async function GET(
   _req: Request,
   ctx: { params: { slug: string } }
 ) {
-  const p = path.join(DEMO_DIR, `${ctx.params.slug}-proposal.txt`);
+  const p = path.join(DEMO_DIR, `${ctx.params.slug}-proposal.md`);
   let text: string;
   try {
     text = await fs.readFile(p, "utf-8");

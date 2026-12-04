@@ -18,6 +18,8 @@ export interface LiveEditHandlers {
   /** Step the plan history back; false when there is nothing to undo. */
   onUndo: () => boolean;
   onRedo: () => boolean;
+  /** A change was refused at this place (it cannot be built there, or it fails the whole-life gate). */
+  onRefused?: (pos: LngLat) => void;
 }
 
 /**
@@ -36,6 +38,7 @@ export function applyLiveEdit(name: string, args: Record<string, unknown>, state
   if (run.state.year !== state.year) handlers.onYear(run.state.year);
   if (run.state.selectedId !== state.selectedId) handlers.onSelect(run.state.selectedId);
   if (run.lookAt) handlers.onLookAt(run.lookAt);
+  if (run.refusedAt) handlers.onRefused?.(run.refusedAt);
   for (let i = 0; i < Math.abs(run.historySteps); i++) {
     const done = run.historySteps < 0 ? handlers.onUndo() : handlers.onRedo();
     lines.push(done ? (run.historySteps < 0 ? "Undone." : "Redone.") : run.historySteps < 0 ? "Nothing to undo." : "Nothing to redo.");
@@ -50,16 +53,26 @@ export function applyLiveEdit(name: string, args: Record<string, unknown>, state
   };
 }
 
-/** Stations and bus stops of an area, as the text chat loads them (GET /api/district/{id}). */
+/**
+ * Stations and bus stops of an area, as the text chat loads them (GET /api/district/{id}).
+ * The list is loaded once per page, so a failed or empty answer is tried again twice before giving
+ * up; without it no named place can be resolved for the rest of the visit.
+ */
 export async function fetchAreaPlaces(areaId: string, signal?: AbortSignal): Promise<Place[]> {
-  try {
-    const r = await fetch(`/api/district/${encodeURIComponent(areaId)}`, { signal });
-    if (!r.ok) return [];
-    const d = await r.json();
-    return (d?.nodes ?? [])
-      .filter((n: any) => n?.name && n.lat && n.lng)
-      .map((n: any): Place => ({ name: String(n.name), type: n.type === "TRAIN" ? "station" : "bus_stop", pos: [n.lng, n.lat] as LngLat }));
-  } catch {
-    return [];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 1500 * attempt));
+    if (signal?.aborted) return [];
+    try {
+      const r = await fetch(`/api/district/${encodeURIComponent(areaId)}`, { signal });
+      if (!r.ok) continue;
+      const d = await r.json();
+      const places = (d?.nodes ?? [])
+        .filter((n: any) => n?.name && n.lat && n.lng)
+        .map((n: any): Place => ({ name: String(n.name), type: n.type === "TRAIN" ? "station" : "bus_stop", pos: [n.lng, n.lat] as LngLat }));
+      if (places.length) return places;
+    } catch {
+      if (signal?.aborted) return [];
+    }
   }
+  return [];
 }

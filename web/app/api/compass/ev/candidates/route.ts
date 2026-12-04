@@ -4,7 +4,7 @@ import path from "path";
 
 export const runtime = "nodejs";
 
-/** HELIO-recommended EV charging opportunity zones (frozen offline artifact; Jurong East only so far). */
+/** HELIOS-recommended EV charging opportunity zones (frozen offline artifact; Jurong East only so far). */
 export async function GET(req: NextRequest) {
   const area = req.nextUrl.searchParams.get("area") || "jurong_east";
   if (area !== "jurong_east") return NextResponse.json({ sites: [], note: "EV site screening has only been run for Jurong East." });

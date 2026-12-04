@@ -65,7 +65,7 @@ export default function CapabilityPanel({ geometry, startYear, endYear, currency
     geometry.type === "Point" ? "point" : geometry.type === "LineString" ? "corridor" : "zone";
 
   return (
-    <div className="glass rounded-2xl p-4 w-[300px] shadow-panel">
+    <div className="glass rounded-2xl p-5 w-[min(92vw,440px)] shrink-0 shadow-panel">
       <div className="font-display text-sm text-white">What does this {geomName} do?</div>
       <div className="text-white/45 text-[11px] mt-0.5 mb-3">
         Capabilities change the world — agents decide the outcome.
@@ -78,7 +78,7 @@ export default function CapabilityPanel({ geometry, startYear, endYear, currency
         className="w-full mb-3 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder:text-white/30 outline-none focus:border-solar-400/50"
       />
 
-      <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+      <div className="space-y-1.5 max-h-[34vh] overflow-y-auto pr-1">
         {CAPABILITIES.map((c) => {
           const on = picked.includes(c.id);
           return (

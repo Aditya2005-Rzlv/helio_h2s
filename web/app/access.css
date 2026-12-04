@@ -1,0 +1,121 @@
+/* Text size and contrast chosen in the accessibility panel (lib/next/accessPrefs.ts).
+   The size rules are generated: every text size the pages use, times the chosen scale, with a floor
+   of 12 px so the smallest labels gain the most. Headings above 30 px are left alone. */
+
+html[data-text="1"] .text-\[7\.5px\] { font-size: 11.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[8px\] { font-size: 11.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[8\.5px\] { font-size: 11.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[9px\] { font-size: 11.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[9\.5px\] { font-size: 11.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[10px\] { font-size: 11.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[10\.5px\] { font-size: 12px; line-height: 1.4; }
+html[data-text="1"] .text-\[11px\] { font-size: 12.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[11\.5px\] { font-size: 13px; line-height: 1.4; }
+html[data-text="1"] .text-\[12px\] { font-size: 14px; line-height: 1.4; }
+html[data-text="1"] .text-\[12\.5px\] { font-size: 14.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[13px\] { font-size: 15px; line-height: 1.4; }
+html[data-text="1"] .text-\[13\.5px\] { font-size: 15.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[14px\] { font-size: 16px; line-height: 1.4; }
+html[data-text="1"] .text-\[15px\] { font-size: 17px; line-height: 1.4; }
+html[data-text="1"] .text-\[16px\] { font-size: 18.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[17px\] { font-size: 19.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[18px\] { font-size: 20.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[19px\] { font-size: 22px; line-height: 1.4; }
+html[data-text="1"] .text-\[20px\] { font-size: 23px; line-height: 1.4; }
+html[data-text="1"] .text-\[22px\] { font-size: 25.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[24px\] { font-size: 27.5px; line-height: 1.4; }
+html[data-text="1"] .text-\[26px\] { font-size: 30px; line-height: 1.4; }
+html[data-text="1"] .text-\[28px\] { font-size: 32px; line-height: 1.4; }
+html[data-text="1"] .text-\[30px\] { font-size: 34.5px; line-height: 1.4; }
+html[data-text="1"] .text-xs { font-size: 14px; line-height: 1.45; }
+html[data-text="1"] .text-sm { font-size: 16px; line-height: 1.45; }
+html[data-text="1"] .text-base { font-size: 18.5px; line-height: 1.45; }
+html[data-text="1"] .text-lg { font-size: 20.5px; line-height: 1.45; }
+html[data-text="1"] .text-xl { font-size: 23px; line-height: 1.45; }
+html[data-text="1"] .text-2xl { font-size: 27.5px; line-height: 1.45; }
+html[data-text="1"] .v2-btn, html[data-text="1"] .v2-btn-primary { font-size: 14px; height: auto; min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+html[data-text="1"] select, html[data-text="1"] input, html[data-text="1"] textarea { font-size: 14px; }
+
+html[data-text="2"] .text-\[7\.5px\] { font-size: 12.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[8px\] { font-size: 12.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[8\.5px\] { font-size: 12.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[9px\] { font-size: 12.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[9\.5px\] { font-size: 12.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[10px\] { font-size: 13px; line-height: 1.4; }
+html[data-text="2"] .text-\[10\.5px\] { font-size: 13.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[11px\] { font-size: 14.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[11\.5px\] { font-size: 15px; line-height: 1.4; }
+html[data-text="2"] .text-\[12px\] { font-size: 15.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[12\.5px\] { font-size: 16px; line-height: 1.4; }
+html[data-text="2"] .text-\[13px\] { font-size: 17px; line-height: 1.4; }
+html[data-text="2"] .text-\[13\.5px\] { font-size: 17.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[14px\] { font-size: 18px; line-height: 1.4; }
+html[data-text="2"] .text-\[15px\] { font-size: 19.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[16px\] { font-size: 21px; line-height: 1.4; }
+html[data-text="2"] .text-\[17px\] { font-size: 22px; line-height: 1.4; }
+html[data-text="2"] .text-\[18px\] { font-size: 23.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[19px\] { font-size: 24.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[20px\] { font-size: 26px; line-height: 1.4; }
+html[data-text="2"] .text-\[22px\] { font-size: 28.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[24px\] { font-size: 31px; line-height: 1.4; }
+html[data-text="2"] .text-\[26px\] { font-size: 34px; line-height: 1.4; }
+html[data-text="2"] .text-\[28px\] { font-size: 36.5px; line-height: 1.4; }
+html[data-text="2"] .text-\[30px\] { font-size: 39px; line-height: 1.4; }
+html[data-text="2"] .text-xs { font-size: 15.5px; line-height: 1.45; }
+html[data-text="2"] .text-sm { font-size: 18px; line-height: 1.45; }
+html[data-text="2"] .text-base { font-size: 21px; line-height: 1.45; }
+html[data-text="2"] .text-lg { font-size: 23.5px; line-height: 1.45; }
+html[data-text="2"] .text-xl { font-size: 26px; line-height: 1.45; }
+html[data-text="2"] .text-2xl { font-size: 31px; line-height: 1.45; }
+html[data-text="2"] .v2-btn, html[data-text="2"] .v2-btn-primary { font-size: 15.5px; height: auto; min-height: 39px; padding-top: 4px; padding-bottom: 4px; }
+html[data-text="2"] select, html[data-text="2"] input, html[data-text="2"] textarea { font-size: 15.5px; }
+
+html[data-text="3"] .text-\[7\.5px\] { font-size: 14px; line-height: 1.4; }
+html[data-text="3"] .text-\[8px\] { font-size: 14px; line-height: 1.4; }
+html[data-text="3"] .text-\[8\.5px\] { font-size: 14px; line-height: 1.4; }
+html[data-text="3"] .text-\[9px\] { font-size: 14px; line-height: 1.4; }
+html[data-text="3"] .text-\[9\.5px\] { font-size: 14px; line-height: 1.4; }
+html[data-text="3"] .text-\[10px\] { font-size: 15px; line-height: 1.4; }
+html[data-text="3"] .text-\[10\.5px\] { font-size: 16px; line-height: 1.4; }
+html[data-text="3"] .text-\[11px\] { font-size: 16.5px; line-height: 1.4; }
+html[data-text="3"] .text-\[11\.5px\] { font-size: 17px; line-height: 1.4; }
+html[data-text="3"] .text-\[12px\] { font-size: 18px; line-height: 1.4; }
+html[data-text="3"] .text-\[12\.5px\] { font-size: 19px; line-height: 1.4; }
+html[data-text="3"] .text-\[13px\] { font-size: 19.5px; line-height: 1.4; }
+html[data-text="3"] .text-\[13\.5px\] { font-size: 20px; line-height: 1.4; }
+html[data-text="3"] .text-\[14px\] { font-size: 21px; line-height: 1.4; }
+html[data-text="3"] .text-\[15px\] { font-size: 22.5px; line-height: 1.4; }
+html[data-text="3"] .text-\[16px\] { font-size: 24px; line-height: 1.4; }
+html[data-text="3"] .text-\[17px\] { font-size: 25.5px; line-height: 1.4; }
+html[data-text="3"] .text-\[18px\] { font-size: 27px; line-height: 1.4; }
+html[data-text="3"] .text-\[19px\] { font-size: 28.5px; line-height: 1.4; }
+html[data-text="3"] .text-\[20px\] { font-size: 30px; line-height: 1.4; }
+html[data-text="3"] .text-\[22px\] { font-size: 33px; line-height: 1.4; }
+html[data-text="3"] .text-\[24px\] { font-size: 36px; line-height: 1.4; }
+html[data-text="3"] .text-\[26px\] { font-size: 39px; line-height: 1.4; }
+html[data-text="3"] .text-\[28px\] { font-size: 42px; line-height: 1.4; }
+html[data-text="3"] .text-\[30px\] { font-size: 45px; line-height: 1.4; }
+html[data-text="3"] .text-xs { font-size: 18px; line-height: 1.45; }
+html[data-text="3"] .text-sm { font-size: 21px; line-height: 1.45; }
+html[data-text="3"] .text-base { font-size: 24px; line-height: 1.45; }
+html[data-text="3"] .text-lg { font-size: 27px; line-height: 1.45; }
+html[data-text="3"] .text-xl { font-size: 30px; line-height: 1.45; }
+html[data-text="3"] .text-2xl { font-size: 36px; line-height: 1.45; }
+html[data-text="3"] .v2-btn, html[data-text="3"] .v2-btn-primary { font-size: 18px; height: auto; min-height: 45px; padding-top: 4px; padding-bottom: 4px; }
+html[data-text="3"] select, html[data-text="3"] input, html[data-text="3"] textarea { font-size: 18px; }
+
+/* High contrast: no faint text, stronger edges, a thicker focus ring, solid panels. */
+html[data-contrast="high"] [class*="text-white/"]:not([class*="hover:text-white/"]):not([class*="placeholder:text-white/"]):not([class*="disabled:text-white/"]),
+html[data-contrast="high"] .text-white\/20, html[data-contrast="high"] .text-white\/25, html[data-contrast="high"] .text-white\/30,
+html[data-contrast="high"] .text-white\/35, html[data-contrast="high"] .text-white\/40, html[data-contrast="high"] .text-white\/45,
+html[data-contrast="high"] .text-white\/50, html[data-contrast="high"] .text-white\/55, html[data-contrast="high"] .text-white\/60,
+html[data-contrast="high"] .text-white\/65, html[data-contrast="high"] .text-white\/70, html[data-contrast="high"] .text-white\/75,
+html[data-contrast="high"] .text-white\/80, html[data-contrast="high"] .text-white\/85 { color: #fff; }
+html[data-contrast="high"] .v2-readable [class*="text-white/"] { color: #fff; }
+html[data-contrast="high"] { --line: rgba(255, 255, 255, 0.55); --line-strong: #fff; --text-dim: #fff; }
+html[data-contrast="high"] .border-line, html[data-contrast="high"] [class*="border-white/"] { border-color: rgba(255, 255, 255, 0.6); }
+html[data-contrast="high"] .v2-btn { color: #fff; border-color: rgba(255, 255, 255, 0.7); }
+html[data-contrast="high"] .v2-panel, html[data-contrast="high"] .glass, html[data-contrast="high"] header { background-color: #000; backdrop-filter: none; }
+html[data-contrast="high"] ::placeholder { color: rgba(255, 255, 255, 0.8); }
+html[data-contrast="high"] :focus-visible, html[data-contrast="high"] .v2 :focus-visible { outline: 3px solid #ffe14d; outline-offset: 2px; }
+html[data-contrast="high"] a { text-decoration: underline; }

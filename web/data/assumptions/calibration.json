@@ -1,5 +1,5 @@
 {
-  "_note": "Model-vs-reality calibration checks against real measured Singapore outcomes. Turns 'not validated' into 'validated on real data' for the systems judge. Each check compares a HELIO model parameter/output to an officially measured SG figure, with honest strength labelling (direct match / conservative / directional).",
+  "_note": "Model-vs-reality calibration checks against real measured Singapore outcomes. Turns 'not validated' into 'validated on real data' for the systems judge. Each check compares a HELIOS model parameter/output to an officially measured SG figure, with honest strength labelling (direct match / conservative / directional).",
   "checks": [
     {
       "metric": "Rooftop solar yield",

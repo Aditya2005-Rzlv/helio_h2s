@@ -1,0 +1,1197 @@
+{
+ "updated": "2026-12-03",
+ "sections": [
+  {
+   "title": "Newest",
+   "rows": [
+    {
+     "name": "Our language model inside the browser",
+     "detail": "The fine-tuned Gemma runs in the browser tab itself (WebGPU). On the live site it loaded in 8.5 seconds and read six instructions correctly at about 0.3 seconds each, with nothing sent to a server."
+    },
+    {
+     "name": "Google's decision model",
+     "detail": "Gemini Decision 1 picks the chat tool in about a quarter of a second and shows its probability under each answer. In the site photo check it gives a probability for each expected item. It advises; the two readers and the approver still decide"
+    },
+    {
+     "name": "Measured token saving",
+     "detail": "83% fewer input tokens an instruction with our own reader (median 239 against 1,418 for the Gemini request), measured over the 188 hard instructions"
+    },
+    {
+     "name": "Gaia",
+     "detail": "The assistant is named Gaia in chat and voice and answers to \"Hey Gaia\""
+    },
+    {
+     "name": "Gaia argues back",
+     "detail": "When a change does little over ten years, Gaia says so with the figure and offers the better option"
+    },
+    {
+     "name": "Herald, the news agent",
+     "detail": "Paste a headline; Herald reads it, checks it, asks you to confirm and runs it as an event, showing each step. The Strait of Hormuz example is one click"
+    },
+    {
+     "name": "Live public opinion",
+     "detail": "A web search for what people are saying about the area now (Reddit, forums, news comments), shown with links and the time it ran"
+    },
+    {
+     "name": "Shared database for everything residents touch",
+     "detail": "Votes, payment records, food triggers, the budget game, shared plan pages and the approvals record are all in Firestore, so every phone sees the same numbers and nothing is lost on a restart"
+    },
+    {
+     "name": "PayPal on the live site",
+     "detail": "Connected to PayPal's test system. A test hold was placed and released on the live site"
+    },
+    {
+     "name": "Bangkok home roof, start to finish",
+     "detail": "Pick a roof, see three checked installers, the tax deduction and buy-back that apply (with official sources), then place a US$50 survey deposit as a PayPal test hold"
+    },
+    {
+     "name": "Map in words on every map page",
+     "detail": "\"Describe the map\" button and skip links on the flood, food, travel and Hanoi pages, as well as Singapore"
+    },
+    {
+     "name": "The world pulses",
+     "detail": "Each accepted change sends a ring out from where it was placed; people who switched flash; a refused change pulses red"
+    },
+    {
+     "name": "Camera flights and wipes",
+     "detail": "The camera flies into each change and between places; a circle wipe marks the move from one person's view to the next"
+    },
+    {
+     "name": "Walkthrough page",
+     "detail": "/walkthrough steps through a full run with the arrow keys"
+    },
+    {
+     "name": "Top bar holds its size",
+     "detail": "The bar picks one layout for the window width and keeps it"
+    },
+    {
+     "name": "Tool server for other AI agents",
+     "detail": "All 11 tools answer on the live site"
+    },
+    {
+     "name": "Impact figures",
+     "detail": "The example plan (two EV hubs) avoids 2,312 tonnes of CO2 by 2036 (range 1,618 to 3,121) at S$414 a tonne. One 8.4 kW Bangkok home roof saves 6.5 tonnes of CO2 and about 49,000 baht a year, and pays back in 4.7 years with the tax deduction"
+    },
+    {
+     "name": "Automated checks",
+     "detail": "3,657 checks on the newer features pass, none fail"
+    }
+   ]
+  },
+  {
+   "title": "Our own trained and fitted models",
+   "rows": [
+    {
+     "name": "Fine-tuned small language model",
+     "detail": "Gemma 3 270M, fully fine-tuned on 6,000 plan instructions (69 minutes on a laptop). Reads \"add a cycle lane from A to B\" into a tool call. 61 of 72 held out, 98 of 188 on the hard set. Live in the chat as a tick box and as the fallback when Gemini is down. Runs in the browser at about 0.3 s a reply (60 of 72), and as a private cloud service that sleeps when idle (4 to 6 s a reply)"
+    },
+    {
+     "name": "Instant instruction reader",
+     "detail": "Classic text model, in the browser, under a millisecond, 72 of 72 held out, 95 of 188 hard set"
+    },
+    {
+     "name": "Hard test set for the chat",
+     "detail": "188 hand-written instructions in 11 categories with leak checks; live Gemini route scores 135 of 188"
+    },
+    {
+     "name": "Fast plan scorer",
+     "detail": "Gradient-boosted model (500 trees, 85 features) trained on 3,200 full engine runs, tested on 800 unseen; ranks options before the full run"
+    },
+    {
+     "name": "Travel choice model, fitted",
+     "detail": "Nested logit fitted to census travel-to-work tables by planning area, checked on areas held out"
+    },
+    {
+     "name": "India travel fit",
+     "detail": "10 Indian cities fitted to the 2025-26 national household travel survey"
+    },
+    {
+     "name": "Travel back-tests",
+     "detail": "Run against real fare changes and metro openings"
+    },
+    {
+     "name": "Harvest forecast",
+     "detail": "District yield forecast for India, back-tested 2008 to 2024"
+    },
+    {
+     "name": "Harvest range model",
+     "detail": "Calibrated range; 80% range held the real figure 83.5% of the time on 7,716 held-out district-years"
+    },
+    {
+     "name": "Forecast against Google TimesFM",
+     "detail": "The harvest forecast scored against Google's TimesFM and three simple baselines, losses shown"
+    },
+    {
+     "name": "Where the forecast was wrong",
+     "detail": "A map of past misses by district and year"
+    },
+    {
+     "name": "Household calibration",
+     "detail": "Food model's household settings checked against national survey tables, 699 rows"
+    },
+    {
+     "name": "Roof type reader",
+     "detail": "Reads roof type from a satellite image"
+    },
+    {
+     "name": "Adoption curves",
+     "detail": "Bass diffusion curves estimated for solar and electric vehicles"
+    },
+    {
+     "name": "Local large model",
+     "detail": "Gemma served on the machine for rule drafting and resident voices, with a hosted fallback"
+    }
+   ]
+  },
+  {
+   "title": "Simulation engines",
+   "rows": [
+    {
+     "name": "District engine (Singapore)",
+     "detail": "Year by year 2026 to 2036, with and without the plan, 55 planning areas"
+    },
+    {
+     "name": "Policy pathways",
+     "detail": "The city changes on its own each year under Singapore Green Plan pathways; the plan is measured against that"
+    },
+    {
+     "name": "Access model",
+     "detail": "How long residents take to reach a bus stop or station, and how that changes with a new stop or link"
+    },
+    {
+     "name": "Whole-island living world",
+     "detail": "Every building in Singapore drawn; traffic and people move on real routes"
+    },
+    {
+     "name": "Flood solver",
+     "detail": "Water routed over a terrain grid hour by hour from rain, river inflow and drainage"
+    },
+    {
+     "name": "Flood re-runs",
+     "detail": "Hat Yai November 2025 and Kerala August 2018, checked against satellite flood maps and river gauges"
+    },
+    {
+     "name": "Flood what-ifs",
+     "detail": "Detention basin, wider channel, permeable ground"
+    },
+    {
+     "name": "People in a flood",
+     "detail": "Who leaves, walks out, waits upstairs, needs a boat; by warning channel and lead time"
+    },
+    {
+     "name": "Flood and food access",
+     "detail": "How many people cannot reach a ration shop, and how much grain is cut off"
+    },
+    {
+     "name": "Flood to food chain",
+     "detail": "Fields, harvest, rice price, food within reach, what people do; each step with a range"
+    },
+    {
+     "name": "Food engine (India)",
+     "detail": "Harvest, price, households cutting meals, children at risk, by district"
+    },
+    {
+     "name": "Food decision search",
+     "detail": "Adds whichever decision protects the most people per rupee until the money runs out"
+    },
+    {
+     "name": "City food access under a warning",
+     "detail": "Who loses reach to a food shop in a heat or heavy-rain warning"
+    },
+    {
+     "name": "Singapore food imports",
+     "detail": "Five everyday foods: what a source country cutting exports does, drawn as arcs on a map"
+    },
+    {
+     "name": "Rooftop and building farms",
+     "detail": "How much of its residents' vegetables a building could grow, yield and cost"
+    },
+    {
+     "name": "City travel what-if",
+     "detail": "Seven ways of travelling including motorcycles and auto-rickshaws; fares, fuel, new rail, electric two- and three-wheelers"
+    },
+    {
+     "name": "Rooftop solar",
+     "detail": "Per-roof size, yield, payback and carbon for Bangkok and Indian cities; draw a roof where there is no data"
+    },
+    {
+     "name": "Panel layout on the roof",
+     "detail": "Google's suggested panel positions drawn on the roof"
+    },
+    {
+     "name": "Roof before and after picture",
+     "detail": "An AI-edited aerial picture of the roof with panels on it"
+    },
+    {
+     "name": "Aerial fly-by",
+     "detail": "A fly-by video of the building where Google has one"
+    },
+    {
+     "name": "Site context",
+     "detail": "Air, heat and surroundings for the chosen site, with street view"
+    },
+    {
+     "name": "Hourly solar output",
+     "detail": "Temperature-corrected, hour by hour"
+    },
+    {
+     "name": "Site energy dispatch",
+     "detail": "Hour-by-hour optimiser for rooftop solar, battery and flexible EV charging at one site"
+    },
+    {
+     "name": "Charger sizing",
+     "detail": "Queueing model for how many chargers a site needs"
+    },
+    {
+     "name": "Haze",
+     "detail": "Smoke haze as an event; cuts solar yield and changes travel"
+    },
+    {
+     "name": "Street shade and heat stress",
+     "detail": "Building shadows on each street hour by hour, and felt heat for a pedestrian in sun and shade"
+    },
+    {
+     "name": "Hanoi EV charging",
+     "detail": "Sites, charging hours, grid carbon on a coal-heavy grid; where charging coverage is missing"
+    },
+    {
+     "name": "Hanoi ring-road ban",
+     "detail": "What a petrol motorcycle ban inside the ring road does"
+    },
+    {
+     "name": "Hanoi charger portfolio",
+     "detail": "Picks the set of charging sites that does most under a budget"
+    },
+    {
+     "name": "Hanoi site analysis",
+     "detail": "Street view and satellite of a candidate site read by a vision model"
+    },
+    {
+     "name": "India urban sandbox",
+     "detail": "One site in an Indian city: heat, flooding and rooftops by ward"
+    },
+    {
+     "name": "India early warning",
+     "detail": "Heat and heavy-rain warning grid for India, summarised for a place"
+    }
+   ]
+  },
+  {
+   "title": "Events you can inject",
+   "rows": [
+    {
+     "name": "Event physics",
+     "detail": "Heatwave, monsoon, oil price spike, pandemic, grid carbon spike, haze, new rail loop, each as multipliers on the same world"
+    },
+    {
+     "name": "Real news events",
+     "detail": "Singapore fares up 7% from 26 Dec 2026; September 2026 haze"
+    },
+    {
+     "name": "Live haze reading",
+     "detail": "Today's air reading applied as an event"
+    },
+    {
+     "name": "News to event (Herald)",
+     "detail": "A pasted headline becomes a validated event, with each step shown"
+    },
+    {
+     "name": "Break my plan",
+     "detail": "Every event and every pair of events run against the plan"
+    }
+   ]
+  },
+  {
+   "title": "Uncertainty and decision maths",
+   "rows": [
+    {
+     "name": "Uncertainty band",
+     "detail": "Repeated draws over assumed values; every headline number shown as a range"
+    },
+    {
+     "name": "Full re-simulation draws",
+     "detail": "The real agent simulation re-run for every draw"
+    },
+    {
+     "name": "Repeatable randomness",
+     "detail": "The same plan always gets the same band"
+    },
+    {
+     "name": "Structured sampling",
+     "detail": "Latin Hypercube sampling with correlated inputs"
+    },
+    {
+     "name": "Global sensitivity",
+     "detail": "Which inputs drive the answer across the whole range (Sobol, on a statistical stand-in for the simulator)"
+    },
+    {
+     "name": "Sensitivity chart",
+     "detail": "Which single assumption moves the answer most"
+    },
+    {
+     "name": "Value of information",
+     "detail": "The formal fund, study or defer gate: is more study worth its cost"
+    },
+    {
+     "name": "Risk-aware portfolio",
+     "detail": "Picks a package under a budget that limits the bad tail, not just the average"
+    },
+    {
+     "name": "Trade-off chart",
+     "detail": "Carbon, heat and cost plotted without collapsing them into one score"
+    },
+    {
+     "name": "Rank stability",
+     "detail": "Re-ranks the top options under other behaviour settings"
+    },
+    {
+     "name": "Welfare check",
+     "detail": "Who gains and loses time and money under a change"
+    },
+    {
+     "name": "Finance",
+     "detail": "Cost, payback, benefit to cost; verdict by cost per tonne"
+    },
+    {
+     "name": "Carbon price what-if",
+     "detail": "Changes cost per tonne and payback"
+    },
+    {
+     "name": "Fleet card",
+     "detail": "Turns charging energy into a named fleet: how many vehicles, how far a day"
+    },
+    {
+     "name": "Embodied carbon",
+     "detail": "Carbon emitted to build each change, set against what it saves"
+    },
+    {
+     "name": "Regrettable-substitution check",
+     "detail": "A change that emits more to build than it saves, with no other benefit, is refused"
+    },
+    {
+     "name": "Material passport",
+     "detail": "What each change is made of, how much is recoverable, end of life"
+    },
+    {
+     "name": "Grid readiness screen",
+     "detail": "Flags charger or solar loads that usually need a substation review"
+    },
+    {
+     "name": "Effect limits",
+     "detail": "A change or event outside allowed ranges is refused with a clear message"
+    }
+   ]
+  },
+  {
+   "title": "Building a plan",
+   "rows": [
+    {
+     "name": "20 kinds of change",
+     "detail": "Cycle lane, covered walkway, trees, bus priority, bus stop, MRT station, link bridge, mobility hub, car-free zone, congestion zone, road to green, new road, walk link, mixed use, solar, EV charging, battery, rooftop farm, fare change, model-suggested EV sites"
+    },
+    {
+     "name": "Draw on the 3D map",
+     "detail": "Point, path or zone"
+    },
+    {
+     "name": "Say what an object does",
+     "detail": "After drawing, pick what the object does; its effects are built from those choices, not from a fixed menu"
+    },
+    {
+     "name": "Chat editing",
+     "detail": "\"Raise bus fares by 10%\" becomes a change; add, move, resize, retime, remove, undo, redo"
+    },
+    {
+     "name": "Any sentence to a change",
+     "detail": "Free text turned into a simulable change"
+    },
+    {
+     "name": "Live voice assistant (Gaia)",
+     "detail": "Talk to the city: adds changes, runs events, reads results aloud, and says so when a change does little"
+    },
+    {
+     "name": "Suggest changes",
+     "detail": "The optimiser proposes changes and scores each under a budget"
+    },
+    {
+     "name": "Find a plan",
+     "detail": "Budgeted search for the changes that reach a goal"
+    },
+    {
+     "name": "Three plans for one budget",
+     "detail": "Safe, Balanced and Stretch"
+    },
+    {
+     "name": "Budget game",
+     "detail": "Residents split a budget on their phone; the room's plan is compared with the search's plan"
+    },
+    {
+     "name": "Headline to simulation",
+     "detail": "Paste a news story, get the matching change or event"
+    },
+    {
+     "name": "Tabletop city",
+     "detail": "Print a map, place coloured tokens, a camera reads them into the plan"
+    },
+    {
+     "name": "Instant estimate",
+     "detail": "Fast model answers before the full run finishes"
+    },
+    {
+     "name": "Automatic routing",
+     "detail": "A line that cannot be built as drawn is moved onto a street; points go to the kerb"
+    },
+    {
+     "name": "Model-suggested EV zones",
+     "detail": "Recommended charging zones for an area"
+    },
+    {
+     "name": "Compare plan A and plan B",
+     "detail": "Side by side"
+    },
+    {
+     "name": "Carry a plan to another city",
+     "detail": "A Singapore plan scored in an Indian city"
+    },
+    {
+     "name": "Plan history",
+     "detail": "Earlier versions of the plan, one click back"
+    },
+    {
+     "name": "Diagnosis",
+     "detail": "Where the area's problems are before any plan"
+    }
+   ]
+  },
+  {
+   "title": "Seeing people and the city react",
+   "rows": [
+    {
+     "name": "3D city",
+     "detail": "Google 3D map with the plan's objects drawn in it at true scale, changing by year"
+    },
+    {
+     "name": "People on the corridors",
+     "detail": "Moving on real streets and rail, coloured by how they travel"
+    },
+    {
+     "name": "People dots, one standard",
+     "detail": "Singapore, city travel, flood, food: one dot is a stated number of people, colour is what they do, a ring marks who changed"
+    },
+    {
+     "name": "People on the map",
+     "detail": "Flood, city travel and food maps show who changed, on the map itself"
+    },
+    {
+     "name": "Year captions",
+     "detail": "The time-lapse narrated year by year"
+    },
+    {
+     "name": "24 simulated residents",
+     "detail": "A sample of a synthetic population reacts in words"
+    },
+    {
+     "name": "Ask a building",
+     "detail": "Ask any building about the plan; answered from a fixed list of facts"
+    },
+    {
+     "name": "Simulated town hall",
+     "detail": "Five residents whose stance is decided by rules, not by the AI"
+    },
+    {
+     "name": "My block",
+     "detail": "Find a building by postal code, address or name; what the plan means for it"
+    },
+    {
+     "name": "Click any building",
+     "detail": "Any building in Singapore: solar what-if from its measured roof, and its Green Mark standing"
+    },
+    {
+     "name": "Who benefits",
+     "detail": "Seniors and low-income households counted separately"
+    },
+    {
+     "name": "Public sentiment score",
+     "detail": "Stored public discussion looked up for each kind of change"
+    },
+    {
+     "name": "Public opinion, live",
+     "detail": "A web search for current discussion of the area, with links and the time it ran"
+    },
+    {
+     "name": "Nature layers",
+     "detail": "Tree cover, green and blue space, biodiversity"
+    },
+    {
+     "name": "Heat layer",
+     "detail": "Shade and felt heat by street"
+    },
+    {
+     "name": "Country hand-off",
+     "detail": "The 3D globe flies from one country to the next"
+    }
+   ]
+  },
+  {
+   "title": "Compliance and rules",
+   "rows": [
+    {
+     "name": "Rule engine",
+     "detail": "Rules are data files citing law and clause; applied to every change, building and vehicle"
+    },
+    {
+     "name": "Carbon tax, in law",
+     "detail": "Carbon Pricing Act 2018"
+    },
+    {
+     "name": "Carbon tax, proposed",
+     "detail": "The stated 2030 trajectory as a second scenario"
+    },
+    {
+     "name": "What flips if policy changes",
+     "detail": "A facility's tax, the carbon cost in electricity bills and the plan's cost per tonne under each carbon price"
+    },
+    {
+     "name": "Green Mark 2021",
+     "detail": "Energy-use tier and the energy labels that follow"
+    },
+    {
+     "name": "Vehicle Emissions Scheme 2026-27",
+     "detail": "Rebate or surcharge band"
+    },
+    {
+     "name": "EV Charging Act 2022",
+     "detail": "Which charger works need approval"
+    },
+    {
+     "name": "Energy efficiency rules 2026",
+     "detail": "Buildings in scope"
+    },
+    {
+     "name": "Climate reporting roadmap",
+     "detail": "Who must report and from when"
+    },
+    {
+     "name": "Singapore-Asia Taxonomy 2023",
+     "detail": "Green, amber or neither"
+    },
+    {
+     "name": "Carbon value of a plan",
+     "detail": "Avoided tonnes priced under each scenario"
+    },
+    {
+     "name": "Carbon accounting",
+     "detail": "Scope 1 and 2 for a building or portfolio (GHG Protocol method)"
+    },
+    {
+     "name": "Draft climate disclosure",
+     "detail": "Built from that accounting"
+    },
+    {
+     "name": "Rules desk",
+     "detail": "A local model drafts rules from the policy PDF page by page; a person reviews and promotes"
+    },
+    {
+     "name": "Two independent readings",
+     "detail": "The model's reading reconciled with the hand-encoded rule; disagreements queued for a person"
+    },
+    {
+     "name": "Worked examples as tests",
+     "detail": "A promoted rule must carry at least three"
+    },
+    {
+     "name": "Nature and physical-risk screen",
+     "detail": "Per building, against stated thresholds (TNFD \"Locate\" step)"
+    },
+    {
+     "name": "Site and rules check",
+     "detail": "Boundaries, roads, roofs, slopes, on every change as it is placed"
+    }
+   ]
+  },
+  {
+   "title": "Supplier checks (KYC-style)",
+   "rows": [
+    {
+     "name": "Supplier directory",
+     "detail": "58 suppliers in Singapore, Bangkok and Hanoi, tagged verified, partial or indicative"
+    },
+    {
+     "name": "Press and web search",
+     "detail": "Only statements tied to a returned source are kept"
+    },
+    {
+     "name": "No source, no points",
+     "detail": "A finding without a source link adds nothing"
+    },
+    {
+     "name": "Scored by fixed rules",
+     "detail": "14 published rules: certification, public-sector work, independent confirmation, adverse reports"
+    },
+    {
+     "name": "Adverse reports",
+     "detail": "Fines, lawsuits and recalls cut the score; fraud, corruption, debarment or insolvency always goes to a person"
+    },
+    {
+     "name": "Bands and confidence",
+     "detail": "Proceed, proceed with conditions, refer; confidence worked out apart from the score"
+    },
+    {
+     "name": "A person decides",
+     "detail": "Recorded against the change and shown on the passport"
+    },
+    {
+     "name": "Circular filter",
+     "detail": "Take-back, second-life reuse or recycled content"
+    },
+    {
+     "name": "Stated limits",
+     "detail": "Says plainly it is not a sanctions, legal or credit check"
+    }
+   ]
+  },
+  {
+   "title": "Trust, guardrails and records",
+   "rows": [
+    {
+     "name": "Number guard",
+     "detail": "AI text stating a number the engine did not produce is thrown away"
+    },
+    {
+     "name": "Number guard on speech",
+     "detail": "The same check on the voice assistant's spoken answers"
+    },
+    {
+     "name": "Translation number check",
+     "detail": "Translation rejected if any number differs"
+    },
+    {
+     "name": "Basis tags",
+     "detail": "Every figure marked measured, modelled or assumed"
+    },
+    {
+     "name": "Is this plan any good?",
+     "detail": "Plain verdict, what was caught, what the model cannot see"
+    },
+    {
+     "name": "Independent challenger",
+     "detail": "Fixed attacks on the plan's assumptions"
+    },
+    {
+     "name": "Failure gallery",
+     "detail": "Deliberately bad changes, showing which the tool refuses and which it misses"
+    },
+    {
+     "name": "Back-test",
+     "detail": "The engine run against real measured outcomes"
+    },
+    {
+     "name": "Checked against official figures",
+     "detail": "The model's settings and outputs beside measured Singapore figures, each marked direct, conservative or directional"
+    },
+    {
+     "name": "Evidence page",
+     "detail": "Every measured test in one place, misses left in"
+    },
+    {
+     "name": "Open Stack page",
+     "detail": "Each paid sustainability product, what HELIOS does instead from open data, where paying is still justified"
+    },
+    {
+     "name": "Glossary",
+     "detail": "Plain meaning of every term"
+    },
+    {
+     "name": "Public text screening",
+     "detail": "Google Model Armor screens typed and fetched text, on the web app and the agent team"
+    },
+    {
+     "name": "Recorded answers",
+     "detail": "Saved AI answers replayed when the model is down, marked as recorded"
+    },
+    {
+     "name": "Approval record",
+     "detail": "Every plan an agent team proposes waits for a person; the decision is stored"
+    },
+    {
+     "name": "Second copy in BigQuery",
+     "detail": "Decisions and accepted reports copied to a queryable log, no personal data"
+    },
+    {
+     "name": "Query cost ceiling",
+     "detail": "Every BigQuery query carries a cap on what it can bill"
+    },
+    {
+     "name": "Guard log",
+     "detail": "Running list of every number check in the session"
+    },
+    {
+     "name": "Photo evidence checks",
+     "detail": "Exact and near-copy fingerprints, reuse, capture time and position, \"photo of a screen\" signals"
+    },
+    {
+     "name": "Data provenance registry",
+     "detail": "Every fetched source records where it came from, when, and how fresh"
+    },
+    {
+     "name": "Engine self-test",
+     "detail": "A route that re-runs the engine's own sanity checks"
+    }
+   ]
+  },
+  {
+   "title": "Asking residents",
+   "rows": [
+    {
+     "name": "Scan and vote",
+     "detail": "QR code, vote on each change. Works on the live site: three phones voted on one plan and every read agreed"
+    },
+    {
+     "name": "Votes, reports and records in Firestore",
+     "detail": "Each shared plan, resident report, payment record, food trigger, budget game and approval is one Firestore record, shared by every copy of the service. A vote is written only if the record has not changed since it was read, so two votes arriving together cannot overwrite each other. Old records expire by themselves"
+    },
+    {
+     "name": "Resident notice",
+     "detail": "Plain-language notice written by code from the plan"
+    },
+    {
+     "name": "Directed tour",
+     "detail": "Captioned fly-through, recordable"
+    },
+    {
+     "name": "Resident flood and heat reports",
+     "detail": "Photo, depth, position; a person checks before they count"
+    },
+    {
+     "name": "Report poster",
+     "detail": "Printable poster with a QR code to the report form"
+    },
+    {
+     "name": "Spoken questions about a place",
+     "detail": "Asked by voice, answered from stored facts only"
+    }
+   ]
+  },
+  {
+   "title": "Languages",
+   "rows": [
+    {
+     "name": "13 languages on the web",
+     "detail": "English, Mandarin, Malay, Tamil, Hindi, Vietnamese, Thai, Marathi, Bengali, Telugu, Kannada, Malayalam, Gujarati"
+    },
+    {
+     "name": "Numbers read across scripts",
+     "detail": "\"1,240\", \"१,२४०\" and \"๑,๒๔๐\" are the same number"
+    },
+    {
+     "name": "Officer can correct a translation",
+     "detail": "Before it is sent"
+    },
+    {
+     "name": "Read aloud",
+     "detail": "Gemini text-to-speech in the chosen language"
+    },
+    {
+     "name": "Alerts in your language",
+     "detail": "Resident picks a language with a button in Telegram"
+    },
+    {
+     "name": "Voice-note alerts",
+     "detail": "An alert sent as a Telegram voice note (the audio converter is now in the live service)"
+    },
+    {
+     "name": "Phone app in 6 languages",
+     "detail": "English, Hindi, Tamil, Thai, Malay, Mandarin"
+    }
+   ]
+  },
+  {
+   "title": "Accessibility",
+   "rows": [
+    {
+     "name": "Blind and low-vision: map in words",
+     "detail": "A written description of the map: each change, where it is, how big, when built, and the headline results. Each change is a button that selects it"
+    },
+    {
+     "name": "Describe the map",
+     "detail": "A button that puts the map into words: what is shown, the top places and the headline figures"
+    },
+    {
+     "name": "Spoken updates",
+     "detail": "A screen reader is told when a change is added or removed and when new results arrive"
+    },
+    {
+     "name": "Audio description",
+     "detail": "The tour describes each stop aloud, names nearby places, with a transcript"
+    },
+    {
+     "name": "Skip links",
+     "detail": "Jump to the plan, the results or the map description"
+    },
+    {
+     "name": "Named maps",
+     "detail": "Every map carries a name a screen reader can read"
+    },
+    {
+     "name": "Colour-blind palette",
+     "detail": "Map and legend switch together"
+    },
+    {
+     "name": "Readable side panel",
+     "detail": "Small and faint text in the side panel is enlarged and brightened"
+    },
+    {
+     "name": "Text contrast",
+     "detail": "Faint text is at least 4.5 to 1 against the background"
+    },
+    {
+     "name": "Keyboard focus ring",
+     "detail": "Two pixels wide, visible on every control"
+    },
+    {
+     "name": "Tab strips",
+     "detail": "Follow the standard keyboard pattern: arrows, Home, End"
+    },
+    {
+     "name": "Top bar that fits",
+     "detail": "The command bar picks one layout for the window width and holds it, so nothing is cut off and nothing shifts"
+    },
+    {
+     "name": "Every control has a name",
+     "detail": "No unnamed button or unlabelled field found on the eight pages checked"
+    },
+    {
+     "name": "Accessibility settings panel",
+     "detail": "One button on every page: text size, contrast and the head pointer. Choices are kept on the device"
+    },
+    {
+     "name": "Text size",
+     "detail": "Four steps up to 1.5 times; the smallest labels grow the most"
+    },
+    {
+     "name": "High contrast",
+     "detail": "No faint text, stronger edges, solid panels, a thick yellow focus ring"
+    },
+    {
+     "name": "Head pointer",
+     "detail": "Move a pointer by turning your head; a camera reads the face on the device (MediaPipe), nothing is sent or saved"
+    },
+    {
+     "name": "Rest to press",
+     "detail": "Holding the pointer on a button for a set time presses it; a ring fills to show progress"
+    },
+    {
+     "name": "Snap to buttons",
+     "detail": "The pointer takes the nearest button, and keeps it until another is clearly nearer"
+    },
+    {
+     "name": "Tremor smoothing",
+     "detail": "A filter holds a still pointer steady and frees up when the head moves quickly; a 6 px shake is cut to under 2 px in the checks"
+    },
+    {
+     "name": "Long blink to press",
+     "detail": "Optional; ordinary blinks and winks are ignored"
+    },
+    {
+     "name": "Edge scrolling",
+     "detail": "Resting at the top or bottom of the screen scrolls"
+    },
+    {
+     "name": "Other trackers",
+     "detail": "A switch device or eye tracker can drive the same pointer"
+    },
+    {
+     "name": "Reduced motion",
+     "detail": "Respected on the web tour, people dots and phone app"
+    },
+    {
+     "name": "Phone: screen reader mode",
+     "detail": "Press-and-hold becomes tap to start, tap to stop; changes announced"
+    },
+    {
+     "name": "Phone: large targets and contrast",
+     "detail": "Every control at least 48 pt with a label; text contrast measured at 7.2 to 1 or better in both light and dark"
+    },
+    {
+     "name": "Voice or typing, always both",
+     "detail": "Every spoken route has a typed one and every spoken answer has text"
+    },
+    {
+     "name": "Low literacy",
+     "detail": "Photo and voice-note reports, no typing needed"
+    },
+    {
+     "name": "No signal",
+     "detail": "Reports and alerts kept on the phone and sent later"
+    }
+   ]
+  },
+  {
+   "title": "Delivering the decision",
+   "rows": [
+    {
+     "name": "Decision passport",
+     "detail": "Nine stamps: Said, Seen, Tested, Cleared, Asked, Sourced, Applied, Verified, Paid"
+    },
+    {
+     "name": "Next-step button",
+     "detail": "Names the next unfinished step and opens it"
+    },
+    {
+     "name": "Decision brief",
+     "detail": "Fund, fund with conditions, study or defer, with reasons, phasing, grants, suppliers, monitoring plan"
+    },
+    {
+     "name": "PowerPoint generator",
+     "detail": "The brief as a real .pptx deck, built in the browser with no outside call"
+    },
+    {
+     "name": "Feasibility report",
+     "detail": "For any change, with site imagery; printable"
+    },
+    {
+     "name": "Written proposal",
+     "detail": "A full proposal drafted from the plan's figures"
+    },
+    {
+     "name": "Funding matcher",
+     "detail": "Grants and finance instruments for each kind of change in Singapore, Bangkok and Hanoi"
+    },
+    {
+     "name": "Funding application helper",
+     "detail": "Drafts a grant application; a person sends it"
+    },
+    {
+     "name": "Farm tender practice form",
+     "detail": "A practice copy of a rooftop farm tender, with drafted answers"
+    },
+    {
+     "name": "Was it built?",
+     "detail": "Site photo read by two independent readers that must agree, with the decision model's probability for each item shown beside them"
+    },
+    {
+     "name": "Before and after from orbit",
+     "detail": "Satellite view of a real built site"
+    },
+    {
+     "name": "Plan versus reality",
+     "detail": "Phone at the site draws the plan over the camera"
+    }
+   ]
+  },
+  {
+   "title": "Payments (PayPal sandbox)",
+   "rows": [
+    {
+     "name": "Live on the site",
+     "detail": "The live site is connected to PayPal's test system; a test hold was placed and released there"
+    },
+    {
+     "name": "Roof survey deposit",
+     "detail": "A US$50 deposit for a Bangkok roof survey, held and released on cancel"
+    },
+    {
+     "name": "Paid site check",
+     "detail": "Fee held, a local person photographs the site, paid when the photo passes and you approve"
+    },
+    {
+     "name": "Priced by formula",
+     "detail": "Fee set by code from the kind and size of the change"
+    },
+    {
+     "name": "Outcome contract",
+     "detail": "Budget in tranches: built, then working on later visits; each released on proof and approval"
+    },
+    {
+     "name": "Pay on trigger",
+     "detail": "A food-shortage rule holds money; when it fires a person approves and the payee is paid"
+    },
+    {
+     "name": "Food site check",
+     "detail": "Pay a local person to photograph that a ration shop is open"
+    },
+    {
+     "name": "Payee safeguards",
+     "detail": "The model returns a verdict only; code and a person set amount, payee and state"
+    }
+   ]
+  },
+  {
+   "title": "AR and 3D",
+   "rows": [
+    {
+     "name": "AR on a table",
+     "detail": "The plan and surrounding blocks at 1:500 through a phone, from a QR code"
+    },
+    {
+     "name": "Android AR",
+     "detail": "Chrome on phones with Google's AR service; others see the 3D model"
+    },
+    {
+     "name": "iPhone AR",
+     "detail": "Apple Quick Look"
+    },
+    {
+     "name": "Own 3D file writer",
+     "detail": "The AR model is written by our own code, no outside library"
+    },
+    {
+     "name": "3D flood water",
+     "detail": "Depth as columns, with height exaggeration"
+    },
+    {
+     "name": "True-scale 3D objects",
+     "detail": "Each kind of change has its own model"
+    }
+   ]
+  },
+  {
+   "title": "Phone app (HELIOS Field)",
+   "rows": [
+    {
+     "name": "One app, iPhone and Android",
+     "detail": "Expo"
+    },
+    {
+     "name": "Report",
+     "detail": "Flood or heat, with photo, one-minute voice note and position"
+    },
+    {
+     "name": "Offline outbox",
+     "detail": "Queued reports retry with growing waits until sent"
+    },
+    {
+     "name": "Alerts",
+     "detail": "For your place, in your language, read aloud, kept offline"
+    },
+    {
+     "name": "Verify",
+     "detail": "Officer photographs a site for the built check; the photo is not kept"
+    },
+    {
+     "name": "Ask",
+     "detail": "Hold to talk, spoken answer with sources"
+    },
+    {
+     "name": "Roles",
+     "detail": "Resident or officer"
+    },
+    {
+     "name": "Settings and privacy",
+     "detail": "Language, place, role; a privacy screen"
+    }
+   ]
+  },
+  {
+   "title": "Warnings and watch",
+   "rows": [
+    {
+     "name": "Alerts over Telegram",
+     "detail": "Drafted by code from facts, approved by an officer, then sent"
+    },
+    {
+     "name": "Warning rule design",
+     "detail": "Heat and heavy-rain triggers tuned against the past record"
+    },
+    {
+     "name": "Food shortage triggers",
+     "detail": "With lead time, tuning and past hit record"
+    },
+    {
+     "name": "Lead-time table",
+     "detail": "How good the forecast is and how early"
+    },
+    {
+     "name": "Pre-position plan",
+     "detail": "Decisions in households and tonnes"
+    },
+    {
+     "name": "Daily news watch",
+     "detail": "One grounded press search per area per day"
+    },
+    {
+     "name": "Live flood conditions",
+     "detail": "River level, rain forecast and official alerts for the place"
+    },
+    {
+     "name": "Satellite flood extent and history",
+     "detail": "Radar extent and past floods from two public satellite records (Google Earth Engine)"
+    },
+    {
+     "name": "Live market prices",
+     "detail": "Indian mandi prices"
+    },
+    {
+     "name": "Live air quality",
+     "detail": "Singapore, Bangkok, Delhi"
+    }
+   ]
+  },
+  {
+   "title": "Agents and integration",
+   "rows": [
+    {
+     "name": "Agent team (Google ADK)",
+     "detail": "Planner, red team, librarian, news scout and shock parser under one lead agent"
+    },
+    {
+     "name": "Data Librarian",
+     "detail": "Finds and cites any of 7,489 public Singapore datasets"
+    },
+    {
+     "name": "Agent Studio",
+     "detail": "Tell the agents an idea; they build and test it on the live city, streamed"
+    },
+    {
+     "name": "Nine named agents in the web app",
+     "detail": "Plan assistant, agent studio, challenger, break-my-plan tester, town hall, supplier screener, news watcher, rule drafter, flood narrator"
+    },
+    {
+     "name": "Agent evaluations",
+     "detail": "Golden questions and a news-to-event test set run against the engine"
+    },
+    {
+     "name": "Agents never invent numbers",
+     "detail": "Every number in an answer must trace to a tool result; overclaiming is flagged"
+    },
+    {
+     "name": "Tool server for other AI agents (MCP)",
+     "detail": "11 tools, all answering on the live site: list areas, simulate, check rules, read the food forecast and more"
+    },
+    {
+     "name": "Google stack",
+     "detail": "Gemini, Gemini Decisions, Gemini Live, Gemini speech, Maps 3D, Solar, Earth Engine, Firestore, BigQuery, Cloud Storage, Cloud Run, Model Armor, ADK, Gemma"
+    }
+   ]
+  },
+  {
+   "title": "Places",
+   "rows": [
+    {
+     "name": "Globe",
+     "detail": "Pick a country and fly in"
+    },
+    {
+     "name": "Singapore",
+     "detail": "Full workspace, 55 planning areas"
+    },
+    {
+     "name": "Thailand",
+     "detail": "Rooftop solar with installers, subsidies and a deposit; Hat Yai flood; city travel"
+    },
+    {
+     "name": "India",
+     "detail": "Cities and rooftops, food by district, Kerala flood, city travel, urban sandbox"
+    },
+    {
+     "name": "Vietnam",
+     "detail": "EV charging in Hanoi, city travel"
+    },
+    {
+     "name": "Landmark examples",
+     "detail": "Stored solar studies of named buildings with a before and after image and a written proposal"
+    }
+   ]
+  }
+ ]
+}

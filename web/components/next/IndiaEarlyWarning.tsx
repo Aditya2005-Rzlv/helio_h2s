@@ -1,5 +1,5 @@
 "use client";
-// HELIOS — India early warning panel (behind the indiaWarning switch).
+// HELIOS Next — India early warning panel (behind the indiaWarning switch).
 // A screening view of forecast MODEL data on a regular grid. Not wards, not stations, not an IMD warning.
 import { useEffect, useId, useMemo, useState } from "react";
 import { AlertTriangle, Loader2, Play, RotateCcw } from "lucide-react";

@@ -1,6 +1,6 @@
 "use client";
 
-// Baseline diagnosis: the district's measured state + HELIO-detected problems.
+// Baseline diagnosis: the district's measured state + HELIOS-detected problems.
 // This is the "insight" step — each detected corridor is an invitation to act
 // (draw shade/cycling there), not a chart to stare at.
 

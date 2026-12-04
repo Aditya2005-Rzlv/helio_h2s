@@ -1,13 +1,13 @@
-// Back-test harness — runs the LIVE HELIO engine against real measured
+// Back-test harness — runs the LIVE HELIOS engine against real measured
 // before/after outcomes. For each case it applies the intervention to a
 // representative Jurong East corridor, reads the modelled uplift on the treated
 // corridor (not district-diluted), and compares it to a measured corridor/site
 // field result.
 //
-// HONEST SCOPE (surfaced in the UI): HELIO models a whole-district mode-choice
+// HONEST SCOPE (surfaced in the UI): HELIOS models a whole-district mode-choice
 // elasticity, so its corridor uplift is expected to be SMALLER than a field
 // study that measures only the treated segment. The test therefore checks two
-// things: DIRECTION (does HELIO move the right way?) and POSTURE (is HELIO
+// things: DIRECTION (does HELIOS move the right way?) and POSTURE (is HELIOS
 // conservative vs the field result — i.e. does it under-claim, not over-claim?).
 
 import { loadBaselineWorld } from "@/lib/compass/world/buildWorld";

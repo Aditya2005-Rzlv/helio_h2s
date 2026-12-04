@@ -49,7 +49,7 @@ function buildPrompt(site: {
       ? `${site.deploy_units} ${site.deploy_unit_label}`
       : "managed EV charging";
 
-  return `You are the field-verification step of HELIO, an EV charging deployment optimizer for Hanoi (motorbike ban inside Ring Road 1 since July 1, 2026 — 450,000+ scooters going electric).
+  return `You are the field-verification step of HELIOS, an EV charging deployment optimizer for Hanoi (low-emission zones piloted in the Hoan Kiem core since July 2026, the first phase of a petrol-motorbike phase-out inside Ring Road 1 — 450,000+ scooters going electric).
 
 The optimizer recommends deploying ${deployment} at "${site.name}" — a ${catLabel} in ${site.district} district${site.daily_evs ? `, projected ${site.daily_evs} EVs/day` : ""}.
 Optimizer rationale: ${site.rationale}

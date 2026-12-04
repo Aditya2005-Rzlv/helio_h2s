@@ -4,6 +4,8 @@
 // so when a module calls goToCity() the overlay globe plays the swoop, routes to
 // the destination mid-arc (so it loads behind the overlay), and fades out once
 // the dive lands — a seamless hand-off between two different map engines.
+//
+// wipeTo opens a same-site page as an ordinary page change; it is kept under that name for its callers.
 
 import { createContext, useCallback, useContext, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -13,10 +15,13 @@ import { cityByCode, type City } from "@/lib/cities";
 
 interface Ctx {
   goToCity: (fromCode: string, toCode: string) => void;
+  /** Open `href`, a page of this site. */
+  wipeTo: (href: string, label: string) => void;
   transitioning: boolean;
 }
 
-const CityTransitionContext = createContext<Ctx>({ goToCity: () => {}, transitioning: false });
+const CityTransitionContext = createContext<Ctx>({ goToCity: () => {}, wipeTo: () => {}, transitioning: false });
+
 export const useCityTransition = () => useContext(CityTransitionContext);
 
 export default function CityTransitionProvider({ children }: { children: React.ReactNode }) {
@@ -48,8 +53,17 @@ export default function CityTransitionProvider({ children }: { children: React.R
     setTimeout(() => setTrip(null), 650);
   }, []);
 
+  // Opens a page of this site as an ordinary page change. The label is kept for callers that name the destination.
+  const wipeTo = useCallback(
+    (href: string, _label?: string) => {
+      if (trip || !href.startsWith("/") || href.startsWith("//")) return;
+      router.push(href);
+    },
+    [router, trip],
+  );
+
   return (
-    <CityTransitionContext.Provider value={{ goToCity, transitioning: !!trip }}>
+    <CityTransitionContext.Provider value={{ goToCity, wipeTo, transitioning: !!trip }}>
       {children}
       <AnimatePresence>
         {trip && (

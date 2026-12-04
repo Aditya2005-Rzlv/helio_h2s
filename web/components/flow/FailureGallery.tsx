@@ -1,7 +1,7 @@
 "use client";
 
 // Failure gallery — the "it doesn't just say yes" proof. Runs the red-team suite
-// of deliberately bad interventions and shows which HELIO rejects (and, honestly,
+// of deliberately bad interventions and shows which HELIOS rejects (and, honestly,
 // which it currently misses). It answers the reviewer's question:
 // "show me a bad intervention the tool refuses."
 
@@ -29,7 +29,7 @@ export default function FailureGallery({ compact = false }: { compact?: boolean 
     <div className="space-y-1.5">
       {!compact && (
         <div className="text-[10px] text-white/50 print:text-black/60">
-          Deliberately bad interventions run through the live engine — proof HELIO can say no.
+          Deliberately bad interventions run through the live engine — proof HELIOS can say no.
         </div>
       )}
       <div className="text-[10px] text-white/70 print:text-black/70">
@@ -51,7 +51,7 @@ export default function FailureGallery({ compact = false }: { compact?: boolean 
             </div>
             <div className="text-[9px] text-white/45 print:text-black/55 mt-0.5">{r.whyBad}</div>
             <div className="text-[9px] text-white/60 print:text-black/60 mt-0.5">
-              HELIO: <span className="text-white/80 print:text-black">{r.observed}</span>
+              HELIOS: <span className="text-white/80 print:text-black">{r.observed}</span>
             </div>
           </div>
         );

@@ -5,7 +5,7 @@
 
 import type { WorldModifier } from "@/lib/compass/world/types";
 import { buildModifier, SHOCK_PRESETS } from "@/lib/compass/flow/scenario";
-import { FARE_PCT_LIMITS, KIND_META, KIND_PRESETS, buildFareChange, buildKindModifier, kindOf, type ModifierKind } from "./kinds";
+import { FARE_PCT_LIMITS, KIND_META, KIND_PRESETS, buildFareChange, buildKindModifier, costOnlyBuildTonnes, kindOf, type ModifierKind } from "./kinds";
 import { geometryCentre, lineAt, squareAt, measure, moveTo, scaleGeometry, translate, distM, headingDeg, type LngLat } from "./geo";
 
 // ---- Vocabulary ------------------------------------------------------------------------------
@@ -195,7 +195,7 @@ export type CallOutcome =
   | { type: "state"; state: ChatState; message: string; lookAt?: LngLat }
   | { type: "undo" }
   | { type: "redo" }
-  | { type: "error"; message: string };
+  | { type: "error"; message: string; at?: LngLat };
 
 // ---- Finding places and changes --------------------------------------------------------------
 
@@ -402,9 +402,24 @@ export function applyCall(call: ToolCall, state: ChatState, ctx: ChatContext): C
       let placementNote = "";
       if (ctx.placement) {
         const placed = ctx.placement(mod, state.modifiers);
-        if (placed.status === "blocked") return { type: "error", message: `Not added: ${mod.label} ${whereText} cannot be built there. ${placed.line}` };
+        if (placed.status === "blocked") {
+          // A refused road is told both ways it fails: where it runs, and what it costs the climate.
+          const t = costOnlyBuildTonnes(mod);
+          const wholeLife = t === null ? "" : ` It would also emit about ${Math.round(t).toLocaleString("en-SG")} tonnes of CO2 to build, and the model counts no carbon or heat saving from it. A bus stop, a cycle lane or a shaded walkway on the same corridor is counted as a saving.`;
+          return { type: "error", message: `Not added: ${mod.label} ${whereText} cannot be built there. ${placed.line}${wholeLife}`, at: geometryCentre(mod.geometry) };
+        }
         mod = placed.modifier;
         if (placed.status === "warning") placementNote = ` ${placed.line}`;
+      }
+      // Whole-life gate. A change the model counts no saving for, and which emits carbon to build,
+      // is not added on request: the planner is told why. It can still be drawn by hand to cost it.
+      const buildT = costOnlyBuildTonnes(mod);
+      if (buildT !== null) {
+        return {
+          type: "error",
+          message: `Not added: ${mod.label} ${whereText} would emit about ${Math.round(buildT).toLocaleString("en-SG")} tonnes of CO2 to build, and the model counts no carbon or heat saving from it. A bus stop, a cycle lane or a shaded walkway on the same corridor is counted as a saving. Draw the road by hand if you want it costed.`,
+          at: geometryCentre(mod.geometry),
+        };
       }
       const note = (preset ? ` ${preset.confidence === "speculative" ? "Speculative: " : "Assumption: "}${preset.assumption}` : "") + placementNote;
       return {
@@ -650,6 +665,8 @@ export interface ChatRun {
   /** Number of undo (negative) / redo (positive) steps requested, applied by the caller's history. */
   historySteps: number;
   changed: boolean;
+  /** Where a change was refused because it cannot be built there. */
+  refusedAt?: LngLat;
 }
 
 /** Apply a list of calls in order. Stops at the first error so a half-understood request is not half-applied silently. */
@@ -659,6 +676,7 @@ export function runCalls(calls: ToolCall[], state: ChatState, ctx: ChatContext):
     const o = applyCall(normaliseCall(c, run.state), run.state, ctx);
     if (o.type === "error") {
       run.lines.push({ ok: false, text: o.message });
+      if (o.at) run.refusedAt = o.at;
       break;
     }
     if (o.type === "undo") run.historySteps -= 1;

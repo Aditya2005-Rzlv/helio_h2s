@@ -1,0 +1,283 @@
+{
+ "name": "HELIOS roof state from Sentinel-2 (feasibility study)",
+ "purpose": "Measures whether 10 m satellite reflectance separates roofs listed with solar from roofs listed without, as a precondition for a before/after roof-change check.",
+ "builtAt": "2026-11-29",
+ "label": "Every figure below is measured: computed by train.py on the matched roofs and the fetched scenes.",
+ "data": {
+  "labels": "solar_pv flag, BCA Listing of Building Energy Performance Data 2020 (state only: no install date, capacity or roof share)",
+  "outlines": "OpenStreetMap building polygons in the repo",
+  "imagery": "Sentinel-2 L2A Collection 1, tile 48NUG; 2 scenes from 2018 and 2 from 2021; see SOURCES.md",
+  "pixelSizeM": 10,
+  "roofs": 498,
+  "withSolar": 45,
+  "withoutSolar": 453,
+  "matchedRoofs": 510,
+  "droppedAtFeatures": {
+   "outline holds fewer than 4 pixel centres": 11,
+   "fewer than 4 cloud-free pixels in one period": 1
+  },
+  "pixelsPerRoofQuartiles": [
+   4,
+   17,
+   30,
+   55,
+   666
+  ],
+  "spatialBlocks": 45,
+  "blocksWithSolar": 20
+ },
+ "method": {
+  "blockM": 3000,
+  "folds": 5,
+  "repeats": 20,
+  "permutations": 200,
+  "stateFeatures": [
+   "blue_mean",
+   "green_mean",
+   "red_mean",
+   "nir_mean",
+   "swir16_mean",
+   "swir22_mean",
+   "blue_sd",
+   "green_sd",
+   "red_sd",
+   "nir_sd",
+   "ndvi",
+   "blue_nir",
+   "ndbi",
+   "swir_ratio",
+   "bright",
+   "bright_p10"
+  ],
+  "changeFeatures": [
+   "d_blue",
+   "d_green",
+   "d_red",
+   "d_nir",
+   "d_swir16",
+   "d_swir22",
+   "d_ndvi",
+   "d_blue_nir",
+   "d_bright"
+  ],
+  "passRule": {
+   "minAuc": 0.7,
+   "minGainOverSize": 0.05,
+   "aboveShuffled95": true
+  }
+ },
+ "results": {
+  "size": {
+   "logistic": {
+    "auc": 0.677,
+    "aucMin": 0.6716,
+    "aucMax": 0.6806,
+    "balancedAccuracy": 0.6374,
+    "recall": 0.6667,
+    "precision": 0.1445
+   },
+   "forest": {
+    "auc": 0.6989,
+    "aucMin": 0.6827,
+    "aucMax": 0.7101,
+    "balancedAccuracy": 0.6293,
+    "recall": 0.5822,
+    "precision": 0.1516
+   }
+  },
+  "building type": {
+   "logistic": {
+    "auc": 0.5847,
+    "aucMin": 0.566,
+    "aucMax": 0.5982,
+    "balancedAccuracy": 0.5636,
+    "recall": 0.6056,
+    "precision": 0.1117
+   },
+   "forest": {
+    "auc": 0.5781,
+    "aucMin": 0.5639,
+    "aucMax": 0.5917,
+    "balancedAccuracy": 0.5528,
+    "recall": 0.6,
+    "precision": 0.1076
+   }
+  },
+  "surroundings 2021": {
+   "logistic": {
+    "auc": 0.6844,
+    "aucMin": 0.6648,
+    "aucMax": 0.695,
+    "balancedAccuracy": 0.6362,
+    "recall": 0.5744,
+    "precision": 0.1589
+   },
+   "forest": {
+    "auc": 0.6475,
+    "aucMin": 0.6268,
+    "aucMax": 0.6682,
+    "balancedAccuracy": 0.6007,
+    "recall": 0.2889,
+    "precision": 0.2471
+   }
+  },
+  "state 2018": {
+   "logistic": {
+    "auc": 0.6866,
+    "aucMin": 0.6692,
+    "aucMax": 0.7055,
+    "balancedAccuracy": 0.646,
+    "recall": 0.58,
+    "precision": 0.1667
+   },
+   "forest": {
+    "auc": 0.6462,
+    "aucMin": 0.6414,
+    "aucMax": 0.6496,
+    "balancedAccuracy": 0.5309,
+    "recall": 0.1244,
+    "precision": 0.1647
+   }
+  },
+  "state": {
+   "logistic": {
+    "auc": 0.7559,
+    "aucMin": 0.7403,
+    "aucMax": 0.7684,
+    "balancedAccuracy": 0.6954,
+    "recall": 0.63,
+    "precision": 0.2074
+   },
+   "forest": {
+    "auc": 0.6478,
+    "aucMin": 0.6291,
+    "aucMax": 0.6713,
+    "balancedAccuracy": 0.5671,
+    "recall": 0.2,
+    "precision": 0.232
+   }
+  },
+  "change": {
+   "logistic": {
+    "auc": 0.5877,
+    "aucMin": 0.5638,
+    "aucMax": 0.6042,
+    "balancedAccuracy": 0.5689,
+    "recall": 0.3956,
+    "precision": 0.1323
+   },
+   "forest": {
+    "auc": 0.543,
+    "aucMin": 0.529,
+    "aucMax": 0.5589,
+    "balancedAccuracy": 0.4799,
+    "recall": 0.0622,
+    "precision": 0.0569
+   }
+  },
+  "state+change": {
+   "logistic": {
+    "auc": 0.7086,
+    "aucMin": 0.6931,
+    "aucMax": 0.7236,
+    "balancedAccuracy": 0.6439,
+    "recall": 0.5133,
+    "precision": 0.1844
+   },
+   "forest": {
+    "auc": 0.6124,
+    "aucMin": 0.6065,
+    "aucMax": 0.6181,
+    "balancedAccuracy": 0.5388,
+    "recall": 0.1156,
+    "precision": 0.2321
+   }
+  },
+  "state+change+size": {
+   "logistic": {
+    "auc": 0.7321,
+    "aucMin": 0.7152,
+    "aucMax": 0.7469,
+    "balancedAccuracy": 0.671,
+    "recall": 0.5678,
+    "precision": 0.1999
+   },
+   "forest": {
+    "auc": 0.6556,
+    "aucMin": 0.6376,
+    "aucMax": 0.6747,
+    "balancedAccuracy": 0.5625,
+    "recall": 0.1556,
+    "precision": 0.3365
+   }
+  }
+ },
+ "bestSpectralSet": "state",
+ "controls": {
+  "size": 0.677,
+  "building type": 0.5847,
+  "surroundings 2021": 0.6844
+ },
+ "blockBootstrap": {
+  "draws": 2000,
+  "of": "state",
+  "aucCi90": {
+   "state": [
+    0.675,
+    0.8088
+   ],
+   "size": [
+    0.6013,
+    0.7268
+   ],
+   "building type": [
+    0.5325,
+    0.6721
+   ],
+   "surroundings 2021": [
+    0.6029,
+    0.7415
+   ]
+  },
+  "gainCi90": {
+   "size": [
+    0.0083,
+    0.149
+   ],
+   "building type": [
+    0.0446,
+    0.2475
+   ],
+   "surroundings 2021": [
+    -0.0232,
+    0.1605
+   ]
+  },
+  "shareOfDrawsAhead": {
+   "size": 0.9685,
+   "building type": 0.98,
+   "surroundings 2021": 0.897
+  }
+ },
+ "shuffledLabels": {
+  "featureSet": "state",
+  "aucMean": 0.4933,
+  "auc95": 0.5864,
+  "shareAtOrAboveObserved": 0.0
+ },
+ "checks": {
+  "AUC >= 0.7": true,
+  "above the 95th percentile of shuffled labels": true,
+  "beats roof size alone by >= 0.05": true,
+  "beats every control (size, building type, surroundings) by >= 0.05": true,
+  "lead over every control stays above zero across the 90% block-bootstrap interval": false
+ },
+ "passed": false,
+ "exported": null,
+ "caveats": [
+  "The label says a building reported solar for the 2020 listing. It does not say when it was installed, how large it is, or how much of the roof it covers.",
+  "No roof in the repo has a known before-and-after change, so nothing here measures change detection.",
+  "The listing covers large commercial and institutional buildings only; housing blocks and small roofs are not represented.",
+  "Two scenes per period; pixels under cloud in both scenes of a period are missing."
+ ]
+}

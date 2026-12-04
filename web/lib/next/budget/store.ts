@@ -7,6 +7,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { randomBytes } from "crypto";
+import { recordStore, StoreConflict } from "@/lib/next/pay/store";
 import { cleanPhrase } from "@/lib/next/builtCheck";
 import { applySubmission, BudgetError, BUDGET_TTL_MS, cleanAllocation, cleanBudget, cleanOptions, isExpired, summarise, type Allocation, type BudgetOption, type BudgetSummary, type Submission } from "./rules";
 
@@ -49,7 +50,15 @@ export interface StoreOptions {
   maxPlayers?: number;
 }
 
+// With Firestore configured every instance of the service shares the games (lib/next/pay/store.ts),
+// so a phone served by one instance sees the splits another instance recorded. A folder passed in
+// `opts.dir` always uses files.
+const sharedGames = recordStore<BudgetGame>("budget_games", () => dir());
+const useShared = (d?: string) => !d && sharedGames.kind() === "firestore";
+export const budgetStoreKind = () => sharedGames.kind();
+
 async function save(g: BudgetGame, d?: string) {
+  if (useShared(d)) return sharedGames.save(g);
   await fs.mkdir(dir(d), { recursive: true });
   const tmp = `${file(g.id, d)}.${randomBytes(4).toString("hex")}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(g));
@@ -58,6 +67,7 @@ async function save(g: BudgetGame, d?: string) {
 
 export async function load(id: string, opts: StoreOptions = {}): Promise<BudgetGame | null> {
   if (!isGameId(id)) return null;
+  if (useShared(opts.dir)) return sharedGames.load(id);
   try {
     return JSON.parse(await fs.readFile(file(id, opts.dir), "utf8")) as BudgetGame;
   } catch {
@@ -77,7 +87,18 @@ async function mustLoad(id: string, opts: StoreOptions): Promise<BudgetGame> {
 const locks = new Map<string, Promise<unknown>>();
 function withLock<T>(id: string, fn: () => Promise<T>): Promise<T> {
   const prev = locks.get(id) ?? Promise.resolve();
-  const next = prev.then(fn);
+  // Another instance may write the same game between this one's read and write; the work is then
+  // done again on the fresh record.
+  const attempt = async (): Promise<T> => {
+    for (let i = 0; ; i++) {
+      try {
+        return await fn();
+      } catch (e) {
+        if (!(e instanceof StoreConflict) || i >= 4) throw e;
+      }
+    }
+  };
+  const next = prev.then(attempt);
   const tail: Promise<unknown> = next.catch(() => undefined).then(() => {
     if (locks.get(id) === tail) locks.delete(id);
   });
@@ -87,6 +108,7 @@ function withLock<T>(id: string, fn: () => Promise<T>): Promise<T> {
 
 /** Remove files of games that ended, so the folder does not grow without limit. */
 async function sweep(opts: StoreOptions) {
+  if (useShared(opts.dir)) return; // shared games are refused once ended; nothing accumulates on this machine
   let names: string[] = [];
   try {
     names = await fs.readdir(dir(opts.dir));

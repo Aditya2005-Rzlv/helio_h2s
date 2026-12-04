@@ -105,7 +105,7 @@ export default function BeforeAfterSlider({
           Before
         </div>
         <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-solar-400/85 text-bg text-[10px] font-semibold uppercase tracking-wider">
-          With HELIO
+          With HELIOS
         </div>
       </div>
     </motion.div>

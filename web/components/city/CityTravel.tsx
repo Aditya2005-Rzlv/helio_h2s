@@ -5,6 +5,8 @@
 // driving, and sees who changes mode. The arithmetic is lib/compass/world/cityChoice.ts.
 
 import { useMemo, useState } from "react";
+import MapInWords, { PageSkipLinks } from "@/components/next/MapInWords";
+import { travelWords } from "@/lib/next/mapWords";
 import Link from "next/link";
 import survey from "@/data/india/travel_survey_2025_26.json";
 import { CITY_MODES, cityEffect, travelCity, type CityChange, type CityMode } from "@/lib/compass/world/cityChoice";
@@ -48,6 +50,7 @@ export default function CityTravel({ cities, initial, place }: { cities: TravelC
 
   return (
     <main className="v2 min-h-screen px-4 py-6 md:px-8">
+      <PageSkipLinks />
       <div className="mx-auto max-w-5xl space-y-4">
         <header>
           <WorldSwitcher current={place ?? "City travel"} />
@@ -123,6 +126,15 @@ export default function CityTravel({ cities, initial, place }: { cities: TravelC
               </section>
             )}
 
+            <MapInWords
+              title={`Map description: travel in ${picked.name}`}
+              words={travelWords({
+                city: picked.name,
+                modes: CITY_MODES.filter((m) => m !== "auto" || ok.before.auto > 0).map((m) => ({ label: MODE_LABEL[m], beforeTrips: ok.before[m] * ok.tripsPerDay, afterTrips: ok.after[m] * ok.tripsPerDay })),
+                tripsLeavingPrivate: ok.tripsLeavingPrivateDaily,
+                co2Tonnes: ok.co2AvoidedTonnesPerYear,
+              })}
+            />
             {picked.center && (
               <PeopleMap
                 title={`${picked.name}: who changes how they travel`}

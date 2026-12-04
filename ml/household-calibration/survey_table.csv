@@ -1,0 +1,700 @@
+state,sector,indicator,value,unit,source,table,page
+Andhra Pradesh,rural,food share of consumption spending,47.62,percent,hces2324,Statement 11R row 15,129
+Andhra Pradesh,rural,cereals share of consumption spending,8.04,percent,hces2324,Statement 11R rows 1-2,129
+Andhra Pradesh,rural,pulses and gram share of consumption spending,2.07,percent,hces2324,Statement 11R rows 3-4,129
+Andhra Pradesh,rural,food spending per person per month,2637.67,INR,hces2324,Statement 10R row 15,117
+Andhra Pradesh,rural,consumption spending per person per month,5538.96,INR,hces2324,Statement 10R row 32,117
+Arunachal Pradesh,rural,food share of consumption spending,51.14,percent,hces2324,Statement 11R row 15,129
+Arunachal Pradesh,rural,cereals share of consumption spending,6.1,percent,hces2324,Statement 11R rows 1-2,129
+Arunachal Pradesh,rural,pulses and gram share of consumption spending,0.9400000000000001,percent,hces2324,Statement 11R rows 3-4,129
+Arunachal Pradesh,rural,food spending per person per month,3123.18,INR,hces2324,Statement 10R row 15,117
+Arunachal Pradesh,rural,consumption spending per person per month,6106.78,INR,hces2324,Statement 10R row 32,117
+Assam,rural,food share of consumption spending,54.81,percent,hces2324,Statement 11R row 15,129
+Assam,rural,cereals share of consumption spending,9.0,percent,hces2324,Statement 11R rows 1-2,129
+Assam,rural,pulses and gram share of consumption spending,1.5899999999999999,percent,hces2324,Statement 11R rows 3-4,129
+Assam,rural,food spending per person per month,2170.9,INR,hces2324,Statement 10R row 15,117
+Assam,rural,consumption spending per person per month,3961.12,INR,hces2324,Statement 10R row 32,117
+Bihar,rural,food share of consumption spending,53.99,percent,hces2324,Statement 11R row 15,129
+Bihar,rural,cereals share of consumption spending,9.47,percent,hces2324,Statement 11R rows 1-2,129
+Bihar,rural,pulses and gram share of consumption spending,2.13,percent,hces2324,Statement 11R rows 3-4,129
+Bihar,rural,food spending per person per month,2044.98,INR,hces2324,Statement 10R row 15,117
+Bihar,rural,consumption spending per person per month,3788.0,INR,hces2324,Statement 10R row 32,117
+Chhattisgarh,rural,food share of consumption spending,49.91,percent,hces2324,Statement 11R row 15,129
+Chhattisgarh,rural,cereals share of consumption spending,9.72,percent,hces2324,Statement 11R rows 1-2,129
+Chhattisgarh,rural,pulses and gram share of consumption spending,3.3899999999999997,percent,hces2324,Statement 11R rows 3-4,129
+Chhattisgarh,rural,food spending per person per month,1461.03,INR,hces2324,Statement 10R row 15,117
+Chhattisgarh,rural,consumption spending per person per month,2927.06,INR,hces2324,Statement 10R row 32,117
+Delhi,rural,food share of consumption spending,40.44,percent,hces2324,Statement 11R row 15,129
+Delhi,rural,cereals share of consumption spending,3.26,percent,hces2324,Statement 11R rows 1-2,129
+Delhi,rural,pulses and gram share of consumption spending,1.39,percent,hces2324,Statement 11R rows 3-4,129
+Delhi,rural,food spending per person per month,2998.76,INR,hces2324,Statement 10R row 15,117
+Delhi,rural,consumption spending per person per month,7415.16,INR,hces2324,Statement 10R row 32,117
+Goa,rural,food share of consumption spending,49.69,percent,hces2324,Statement 11R row 15,130
+Goa,rural,cereals share of consumption spending,5.28,percent,hces2324,Statement 11R rows 1-2,130
+Goa,rural,pulses and gram share of consumption spending,1.56,percent,hces2324,Statement 11R rows 3-4,130
+Goa,rural,food spending per person per month,4063.63,INR,hces2324,Statement 10R row 15,118
+Goa,rural,consumption spending per person per month,8178.44,INR,hces2324,Statement 10R row 32,118
+Gujarat,rural,food share of consumption spending,49.89,percent,hces2324,Statement 11R row 15,130
+Gujarat,rural,cereals share of consumption spending,6.1499999999999995,percent,hces2324,Statement 11R rows 1-2,130
+Gujarat,rural,pulses and gram share of consumption spending,2.13,percent,hces2324,Statement 11R rows 3-4,130
+Gujarat,rural,food spending per person per month,2090.17,INR,hces2324,Statement 10R row 15,118
+Gujarat,rural,consumption spending per person per month,4189.67,INR,hces2324,Statement 10R row 32,118
+Haryana,rural,food share of consumption spending,48.5,percent,hces2324,Statement 11R row 15,130
+Haryana,rural,cereals share of consumption spending,4.04,percent,hces2324,Statement 11R rows 1-2,130
+Haryana,rural,pulses and gram share of consumption spending,1.28,percent,hces2324,Statement 11R rows 3-4,130
+Haryana,rural,food spending per person per month,2643.05,INR,hces2324,Statement 10R row 15,118
+Haryana,rural,consumption spending per person per month,5449.41,INR,hces2324,Statement 10R row 32,118
+Himachal Pradesh,rural,food share of consumption spending,44.77,percent,hces2324,Statement 11R row 15,130
+Himachal Pradesh,rural,cereals share of consumption spending,4.13,percent,hces2324,Statement 11R rows 1-2,130
+Himachal Pradesh,rural,pulses and gram share of consumption spending,2.15,percent,hces2324,Statement 11R rows 3-4,130
+Himachal Pradesh,rural,food spending per person per month,2611.31,INR,hces2324,Statement 10R row 15,118
+Himachal Pradesh,rural,consumption spending per person per month,5833.1,INR,hces2324,Statement 10R row 32,118
+Jharkhand,rural,food share of consumption spending,50.39,percent,hces2324,Statement 11R row 15,130
+Jharkhand,rural,cereals share of consumption spending,10.89,percent,hces2324,Statement 11R rows 1-2,130
+Jharkhand,rural,pulses and gram share of consumption spending,2.2399999999999998,percent,hces2324,Statement 11R rows 3-4,130
+Jharkhand,rural,food spending per person per month,1539.96,INR,hces2324,Statement 10R row 15,118
+Jharkhand,rural,consumption spending per person per month,3055.94,INR,hces2324,Statement 10R row 32,118
+Karnataka,rural,food share of consumption spending,46.74,percent,hces2324,Statement 11R row 15,130
+Karnataka,rural,cereals share of consumption spending,7.75,percent,hces2324,Statement 11R rows 1-2,130
+Karnataka,rural,pulses and gram share of consumption spending,2.19,percent,hces2324,Statement 11R rows 3-4,130
+Karnataka,rural,food spending per person per month,2368.49,INR,hces2324,Statement 10R row 15,118
+Karnataka,rural,consumption spending per person per month,5067.84,INR,hces2324,Statement 10R row 32,118
+Kerala,rural,food share of consumption spending,40.79,percent,hces2324,Statement 11R row 15,131
+Kerala,rural,cereals share of consumption spending,4.17,percent,hces2324,Statement 11R rows 1-2,131
+Kerala,rural,pulses and gram share of consumption spending,1.58,percent,hces2324,Statement 11R rows 3-4,131
+Kerala,rural,food spending per person per month,2721.79,INR,hces2324,Statement 10R row 15,119
+Kerala,rural,consumption spending per person per month,6672.61,INR,hces2324,Statement 10R row 32,119
+Madhya Pradesh,rural,food share of consumption spending,45.75,percent,hces2324,Statement 11R row 15,131
+Madhya Pradesh,rural,cereals share of consumption spending,6.819999999999999,percent,hces2324,Statement 11R rows 1-2,131
+Madhya Pradesh,rural,pulses and gram share of consumption spending,2.77,percent,hces2324,Statement 11R rows 3-4,131
+Madhya Pradesh,rural,food spending per person per month,1611.31,INR,hces2324,Statement 10R row 15,119
+Madhya Pradesh,rural,consumption spending per person per month,3522.2,INR,hces2324,Statement 10R row 32,119
+Maharashtra,rural,food share of consumption spending,44.08,percent,hces2324,Statement 11R row 15,131
+Maharashtra,rural,cereals share of consumption spending,7.1499999999999995,percent,hces2324,Statement 11R rows 1-2,131
+Maharashtra,rural,pulses and gram share of consumption spending,2.2,percent,hces2324,Statement 11R rows 3-4,131
+Maharashtra,rural,food spending per person per month,1872.95,INR,hces2324,Statement 10R row 15,119
+Maharashtra,rural,consumption spending per person per month,4249.14,INR,hces2324,Statement 10R row 32,119
+Manipur,rural,food share of consumption spending,49.25,percent,hces2324,Statement 11R row 15,131
+Manipur,rural,cereals share of consumption spending,8.49,percent,hces2324,Statement 11R rows 1-2,131
+Manipur,rural,pulses and gram share of consumption spending,0.9700000000000001,percent,hces2324,Statement 11R rows 3-4,131
+Manipur,rural,food spending per person per month,2261.43,INR,hces2324,Statement 10R row 15,119
+Manipur,rural,consumption spending per person per month,4592.01,INR,hces2324,Statement 10R row 32,119
+Meghalaya,rural,food share of consumption spending,50.87,percent,hces2324,Statement 11R row 15,131
+Meghalaya,rural,cereals share of consumption spending,5.79,percent,hces2324,Statement 11R rows 1-2,131
+Meghalaya,rural,pulses and gram share of consumption spending,1.07,percent,hces2324,Statement 11R rows 3-4,131
+Meghalaya,rural,food spending per person per month,1983.88,INR,hces2324,Statement 10R row 15,119
+Meghalaya,rural,consumption spending per person per month,3899.88,INR,hces2324,Statement 10R row 32,119
+Mizoram,rural,food share of consumption spending,46.97,percent,hces2324,Statement 11R row 15,131
+Mizoram,rural,cereals share of consumption spending,2.14,percent,hces2324,Statement 11R rows 1-2,131
+Mizoram,rural,pulses and gram share of consumption spending,0.71,percent,hces2324,Statement 11R rows 3-4,131
+Mizoram,rural,food spending per person per month,2800.98,INR,hces2324,Statement 10R row 15,119
+Mizoram,rural,consumption spending per person per month,5962.97,INR,hces2324,Statement 10R row 32,119
+Nagaland,rural,food share of consumption spending,47.58,percent,hces2324,Statement 11R row 15,132
+Nagaland,rural,cereals share of consumption spending,7.31,percent,hces2324,Statement 11R rows 1-2,132
+Nagaland,rural,pulses and gram share of consumption spending,0.79,percent,hces2324,Statement 11R rows 3-4,132
+Nagaland,rural,food spending per person per month,2513.11,INR,hces2324,Statement 10R row 15,120
+Nagaland,rural,consumption spending per person per month,5281.79,INR,hces2324,Statement 10R row 32,120
+Odisha,rural,food share of consumption spending,49.64,percent,hces2324,Statement 11R row 15,132
+Odisha,rural,cereals share of consumption spending,10.36,percent,hces2324,Statement 11R rows 1-2,132
+Odisha,rural,pulses and gram share of consumption spending,2.6500000000000004,percent,hces2324,Statement 11R rows 3-4,132
+Odisha,rural,food spending per person per month,1741.88,INR,hces2324,Statement 10R row 15,120
+Odisha,rural,consumption spending per person per month,3509.19,INR,hces2324,Statement 10R row 32,120
+Punjab,rural,food share of consumption spending,42.92,percent,hces2324,Statement 11R row 15,132
+Punjab,rural,cereals share of consumption spending,3.43,percent,hces2324,Statement 11R rows 1-2,132
+Punjab,rural,pulses and gram share of consumption spending,1.58,percent,hces2324,Statement 11R rows 3-4,132
+Punjab,rural,food spending per person per month,2520.83,INR,hces2324,Statement 10R row 15,120
+Punjab,rural,consumption spending per person per month,5873.9,INR,hces2324,Statement 10R row 32,120
+Rajasthan,rural,food share of consumption spending,47.31,percent,hces2324,Statement 11R row 15,132
+Rajasthan,rural,cereals share of consumption spending,6.319999999999999,percent,hces2324,Statement 11R rows 1-2,132
+Rajasthan,rural,pulses and gram share of consumption spending,1.07,percent,hces2324,Statement 11R rows 3-4,132
+Rajasthan,rural,food spending per person per month,2188.54,INR,hces2324,Statement 10R row 15,120
+Rajasthan,rural,consumption spending per person per month,4625.6,INR,hces2324,Statement 10R row 32,120
+Sikkim,rural,food share of consumption spending,50.69,percent,hces2324,Statement 11R row 15,132
+Sikkim,rural,cereals share of consumption spending,4.03,percent,hces2324,Statement 11R rows 1-2,132
+Sikkim,rural,pulses and gram share of consumption spending,1.11,percent,hces2324,Statement 11R rows 3-4,132
+Sikkim,rural,food spending per person per month,4802.26,INR,hces2324,Statement 10R row 15,120
+Sikkim,rural,consumption spending per person per month,9474.43,INR,hces2324,Statement 10R row 32,120
+Tamil Nadu,rural,food share of consumption spending,45.63,percent,hces2324,Statement 11R row 15,132
+Tamil Nadu,rural,cereals share of consumption spending,6.859999999999999,percent,hces2324,Statement 11R rows 1-2,132
+Tamil Nadu,rural,pulses and gram share of consumption spending,1.7,percent,hces2324,Statement 11R rows 3-4,132
+Tamil Nadu,rural,food spending per person per month,2679.34,INR,hces2324,Statement 10R row 15,120
+Tamil Nadu,rural,consumption spending per person per month,5872.13,INR,hces2324,Statement 10R row 32,120
+Telangana,rural,food share of consumption spending,45.55,percent,hces2324,Statement 11R row 15,133
+Telangana,rural,cereals share of consumption spending,8.92,percent,hces2324,Statement 11R rows 1-2,133
+Telangana,rural,pulses and gram share of consumption spending,1.73,percent,hces2324,Statement 11R rows 3-4,133
+Telangana,rural,food spending per person per month,2585.2,INR,hces2324,Statement 10R row 15,121
+Telangana,rural,consumption spending per person per month,5675.4,INR,hces2324,Statement 10R row 32,121
+Tripura,rural,food share of consumption spending,47.57,percent,hces2324,Statement 11R row 15,133
+Tripura,rural,cereals share of consumption spending,5.64,percent,hces2324,Statement 11R rows 1-2,133
+Tripura,rural,pulses and gram share of consumption spending,0.8400000000000001,percent,hces2324,Statement 11R rows 3-4,133
+Tripura,rural,food spending per person per month,3028.77,INR,hces2324,Statement 10R row 15,121
+Tripura,rural,consumption spending per person per month,6367.58,INR,hces2324,Statement 10R row 32,121
+Uttar Pradesh,rural,food share of consumption spending,48.64,percent,hces2324,Statement 11R row 15,133
+Uttar Pradesh,rural,cereals share of consumption spending,7.06,percent,hces2324,Statement 11R rows 1-2,133
+Uttar Pradesh,rural,pulses and gram share of consumption spending,2.35,percent,hces2324,Statement 11R rows 3-4,133
+Uttar Pradesh,rural,food spending per person per month,1740.5,INR,hces2324,Statement 10R row 15,121
+Uttar Pradesh,rural,consumption spending per person per month,3578.4,INR,hces2324,Statement 10R row 32,121
+Uttarakhand,rural,food share of consumption spending,44.93,percent,hces2324,Statement 11R row 15,133
+Uttarakhand,rural,cereals share of consumption spending,6.41,percent,hces2324,Statement 11R rows 1-2,133
+Uttarakhand,rural,pulses and gram share of consumption spending,2.23,percent,hces2324,Statement 11R rows 3-4,133
+Uttarakhand,rural,food spending per person per month,2301.64,INR,hces2324,Statement 10R row 15,121
+Uttarakhand,rural,consumption spending per person per month,5123.14,INR,hces2324,Statement 10R row 32,121
+West Bengal,rural,food share of consumption spending,53.72,percent,hces2324,Statement 11R row 15,133
+West Bengal,rural,cereals share of consumption spending,10.95,percent,hces2324,Statement 11R rows 1-2,133
+West Bengal,rural,pulses and gram share of consumption spending,1.48,percent,hces2324,Statement 11R rows 3-4,133
+West Bengal,rural,food spending per person per month,2049.7,INR,hces2324,Statement 10R row 15,121
+West Bengal,rural,consumption spending per person per month,3815.4,INR,hces2324,Statement 10R row 32,121
+Andaman & Nicobar,rural,food share of consumption spending,46.04,percent,hces2324,Statement 11R row 15,133
+Andaman & Nicobar,rural,cereals share of consumption spending,3.45,percent,hces2324,Statement 11R rows 1-2,133
+Andaman & Nicobar,rural,pulses and gram share of consumption spending,1.98,percent,hces2324,Statement 11R rows 3-4,133
+Andaman & Nicobar,rural,food spending per person per month,3593.07,INR,hces2324,Statement 10R row 15,121
+Andaman & Nicobar,rural,consumption spending per person per month,7805.0,INR,hces2324,Statement 10R row 32,121
+Chandigarh,rural,food share of consumption spending,40.37,percent,hces2324,Statement 11R row 15,134
+Chandigarh,rural,cereals share of consumption spending,3.22,percent,hces2324,Statement 11R rows 1-2,134
+Chandigarh,rural,pulses and gram share of consumption spending,1.22,percent,hces2324,Statement 11R rows 3-4,134
+Chandigarh,rural,food spending per person per month,3575.44,INR,hces2324,Statement 10R row 15,122
+Chandigarh,rural,consumption spending per person per month,8857.32,INR,hces2324,Statement 10R row 32,122
+"Dadra,Nagar Haveli,Daman & Diu",rural,food share of consumption spending,50.05,percent,hces2324,Statement 11R row 15,134
+"Dadra,Nagar Haveli,Daman & Diu",rural,cereals share of consumption spending,8.1,percent,hces2324,Statement 11R rows 1-2,134
+"Dadra,Nagar Haveli,Daman & Diu",rural,pulses and gram share of consumption spending,2.96,percent,hces2324,Statement 11R rows 3-4,134
+"Dadra,Nagar Haveli,Daman & Diu",rural,food spending per person per month,2227.04,INR,hces2324,Statement 10R row 15,122
+"Dadra,Nagar Haveli,Daman & Diu",rural,consumption spending per person per month,4449.56,INR,hces2324,Statement 10R row 32,122
+Jammu & Kashmir,rural,food share of consumption spending,52.43,percent,hces2324,Statement 11R row 15,134
+Jammu & Kashmir,rural,cereals share of consumption spending,7.83,percent,hces2324,Statement 11R rows 1-2,134
+Jammu & Kashmir,rural,pulses and gram share of consumption spending,1.62,percent,hces2324,Statement 11R rows 3-4,134
+Jammu & Kashmir,rural,food spending per person per month,2566.96,INR,hces2324,Statement 10R row 15,122
+Jammu & Kashmir,rural,consumption spending per person per month,4895.58,INR,hces2324,Statement 10R row 32,122
+Ladakh,rural,food share of consumption spending,57.72,percent,hces2324,Statement 11R row 15,134
+Ladakh,rural,cereals share of consumption spending,3.55,percent,hces2324,Statement 11R rows 1-2,134
+Ladakh,rural,pulses and gram share of consumption spending,1.1400000000000001,percent,hces2324,Statement 11R rows 3-4,134
+Ladakh,rural,food spending per person per month,2922.08,INR,hces2324,Statement 10R row 15,122
+Ladakh,rural,consumption spending per person per month,5062.8,INR,hces2324,Statement 10R row 32,122
+Lakshadweep,rural,food share of consumption spending,48.76,percent,hces2324,Statement 11R row 15,134
+Lakshadweep,rural,cereals share of consumption spending,4.92,percent,hces2324,Statement 11R rows 1-2,134
+Lakshadweep,rural,pulses and gram share of consumption spending,2.13,percent,hces2324,Statement 11R rows 3-4,134
+Lakshadweep,rural,food spending per person per month,3163.9,INR,hces2324,Statement 10R row 15,122
+Lakshadweep,rural,consumption spending per person per month,6489.1,INR,hces2324,Statement 10R row 32,122
+Puducherry,rural,food share of consumption spending,43.02,percent,hces2324,Statement 11R row 15,134
+Puducherry,rural,cereals share of consumption spending,4.289999999999999,percent,hces2324,Statement 11R rows 1-2,134
+Puducherry,rural,pulses and gram share of consumption spending,1.7,percent,hces2324,Statement 11R rows 3-4,134
+Puducherry,rural,food spending per person per month,3273.44,INR,hces2324,Statement 10R row 15,122
+Puducherry,rural,consumption spending per person per month,7609.07,INR,hces2324,Statement 10R row 32,122
+All-India,rural,food share of consumption spending,48.43,percent,hces2324,Statement 11R row 15,134
+All-India,rural,cereals share of consumption spending,7.6,percent,hces2324,Statement 11R rows 1-2,134
+All-India,rural,pulses and gram share of consumption spending,1.99,percent,hces2324,Statement 11R rows 3-4,134
+All-India,rural,food spending per person per month,2056.74,INR,hces2324,Statement 10R row 15,122
+All-India,rural,consumption spending per person per month,4247.26,INR,hces2324,Statement 10R row 32,122
+Andhra Pradesh,urban,food share of consumption spending,40.53,percent,hces2324,Statement 11U row 15,135
+Andhra Pradesh,urban,cereals share of consumption spending,5.83,percent,hces2324,Statement 11U rows 1-2,135
+Andhra Pradesh,urban,pulses and gram share of consumption spending,1.61,percent,hces2324,Statement 11U rows 3-4,135
+Andhra Pradesh,urban,food spending per person per month,2974.92,INR,hces2324,Statement 10U row 15,123
+Andhra Pradesh,urban,consumption spending per person per month,7340.91,INR,hces2324,Statement 10U row 32,123
+Arunachal Pradesh,urban,food share of consumption spending,44.51,percent,hces2324,Statement 11U row 15,135
+Arunachal Pradesh,urban,cereals share of consumption spending,3.99,percent,hces2324,Statement 11U rows 1-2,135
+Arunachal Pradesh,urban,pulses and gram share of consumption spending,0.88,percent,hces2324,Statement 11U rows 3-4,135
+Arunachal Pradesh,urban,food spending per person per month,4396.26,INR,hces2324,Statement 10U row 15,123
+Arunachal Pradesh,urban,consumption spending per person per month,9877.46,INR,hces2324,Statement 10U row 32,123
+Assam,urban,food share of consumption spending,48.15,percent,hces2324,Statement 11U row 15,135
+Assam,urban,cereals share of consumption spending,5.79,percent,hces2324,Statement 11U rows 1-2,135
+Assam,urban,pulses and gram share of consumption spending,1.1700000000000002,percent,hces2324,Statement 11U rows 3-4,135
+Assam,urban,food spending per person per month,3328.29,INR,hces2324,Statement 10U row 15,123
+Assam,urban,consumption spending per person per month,6912.73,INR,hces2324,Statement 10U row 32,123
+Bihar,urban,food share of consumption spending,49.63,percent,hces2324,Statement 11U row 15,135
+Bihar,urban,cereals share of consumption spending,7.31,percent,hces2324,Statement 11U rows 1-2,135
+Bihar,urban,pulses and gram share of consumption spending,1.75,percent,hces2324,Statement 11U rows 3-4,135
+Bihar,urban,food spending per person per month,2563.66,INR,hces2324,Statement 10U row 15,123
+Bihar,urban,consumption spending per person per month,5165.41,INR,hces2324,Statement 10U row 32,123
+Chhattisgarh,urban,food share of consumption spending,42.67,percent,hces2324,Statement 11U row 15,135
+Chhattisgarh,urban,cereals share of consumption spending,7.87,percent,hces2324,Statement 11U rows 1-2,135
+Chhattisgarh,urban,pulses and gram share of consumption spending,2.52,percent,hces2324,Statement 11U rows 3-4,135
+Chhattisgarh,urban,food spending per person per month,2182.4,INR,hces2324,Statement 10U row 15,123
+Chhattisgarh,urban,consumption spending per person per month,5114.43,INR,hces2324,Statement 10U row 32,123
+Delhi,urban,food share of consumption spending,39.66,percent,hces2324,Statement 11U row 15,135
+Delhi,urban,cereals share of consumption spending,2.67,percent,hces2324,Statement 11U rows 1-2,135
+Delhi,urban,pulses and gram share of consumption spending,1.2,percent,hces2324,Statement 11U rows 3-4,135
+Delhi,urban,food spending per person per month,3389.59,INR,hces2324,Statement 10U row 15,123
+Delhi,urban,consumption spending per person per month,8547.54,INR,hces2324,Statement 10U row 32,123
+Goa,urban,food share of consumption spending,48.23,percent,hces2324,Statement 11U row 15,136
+Goa,urban,cereals share of consumption spending,3.52,percent,hces2324,Statement 11U rows 1-2,136
+Goa,urban,pulses and gram share of consumption spending,1.29,percent,hces2324,Statement 11U rows 3-4,136
+Goa,urban,food spending per person per month,4718.34,INR,hces2324,Statement 10U row 15,124
+Goa,urban,consumption spending per person per month,9782.01,INR,hces2324,Statement 10U row 32,124
+Gujarat,urban,food share of consumption spending,43.54,percent,hces2324,Statement 11U row 15,136
+Gujarat,urban,cereals share of consumption spending,4.09,percent,hces2324,Statement 11U rows 1-2,136
+Gujarat,urban,pulses and gram share of consumption spending,1.6,percent,hces2324,Statement 11U rows 3-4,136
+Gujarat,urban,food spending per person per month,3133.48,INR,hces2324,Statement 10U row 15,124
+Gujarat,urban,consumption spending per person per month,7197.61,INR,hces2324,Statement 10U row 32,124
+Haryana,urban,food share of consumption spending,41.53,percent,hces2324,Statement 11U row 15,136
+Haryana,urban,cereals share of consumption spending,3.14,percent,hces2324,Statement 11U rows 1-2,136
+Haryana,urban,pulses and gram share of consumption spending,1.1,percent,hces2324,Statement 11U rows 3-4,136
+Haryana,urban,food spending per person per month,3514.38,INR,hces2324,Statement 10U row 15,124
+Haryana,urban,consumption spending per person per month,8462.28,INR,hces2324,Statement 10U row 32,124
+Himachal Pradesh,urban,food share of consumption spending,37.89,percent,hces2324,Statement 11U row 15,136
+Himachal Pradesh,urban,cereals share of consumption spending,3.15,percent,hces2324,Statement 11U rows 1-2,136
+Himachal Pradesh,urban,pulses and gram share of consumption spending,1.39,percent,hces2324,Statement 11U rows 3-4,136
+Himachal Pradesh,urban,food spending per person per month,3497.0,INR,hces2324,Statement 10U row 15,124
+Himachal Pradesh,urban,consumption spending per person per month,9229.5,INR,hces2324,Statement 10U row 32,124
+Jharkhand,urban,food share of consumption spending,41.49,percent,hces2324,Statement 11U row 15,136
+Jharkhand,urban,cereals share of consumption spending,6.83,percent,hces2324,Statement 11U rows 1-2,136
+Jharkhand,urban,pulses and gram share of consumption spending,1.74,percent,hces2324,Statement 11U rows 3-4,136
+Jharkhand,urban,food spending per person per month,2263.09,INR,hces2324,Statement 10U row 15,124
+Jharkhand,urban,consumption spending per person per month,5454.95,INR,hces2324,Statement 10U row 32,124
+Karnataka,urban,food share of consumption spending,38.34,percent,hces2324,Statement 11U row 15,136
+Karnataka,urban,cereals share of consumption spending,4.66,percent,hces2324,Statement 11U rows 1-2,136
+Karnataka,urban,pulses and gram share of consumption spending,1.45,percent,hces2324,Statement 11U rows 3-4,136
+Karnataka,urban,food spending per person per month,3131.82,INR,hces2324,Statement 10U row 15,124
+Karnataka,urban,consumption spending per person per month,8168.73,INR,hces2324,Statement 10U row 32,124
+Kerala,urban,food share of consumption spending,36.91,percent,hces2324,Statement 11U row 15,137
+Kerala,urban,cereals share of consumption spending,3.54,percent,hces2324,Statement 11U rows 1-2,137
+Kerala,urban,pulses and gram share of consumption spending,1.29,percent,hces2324,Statement 11U rows 3-4,137
+Kerala,urban,food spending per person per month,2891.56,INR,hces2324,Statement 10U row 15,125
+Kerala,urban,consumption spending per person per month,7833.84,INR,hces2324,Statement 10U row 32,125
+Madhya Pradesh,urban,food share of consumption spending,38.6,percent,hces2324,Statement 11U row 15,137
+Madhya Pradesh,urban,cereals share of consumption spending,4.84,percent,hces2324,Statement 11U rows 1-2,137
+Madhya Pradesh,urban,pulses and gram share of consumption spending,1.8699999999999999,percent,hces2324,Statement 11U rows 3-4,137
+Madhya Pradesh,urban,food spending per person per month,2157.42,INR,hces2324,Statement 10U row 15,125
+Madhya Pradesh,urban,consumption spending per person per month,5589.0,INR,hces2324,Statement 10U row 32,125
+Maharashtra,urban,food share of consumption spending,36.54,percent,hces2324,Statement 11U row 15,137
+Maharashtra,urban,cereals share of consumption spending,4.45,percent,hces2324,Statement 11U rows 1-2,137
+Maharashtra,urban,pulses and gram share of consumption spending,1.3699999999999999,percent,hces2324,Statement 11U rows 3-4,137
+Maharashtra,urban,food spending per person per month,2709.36,INR,hces2324,Statement 10U row 15,125
+Maharashtra,urban,consumption spending per person per month,7415.05,INR,hces2324,Statement 10U row 32,125
+Manipur,urban,food share of consumption spending,44.19,percent,hces2324,Statement 11U row 15,137
+Manipur,urban,cereals share of consumption spending,7.59,percent,hces2324,Statement 11U rows 1-2,137
+Manipur,urban,pulses and gram share of consumption spending,0.74,percent,hces2324,Statement 11U rows 3-4,137
+Manipur,urban,food spending per person per month,2653.29,INR,hces2324,Statement 10U row 15,125
+Manipur,urban,consumption spending per person per month,6004.54,INR,hces2324,Statement 10U row 32,125
+Meghalaya,urban,food share of consumption spending,39.51,percent,hces2324,Statement 11U row 15,137
+Meghalaya,urban,cereals share of consumption spending,3.79,percent,hces2324,Statement 11U rows 1-2,137
+Meghalaya,urban,pulses and gram share of consumption spending,0.7799999999999999,percent,hces2324,Statement 11U rows 3-4,137
+Meghalaya,urban,food spending per person per month,3104.42,INR,hces2324,Statement 10U row 15,125
+Meghalaya,urban,consumption spending per person per month,7857.03,INR,hces2324,Statement 10U row 32,125
+Mizoram,urban,food share of consumption spending,41.24,percent,hces2324,Statement 11U row 15,137
+Mizoram,urban,cereals share of consumption spending,1.93,percent,hces2324,Statement 11U rows 1-2,137
+Mizoram,urban,pulses and gram share of consumption spending,0.51,percent,hces2324,Statement 11U rows 3-4,137
+Mizoram,urban,food spending per person per month,3591.8,INR,hces2324,Statement 10U row 15,125
+Mizoram,urban,consumption spending per person per month,8708.97,INR,hces2324,Statement 10U row 32,125
+Nagaland,urban,food share of consumption spending,46.22,percent,hces2324,Statement 11U row 15,138
+Nagaland,urban,cereals share of consumption spending,5.01,percent,hces2324,Statement 11U rows 1-2,138
+Nagaland,urban,pulses and gram share of consumption spending,0.63,percent,hces2324,Statement 11U rows 3-4,138
+Nagaland,urban,food spending per person per month,3760.75,INR,hces2324,Statement 10U row 15,126
+Nagaland,urban,consumption spending per person per month,8136.34,INR,hces2324,Statement 10U row 32,126
+Odisha,urban,food share of consumption spending,41.45,percent,hces2324,Statement 11U row 15,138
+Odisha,urban,cereals share of consumption spending,6.6,percent,hces2324,Statement 11U rows 1-2,138
+Odisha,urban,pulses and gram share of consumption spending,1.96,percent,hces2324,Statement 11U rows 3-4,138
+Odisha,urban,food spending per person per month,2456.23,INR,hces2324,Statement 10U row 15,126
+Odisha,urban,consumption spending per person per month,5925.12,INR,hces2324,Statement 10U row 32,126
+Punjab,urban,food share of consumption spending,41.46,percent,hces2324,Statement 11U row 15,138
+Punjab,urban,cereals share of consumption spending,3.16,percent,hces2324,Statement 11U rows 1-2,138
+Punjab,urban,pulses and gram share of consumption spending,1.36,percent,hces2324,Statement 11U rows 3-4,138
+Punjab,urban,food spending per person per month,3061.12,INR,hces2324,Statement 10U row 15,126
+Punjab,urban,consumption spending per person per month,7383.12,INR,hces2324,Statement 10U row 32,126
+Rajasthan,urban,food share of consumption spending,38.75,percent,hces2324,Statement 11U row 15,138
+Rajasthan,urban,cereals share of consumption spending,4.63,percent,hces2324,Statement 11U rows 1-2,138
+Rajasthan,urban,pulses and gram share of consumption spending,0.81,percent,hces2324,Statement 11U rows 3-4,138
+Rajasthan,urban,food spending per person per month,2573.24,INR,hces2324,Statement 10U row 15,126
+Rajasthan,urban,consumption spending per person per month,6640.28,INR,hces2324,Statement 10U row 32,126
+Sikkim,urban,food share of consumption spending,46.38,percent,hces2324,Statement 11U row 15,138
+Sikkim,urban,cereals share of consumption spending,3.01,percent,hces2324,Statement 11U rows 1-2,138
+Sikkim,urban,pulses and gram share of consumption spending,0.86,percent,hces2324,Statement 11U rows 3-4,138
+Sikkim,urban,food spending per person per month,6477.06,INR,hces2324,Statement 10U row 15,126
+Sikkim,urban,consumption spending per person per month,13964.92,INR,hces2324,Statement 10U row 32,126
+Tamil Nadu,urban,food share of consumption spending,39.62,percent,hces2324,Statement 11U row 15,138
+Tamil Nadu,urban,cereals share of consumption spending,5.069999999999999,percent,hces2324,Statement 11U rows 1-2,138
+Tamil Nadu,urban,pulses and gram share of consumption spending,1.3599999999999999,percent,hces2324,Statement 11U rows 3-4,138
+Tamil Nadu,urban,food spending per person per month,3298.01,INR,hces2324,Statement 10U row 15,126
+Tamil Nadu,urban,consumption spending per person per month,8325.12,INR,hces2324,Statement 10U row 32,126
+Telangana,urban,food share of consumption spending,38.77,percent,hces2324,Statement 11U row 15,139
+Telangana,urban,cereals share of consumption spending,5.28,percent,hces2324,Statement 11U rows 1-2,139
+Telangana,urban,pulses and gram share of consumption spending,1.2,percent,hces2324,Statement 11U rows 3-4,139
+Telangana,urban,food spending per person per month,3540.4,INR,hces2324,Statement 10U row 15,127
+Telangana,urban,consumption spending per person per month,9130.86,INR,hces2324,Statement 10U row 32,127
+Tripura,urban,food share of consumption spending,44.04,percent,hces2324,Statement 11U row 15,139
+Tripura,urban,cereals share of consumption spending,4.45,percent,hces2324,Statement 11U rows 1-2,139
+Tripura,urban,pulses and gram share of consumption spending,0.91,percent,hces2324,Statement 11U rows 3-4,139
+Tripura,urban,food spending per person per month,3575.17,INR,hces2324,Statement 10U row 15,127
+Tripura,urban,consumption spending per person per month,8118.12,INR,hces2324,Statement 10U row 32,127
+Uttar Pradesh,urban,food share of consumption spending,42.2,percent,hces2324,Statement 11U row 15,139
+Uttar Pradesh,urban,cereals share of consumption spending,5.05,percent,hces2324,Statement 11U rows 1-2,139
+Uttar Pradesh,urban,pulses and gram share of consumption spending,1.61,percent,hces2324,Statement 11U rows 3-4,139
+Uttar Pradesh,urban,food spending per person per month,2310.03,INR,hces2324,Statement 10U row 15,127
+Uttar Pradesh,urban,consumption spending per person per month,5474.13,INR,hces2324,Statement 10U row 32,127
+Uttarakhand,urban,food share of consumption spending,38.56,percent,hces2324,Statement 11U row 15,139
+Uttarakhand,urban,cereals share of consumption spending,4.53,percent,hces2324,Statement 11U rows 1-2,139
+Uttarakhand,urban,pulses and gram share of consumption spending,1.5799999999999998,percent,hces2324,Statement 11U rows 3-4,139
+Uttarakhand,urban,food spending per person per month,2909.71,INR,hces2324,Statement 10U row 15,127
+Uttarakhand,urban,consumption spending per person per month,7546.63,INR,hces2324,Statement 10U row 32,127
+West Bengal,urban,food share of consumption spending,45.28,percent,hces2324,Statement 11U row 15,139
+West Bengal,urban,cereals share of consumption spending,7.01,percent,hces2324,Statement 11U rows 1-2,139
+West Bengal,urban,pulses and gram share of consumption spending,1.07,percent,hces2324,Statement 11U rows 3-4,139
+West Bengal,urban,food spending per person per month,2672.84,INR,hces2324,Statement 10U row 15,127
+West Bengal,urban,consumption spending per person per month,5903.2,INR,hces2324,Statement 10U row 32,127
+Andaman & Nicobar,urban,food share of consumption spending,42.95,percent,hces2324,Statement 11U row 15,139
+Andaman & Nicobar,urban,cereals share of consumption spending,2.86,percent,hces2324,Statement 11U rows 1-2,139
+Andaman & Nicobar,urban,pulses and gram share of consumption spending,1.85,percent,hces2324,Statement 11U rows 3-4,139
+Andaman & Nicobar,urban,food spending per person per month,4493.15,INR,hces2324,Statement 10U row 15,127
+Andaman & Nicobar,urban,consumption spending per person per month,10460.92,INR,hces2324,Statement 10U row 32,127
+Chandigarh,urban,food share of consumption spending,37.25,percent,hces2324,Statement 11U row 15,140
+Chandigarh,urban,cereals share of consumption spending,2.33,percent,hces2324,Statement 11U rows 1-2,140
+Chandigarh,urban,pulses and gram share of consumption spending,0.9299999999999999,percent,hces2324,Statement 11U rows 3-4,140
+Chandigarh,urban,food spending per person per month,5001.01,INR,hces2324,Statement 10U row 15,128
+Chandigarh,urban,consumption spending per person per month,13424.67,INR,hces2324,Statement 10U row 32,128
+"Dadra,Nagar Haveli,Daman & Diu",urban,food share of consumption spending,46.91,percent,hces2324,Statement 11U row 15,140
+"Dadra,Nagar Haveli,Daman & Diu",urban,cereals share of consumption spending,5.54,percent,hces2324,Statement 11U rows 1-2,140
+"Dadra,Nagar Haveli,Daman & Diu",urban,pulses and gram share of consumption spending,2.1,percent,hces2324,Statement 11U rows 3-4,140
+"Dadra,Nagar Haveli,Daman & Diu",urban,food spending per person per month,3225.3,INR,hces2324,Statement 10U row 15,128
+"Dadra,Nagar Haveli,Daman & Diu",urban,consumption spending per person per month,6876.1,INR,hces2324,Statement 10U row 32,128
+Jammu & Kashmir,urban,food share of consumption spending,42.93,percent,hces2324,Statement 11U row 15,140
+Jammu & Kashmir,urban,cereals share of consumption spending,4.55,percent,hces2324,Statement 11U rows 1-2,140
+Jammu & Kashmir,urban,pulses and gram share of consumption spending,1.27,percent,hces2324,Statement 11U rows 3-4,140
+Jammu & Kashmir,urban,food spending per person per month,2736.92,INR,hces2324,Statement 10U row 15,128
+Jammu & Kashmir,urban,consumption spending per person per month,6374.6,INR,hces2324,Statement 10U row 32,128
+Ladakh,urban,food share of consumption spending,52.81,percent,hces2324,Statement 11U row 15,140
+Ladakh,urban,cereals share of consumption spending,2.96,percent,hces2324,Statement 11U rows 1-2,140
+Ladakh,urban,pulses and gram share of consumption spending,1.06,percent,hces2324,Statement 11U rows 3-4,140
+Ladakh,urban,food spending per person per month,3992.96,INR,hces2324,Statement 10U row 15,128
+Ladakh,urban,consumption spending per person per month,7560.94,INR,hces2324,Statement 10U row 32,128
+Lakshadweep,urban,food share of consumption spending,54.37,percent,hces2324,Statement 11U row 15,140
+Lakshadweep,urban,cereals share of consumption spending,4.159999999999999,percent,hces2324,Statement 11U rows 1-2,140
+Lakshadweep,urban,pulses and gram share of consumption spending,1.59,percent,hces2324,Statement 11U rows 3-4,140
+Lakshadweep,urban,food spending per person per month,3521.45,INR,hces2324,Statement 10U row 15,128
+Lakshadweep,urban,consumption spending per person per month,6477.33,INR,hces2324,Statement 10U row 32,128
+Puducherry,urban,food share of consumption spending,39.0,percent,hces2324,Statement 11U row 15,140
+Puducherry,urban,cereals share of consumption spending,3.9,percent,hces2324,Statement 11U rows 1-2,140
+Puducherry,urban,pulses and gram share of consumption spending,1.7,percent,hces2324,Statement 11U rows 3-4,140
+Puducherry,urban,food spending per person per month,3369.36,INR,hces2324,Statement 10U row 15,128
+Puducherry,urban,consumption spending per person per month,8639.23,INR,hces2324,Statement 10U row 32,128
+All-India,urban,food share of consumption spending,40.31,percent,hces2324,Statement 11U row 15,140
+All-India,urban,cereals share of consumption spending,4.8,percent,hces2324,Statement 11U rows 1-2,140
+All-India,urban,pulses and gram share of consumption spending,1.39,percent,hces2324,Statement 11U rows 3-4,140
+All-India,urban,food spending per person per month,2853.34,INR,hces2324,Statement 10U row 15,128
+All-India,urban,consumption spending per person per month,7078.15,INR,hces2324,Statement 10U row 32,128
+Andhra Pradesh,rural,"spending per person, self-employed in agriculture",5561.0,INR per month,hces2324,Statement 13R col 2,143
+Andhra Pradesh,rural,"spending per person, casual labour in agriculture",5180.0,INR per month,hces2324,Statement 13R col 6,143
+Andhra Pradesh,urban,"spending per person, lowest 30% of people",4162.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Andhra Pradesh,urban,"spending per person, upper 70% of people",8475.8,INR per month,hces2324,Statement 2U cols 6-13,82
+Arunachal Pradesh,rural,"spending per person, self-employed in agriculture",5415.0,INR per month,hces2324,Statement 13R col 2,143
+Arunachal Pradesh,rural,"spending per person, casual labour in agriculture",4740.0,INR per month,hces2324,Statement 13R col 6,143
+Arunachal Pradesh,urban,"spending per person, lowest 30% of people",5387.5,INR per month,hces2324,Statement 2U cols 2-5,82
+Arunachal Pradesh,urban,"spending per person, upper 70% of people",11741.5,INR per month,hces2324,Statement 2U cols 6-13,82
+Assam,rural,"spending per person, self-employed in agriculture",3857.0,INR per month,hces2324,Statement 13R col 2,143
+Assam,rural,"spending per person, casual labour in agriculture",3574.0,INR per month,hces2324,Statement 13R col 6,143
+Assam,urban,"spending per person, lowest 30% of people",3947.0,INR per month,hces2324,Statement 2U cols 2-5,82
+Assam,urban,"spending per person, upper 70% of people",8021.8,INR per month,hces2324,Statement 2U cols 6-13,82
+Bihar,rural,"spending per person, self-employed in agriculture",3809.0,INR per month,hces2324,Statement 13R col 2,143
+Bihar,rural,"spending per person, casual labour in agriculture",3455.0,INR per month,hces2324,Statement 13R col 6,143
+Bihar,urban,"spending per person, lowest 30% of people",3044.8,INR per month,hces2324,Statement 2U cols 2-5,82
+Bihar,urban,"spending per person, upper 70% of people",5952.4,INR per month,hces2324,Statement 2U cols 6-13,82
+Chhattisgarh,rural,"spending per person, self-employed in agriculture",2809.0,INR per month,hces2324,Statement 13R col 2,143
+Chhattisgarh,rural,"spending per person, casual labour in agriculture",2810.0,INR per month,hces2324,Statement 13R col 6,143
+Chhattisgarh,urban,"spending per person, lowest 30% of people",2626.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Chhattisgarh,urban,"spending per person, upper 70% of people",5907.2,INR per month,hces2324,Statement 2U cols 6-13,82
+Delhi,rural,"spending per person, self-employed in agriculture",7469.0,INR per month,hces2324,Statement 13R col 2,143
+Delhi,rural,"spending per person, casual labour in agriculture",7565.0,INR per month,hces2324,Statement 13R col 6,143
+Delhi,urban,"spending per person, lowest 30% of people",4717.3,INR per month,hces2324,Statement 2U cols 2-5,82
+Delhi,urban,"spending per person, upper 70% of people",10172.2,INR per month,hces2324,Statement 2U cols 6-13,82
+Goa,rural,"spending per person, self-employed in agriculture",8634.0,INR per month,hces2324,Statement 13R col 2,143
+Goa,rural,"spending per person, casual labour in agriculture",5725.0,INR per month,hces2324,Statement 13R col 6,143
+Goa,urban,"spending per person, lowest 30% of people",5996.8,INR per month,hces2324,Statement 2U cols 2-5,82
+Goa,urban,"spending per person, upper 70% of people",11316.9,INR per month,hces2324,Statement 2U cols 6-13,82
+Gujarat,rural,"spending per person, self-employed in agriculture",4279.0,INR per month,hces2324,Statement 13R col 2,143
+Gujarat,rural,"spending per person, casual labour in agriculture",3524.0,INR per month,hces2324,Statement 13R col 6,143
+Gujarat,urban,"spending per person, lowest 30% of people",4237.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Gujarat,urban,"spending per person, upper 70% of people",8434.1,INR per month,hces2324,Statement 2U cols 6-13,82
+Haryana,rural,"spending per person, self-employed in agriculture",5879.0,INR per month,hces2324,Statement 13R col 2,143
+Haryana,rural,"spending per person, casual labour in agriculture",5161.0,INR per month,hces2324,Statement 13R col 6,143
+Haryana,urban,"spending per person, lowest 30% of people",4217.8,INR per month,hces2324,Statement 2U cols 2-5,82
+Haryana,urban,"spending per person, upper 70% of people",10234.6,INR per month,hces2324,Statement 2U cols 6-13,82
+Himachal Pradesh,rural,"spending per person, self-employed in agriculture",5544.0,INR per month,hces2324,Statement 13R col 2,143
+Himachal Pradesh,rural,"spending per person, casual labour in agriculture",4451.0,INR per month,hces2324,Statement 13R col 6,143
+Himachal Pradesh,urban,"spending per person, lowest 30% of people",4944.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Himachal Pradesh,urban,"spending per person, upper 70% of people",11053.9,INR per month,hces2324,Statement 2U cols 6-13,82
+Jharkhand,rural,"spending per person, self-employed in agriculture",2760.0,INR per month,hces2324,Statement 13R col 2,143
+Jharkhand,rural,"spending per person, casual labour in agriculture",2830.0,INR per month,hces2324,Statement 13R col 6,143
+Jharkhand,urban,"spending per person, lowest 30% of people",2629.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Jharkhand,urban,"spending per person, upper 70% of people",6577.1,INR per month,hces2324,Statement 2U cols 6-13,82
+Karnataka,rural,"spending per person, self-employed in agriculture",4825.0,INR per month,hces2324,Statement 13R col 2,143
+Karnataka,rural,"spending per person, casual labour in agriculture",4287.0,INR per month,hces2324,Statement 13R col 6,143
+Karnataka,urban,"spending per person, lowest 30% of people",4005.3,INR per month,hces2324,Statement 2U cols 2-5,82
+Karnataka,urban,"spending per person, upper 70% of people",9820.2,INR per month,hces2324,Statement 2U cols 6-13,82
+Kerala,rural,"spending per person, self-employed in agriculture",7302.0,INR per month,hces2324,Statement 13R col 2,143
+Kerala,rural,"spending per person, casual labour in agriculture",5262.0,INR per month,hces2324,Statement 13R col 6,143
+Kerala,urban,"spending per person, lowest 30% of people",4198.8,INR per month,hces2324,Statement 2U cols 2-5,82
+Kerala,urban,"spending per person, upper 70% of people",9319.0,INR per month,hces2324,Statement 2U cols 6-13,82
+Madhya Pradesh,rural,"spending per person, self-employed in agriculture",3541.0,INR per month,hces2324,Statement 13R col 2,143
+Madhya Pradesh,rural,"spending per person, casual labour in agriculture",3364.0,INR per month,hces2324,Statement 13R col 6,143
+Madhya Pradesh,urban,"spending per person, lowest 30% of people",3110.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Madhya Pradesh,urban,"spending per person, upper 70% of people",6579.3,INR per month,hces2324,Statement 2U cols 6-13,82
+Maharashtra,rural,"spending per person, self-employed in agriculture",4200.0,INR per month,hces2324,Statement 13R col 2,143
+Maharashtra,rural,"spending per person, casual labour in agriculture",3424.0,INR per month,hces2324,Statement 13R col 6,143
+Maharashtra,urban,"spending per person, lowest 30% of people",3768.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Maharashtra,urban,"spending per person, upper 70% of people",8902.9,INR per month,hces2324,Statement 2U cols 6-13,82
+Manipur,rural,"spending per person, self-employed in agriculture",4062.0,INR per month,hces2324,Statement 13R col 2,143
+Manipur,rural,"spending per person, casual labour in agriculture",4843.0,INR per month,hces2324,Statement 13R col 6,143
+Manipur,urban,"spending per person, lowest 30% of people",3834.0,INR per month,hces2324,Statement 2U cols 2-5,82
+Manipur,urban,"spending per person, upper 70% of people",6850.6,INR per month,hces2324,Statement 2U cols 6-13,82
+Meghalaya,rural,"spending per person, self-employed in agriculture",3747.0,INR per month,hces2324,Statement 13R col 2,143
+Meghalaya,rural,"spending per person, casual labour in agriculture",3239.0,INR per month,hces2324,Statement 13R col 6,143
+Meghalaya,urban,"spending per person, lowest 30% of people",4562.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Meghalaya,urban,"spending per person, upper 70% of people",9242.7,INR per month,hces2324,Statement 2U cols 6-13,82
+Mizoram,rural,"spending per person, self-employed in agriculture",5035.0,INR per month,hces2324,Statement 13R col 2,143
+Mizoram,rural,"spending per person, casual labour in agriculture",4344.0,INR per month,hces2324,Statement 13R col 6,143
+Mizoram,urban,"spending per person, lowest 30% of people",5602.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Mizoram,urban,"spending per person, upper 70% of people",10039.5,INR per month,hces2324,Statement 2U cols 6-13,82
+Nagaland,rural,"spending per person, self-employed in agriculture",4923.0,INR per month,hces2324,Statement 13R col 2,143
+Nagaland,rural,"spending per person, casual labour in agriculture",4766.0,INR per month,hces2324,Statement 13R col 6,143
+Nagaland,urban,"spending per person, lowest 30% of people",5288.3,INR per month,hces2324,Statement 2U cols 2-5,82
+Nagaland,urban,"spending per person, upper 70% of people",9194.8,INR per month,hces2324,Statement 2U cols 6-13,82
+Odisha,rural,"spending per person, self-employed in agriculture",3325.0,INR per month,hces2324,Statement 13R col 2,143
+Odisha,rural,"spending per person, casual labour in agriculture",3124.0,INR per month,hces2324,Statement 13R col 6,143
+Odisha,urban,"spending per person, lowest 30% of people",2902.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Odisha,urban,"spending per person, upper 70% of people",7075.9,INR per month,hces2324,Statement 2U cols 6-13,82
+Punjab,rural,"spending per person, self-employed in agriculture",6990.0,INR per month,hces2324,Statement 13R col 2,143
+Punjab,rural,"spending per person, casual labour in agriculture",5068.0,INR per month,hces2324,Statement 13R col 6,143
+Punjab,urban,"spending per person, lowest 30% of people",4495.5,INR per month,hces2324,Statement 2U cols 2-5,82
+Punjab,urban,"spending per person, upper 70% of people",8591.3,INR per month,hces2324,Statement 2U cols 6-13,82
+Rajasthan,rural,"spending per person, self-employed in agriculture",4626.0,INR per month,hces2324,Statement 13R col 2,143
+Rajasthan,rural,"spending per person, casual labour in agriculture",3893.0,INR per month,hces2324,Statement 13R col 6,143
+Rajasthan,urban,"spending per person, lowest 30% of people",3424.0,INR per month,hces2324,Statement 2U cols 2-5,82
+Rajasthan,urban,"spending per person, upper 70% of people",7923.8,INR per month,hces2324,Statement 2U cols 6-13,82
+Sikkim,rural,"spending per person, self-employed in agriculture",8368.0,INR per month,hces2324,Statement 13R col 2,143
+Sikkim,rural,"spending per person, casual labour in agriculture",5181.0,INR per month,hces2324,Statement 13R col 6,143
+Sikkim,urban,"spending per person, lowest 30% of people",7682.3,INR per month,hces2324,Statement 2U cols 2-5,82
+Sikkim,urban,"spending per person, upper 70% of people",16604.0,INR per month,hces2324,Statement 2U cols 6-13,82
+Tamil Nadu,rural,"spending per person, self-employed in agriculture",5681.0,INR per month,hces2324,Statement 13R col 2,143
+Tamil Nadu,rural,"spending per person, casual labour in agriculture",5267.0,INR per month,hces2324,Statement 13R col 6,143
+Tamil Nadu,urban,"spending per person, lowest 30% of people",4669.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Tamil Nadu,urban,"spending per person, upper 70% of people",9663.9,INR per month,hces2324,Statement 2U cols 6-13,82
+Telangana,rural,"spending per person, self-employed in agriculture",5662.0,INR per month,hces2324,Statement 13R col 2,143
+Telangana,rural,"spending per person, casual labour in agriculture",5223.0,INR per month,hces2324,Statement 13R col 6,143
+Telangana,urban,"spending per person, lowest 30% of people",5162.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Telangana,urban,"spending per person, upper 70% of people",10609.6,INR per month,hces2324,Statement 2U cols 6-13,82
+Tripura,rural,"spending per person, self-employed in agriculture",5943.0,INR per month,hces2324,Statement 13R col 2,143
+Tripura,rural,"spending per person, casual labour in agriculture",5811.0,INR per month,hces2324,Statement 13R col 6,143
+Tripura,urban,"spending per person, lowest 30% of people",5204.0,INR per month,hces2324,Statement 2U cols 2-5,82
+Tripura,urban,"spending per person, upper 70% of people",9246.8,INR per month,hces2324,Statement 2U cols 6-13,82
+Uttar Pradesh,rural,"spending per person, self-employed in agriculture",3713.0,INR per month,hces2324,Statement 13R col 2,143
+Uttar Pradesh,rural,"spending per person, casual labour in agriculture",3259.0,INR per month,hces2324,Statement 13R col 6,143
+Uttar Pradesh,urban,"spending per person, lowest 30% of people",2991.8,INR per month,hces2324,Statement 2U cols 2-5,82
+Uttar Pradesh,urban,"spending per person, upper 70% of people",6424.8,INR per month,hces2324,Statement 2U cols 6-13,82
+Uttarakhand,rural,"spending per person, self-employed in agriculture",5242.0,INR per month,hces2324,Statement 13R col 2,143
+Uttarakhand,rural,"spending per person, casual labour in agriculture",4490.0,INR per month,hces2324,Statement 13R col 6,143
+Uttarakhand,urban,"spending per person, lowest 30% of people",3988.0,INR per month,hces2324,Statement 2U cols 2-5,82
+Uttarakhand,urban,"spending per person, upper 70% of people",8985.8,INR per month,hces2324,Statement 2U cols 6-13,82
+West Bengal,rural,"spending per person, self-employed in agriculture",3718.0,INR per month,hces2324,Statement 13R col 2,143
+West Bengal,rural,"spending per person, casual labour in agriculture",3429.0,INR per month,hces2324,Statement 13R col 6,143
+West Bengal,urban,"spending per person, lowest 30% of people",3011.3,INR per month,hces2324,Statement 2U cols 2-5,82
+West Bengal,urban,"spending per person, upper 70% of people",6960.2,INR per month,hces2324,Statement 2U cols 6-13,82
+Andaman & Nicobar,rural,"spending per person, self-employed in agriculture",7314.0,INR per month,hces2324,Statement 13R col 2,143
+Andaman & Nicobar,rural,"spending per person, casual labour in agriculture",4878.0,INR per month,hces2324,Statement 13R col 6,143
+Andaman & Nicobar,urban,"spending per person, lowest 30% of people",5992.7,INR per month,hces2324,Statement 2U cols 2-5,82
+Andaman & Nicobar,urban,"spending per person, upper 70% of people",12364.9,INR per month,hces2324,Statement 2U cols 6-13,82
+Chandigarh,rural,"spending per person, self-employed in agriculture",9940.0,INR per month,hces2324,Statement 13R col 2,143
+Chandigarh,rural,"spending per person, casual labour in agriculture",6503.0,INR per month,hces2324,Statement 13R col 6,143
+Chandigarh,urban,"spending per person, lowest 30% of people",6762.5,INR per month,hces2324,Statement 2U cols 2-5,82
+Chandigarh,urban,"spending per person, upper 70% of people",16292.8,INR per month,hces2324,Statement 2U cols 6-13,82
+"Dadra,Nagar Haveli,Daman & Diu",rural,"spending per person, self-employed in agriculture",4136.0,INR per month,hces2324,Statement 13R col 2,143
+"Dadra,Nagar Haveli,Daman & Diu",rural,"spending per person, casual labour in agriculture",3293.0,INR per month,hces2324,Statement 13R col 6,143
+"Dadra,Nagar Haveli,Daman & Diu",urban,"spending per person, lowest 30% of people",4506.8,INR per month,hces2324,Statement 2U cols 2-5,82
+"Dadra,Nagar Haveli,Daman & Diu",urban,"spending per person, upper 70% of people",7842.5,INR per month,hces2324,Statement 2U cols 6-13,82
+Jammu & Kashmir,rural,"spending per person, self-employed in agriculture",4882.0,INR per month,hces2324,Statement 13R col 2,143
+Jammu & Kashmir,rural,"spending per person, casual labour in agriculture",3439.0,INR per month,hces2324,Statement 13R col 6,143
+Jammu & Kashmir,urban,"spending per person, lowest 30% of people",3592.0,INR per month,hces2324,Statement 2U cols 2-5,82
+Jammu & Kashmir,urban,"spending per person, upper 70% of people",7500.7,INR per month,hces2324,Statement 2U cols 6-13,82
+Ladakh,rural,"spending per person, self-employed in agriculture",4728.0,INR per month,hces2324,Statement 13R col 2,143
+Ladakh,rural,"spending per person, casual labour in agriculture",4674.0,INR per month,hces2324,Statement 13R col 6,143
+Ladakh,urban,"spending per person, lowest 30% of people",3571.3,INR per month,hces2324,Statement 2U cols 2-5,82
+Ladakh,urban,"spending per person, upper 70% of people",9226.4,INR per month,hces2324,Statement 2U cols 6-13,82
+Lakshadweep,rural,"spending per person, self-employed in agriculture",4730.0,INR per month,hces2324,Statement 13R col 2,143
+Lakshadweep,rural,"spending per person, casual labour in agriculture",10477.0,INR per month,hces2324,Statement 13R col 6,143
+Lakshadweep,urban,"spending per person, lowest 30% of people",3785.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Lakshadweep,urban,"spending per person, upper 70% of people",7477.2,INR per month,hces2324,Statement 2U cols 6-13,82
+Puducherry,rural,"spending per person, self-employed in agriculture",7129.0,INR per month,hces2324,Statement 13R col 2,143
+Puducherry,rural,"spending per person, casual labour in agriculture",6726.0,INR per month,hces2324,Statement 13R col 6,143
+Puducherry,urban,"spending per person, lowest 30% of people",5604.2,INR per month,hces2324,Statement 2U cols 2-5,82
+Puducherry,urban,"spending per person, upper 70% of people",9935.4,INR per month,hces2324,Statement 2U cols 6-13,82
+All-India,rural,"spending per person, self-employed in agriculture",4150.0,INR per month,hces2324,Statement 13R col 2,143
+All-India,rural,"spending per person, casual labour in agriculture",3802.0,INR per month,hces2324,Statement 13R col 6,143
+All-India,urban,"spending per person, lowest 30% of people",3591.5,INR per month,hces2324,Statement 2U cols 2-5,82
+All-India,urban,"spending per person, upper 70% of people",8455.6,INR per month,hces2324,Statement 2U cols 6-13,82
+All-India,urban,mean household size,4.2,people,nfhs5,Table 2.14,86
+All-India,rural,mean household size,4.5,people,nfhs5,Table 2.14,86
+All-India,total,mean household size,4.4,people,nfhs5,Table 2.14,86
+All-India,all,children under five underweight,32.1,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Chandigarh,all,children under five underweight,20.6,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Delhi,all,children under five underweight,21.8,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Haryana,all,children under five underweight,21.5,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Himachal Pradesh,all,children under five underweight,25.5,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Jammu & Kashmir,all,children under five underweight,21.0,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Ladakh,all,children under five underweight,20.4,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Punjab,all,children under five underweight,16.9,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Rajasthan,all,children under five underweight,27.6,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Uttarakhand,all,children under five underweight,21.0,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Chhattisgarh,all,children under five underweight,31.3,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Madhya Pradesh,all,children under five underweight,33.0,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Uttar Pradesh,all,children under five underweight,32.1,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Bihar,all,children under five underweight,41.0,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Jharkhand,all,children under five underweight,39.4,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Odisha,all,children under five underweight,29.7,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+West Bengal,all,children under five underweight,32.2,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",427
+Arunachal Pradesh,all,children under five underweight,15.4,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Assam,all,children under five underweight,32.8,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Manipur,all,children under five underweight,13.3,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Meghalaya,all,children under five underweight,26.6,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Mizoram,all,children under five underweight,12.7,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Nagaland,all,children under five underweight,26.9,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Sikkim,all,children under five underweight,13.1,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Tripura,all,children under five underweight,25.6,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+"Dadra,Nagar Haveli,Daman & Diu",all,children under five underweight,38.7,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Goa,all,children under five underweight,24.0,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Gujarat,all,children under five underweight,39.7,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Maharashtra,all,children under five underweight,36.1,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Andaman & Nicobar,all,children under five underweight,23.6,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Andhra Pradesh,all,children under five underweight,29.6,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Karnataka,all,children under five underweight,32.9,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Kerala,all,children under five underweight,19.7,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Lakshadweep,all,children under five underweight,25.8,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Puducherry,all,children under five underweight,15.3,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Tamil Nadu,all,children under five underweight,22.0,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Telangana,all,children under five underweight,31.8,percent,nfhs5,"Table 10.2, weight-for-age below -2 SD",428
+Andhra Pradesh,rural,agricultural households among rural households,33.4,percent,nss587,Statement 1.1.1 col 5,130
+Arunachal Pradesh,rural,agricultural households among rural households,69.1,percent,nss587,Statement 1.1.1 col 5,130
+Assam,rural,agricultural households among rural households,53.5,percent,nss587,Statement 1.1.1 col 5,130
+Bihar,rural,agricultural households among rural households,44.4,percent,nss587,Statement 1.1.1 col 5,130
+Chhattisgarh,rural,agricultural households among rural households,66.8,percent,nss587,Statement 1.1.1 col 5,130
+Gujarat,rural,agricultural households among rural households,61.1,percent,nss587,Statement 1.1.1 col 5,130
+Haryana,rural,agricultural households among rural households,61.4,percent,nss587,Statement 1.1.1 col 5,130
+Himachal Pradesh,rural,agricultural households among rural households,69.2,percent,nss587,Statement 1.1.1 col 5,130
+Jammu & Kashmir,rural,agricultural households among rural households,74.4,percent,nss587,Statement 1.1.1 col 5,130
+Jharkhand,rural,agricultural households among rural households,55.9,percent,nss587,Statement 1.1.1 col 5,130
+Karnataka,rural,agricultural households among rural households,54.8,percent,nss587,Statement 1.1.1 col 5,130
+Kerala,rural,agricultural households among rural households,33.2,percent,nss587,Statement 1.1.1 col 5,130
+Madhya Pradesh,rural,agricultural households among rural households,66.4,percent,nss587,Statement 1.1.1 col 5,130
+Maharashtra,rural,agricultural households among rural households,54.1,percent,nss587,Statement 1.1.1 col 5,130
+Manipur,rural,agricultural households among rural households,64.6,percent,nss587,Statement 1.1.1 col 5,130
+Meghalaya,rural,agricultural households among rural households,73.5,percent,nss587,Statement 1.1.1 col 5,130
+Mizoram,rural,agricultural households among rural households,74.2,percent,nss587,Statement 1.1.1 col 5,130
+Nagaland,rural,agricultural households among rural households,79.9,percent,nss587,Statement 1.1.1 col 5,130
+Odisha,rural,agricultural households among rural households,59.0,percent,nss587,Statement 1.1.1 col 5,130
+Punjab,rural,agricultural households among rural households,41.7,percent,nss587,Statement 1.1.1 col 5,130
+Rajasthan,rural,agricultural households among rural households,74.0,percent,nss587,Statement 1.1.1 col 5,130
+Sikkim,rural,agricultural households among rural households,66.3,percent,nss587,Statement 1.1.1 col 5,130
+Tamil Nadu,rural,agricultural households among rural households,26.4,percent,nss587,Statement 1.1.1 col 5,130
+Telangana,rural,agricultural households among rural households,54.2,percent,nss587,Statement 1.1.1 col 5,130
+Tripura,rural,agricultural households among rural households,41.4,percent,nss587,Statement 1.1.1 col 5,130
+Uttarakhand,rural,agricultural households among rural households,67.4,percent,nss587,Statement 1.1.1 col 5,130
+Uttar Pradesh,rural,agricultural households among rural households,65.4,percent,nss587,Statement 1.1.1 col 5,130
+West Bengal,rural,agricultural households among rural households,43.8,percent,nss587,Statement 1.1.1 col 5,130
+All-India,rural,agricultural households among rural households,54.0,percent,nss587,Statement 1.1.1 col 5,130
+All-India,rural,"crop income share of income, agricultural households with up to 2 ha",27.2,percent,nss587,"Statement 5.1B cols 4 and 7, weighted by Statement 1.3","116, 77"
+All-India,rural,"crop income share of income, agricultural households with over 2 ha",67.1,percent,nss587,"Statement 5.1B cols 4 and 7, weighted by Statement 1.3","116, 77"
+All-India,rural,"crop income share of income, all agricultural households",36.7,percent,nss587,"Statement 5.1B, all sizes",116
+All-India,rural,operational holdings that are marginal or small (up to 2 ha),89.0,percent,nss587,Statement 2.9 col 2,88
+All-India,rural,cereals consumed that came from home produce (quantity),29.4,percent,nss565,Statement 7-A col 3,36
+All-India,rural,pulses consumed that came from home produce (quantity),10.3,percent,nss565,Statement 7-A col 3,36
+Andhra Pradesh,rural,households not getting two square meals a day in some or all months,0.6,percent,nss547,Table S2 cols 4-5,23
+Assam,rural,households not getting two square meals a day in some or all months,1.3,percent,nss547,Table S2 cols 4-5,23
+Bihar,rural,households not getting two square meals a day in some or all months,1.9,percent,nss547,Table S2 cols 4-5,23
+Chhattisgarh,rural,households not getting two square meals a day in some or all months,1.0,percent,nss547,Table S2 cols 4-5,23
+Gujarat,rural,households not getting two square meals a day in some or all months,0.1,percent,nss547,Table S2 cols 4-5,23
+Haryana,rural,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Jharkhand,rural,households not getting two square meals a day in some or all months,0.2,percent,nss547,Table S2 cols 4-5,23
+Karnataka,rural,households not getting two square meals a day in some or all months,0.1,percent,nss547,Table S2 cols 4-5,23
+Kerala,rural,households not getting two square meals a day in some or all months,0.5,percent,nss547,Table S2 cols 4-5,23
+Madhya Pradesh,rural,households not getting two square meals a day in some or all months,0.4,percent,nss547,Table S2 cols 4-5,23
+Maharashtra,rural,households not getting two square meals a day in some or all months,0.5,percent,nss547,Table S2 cols 4-5,23
+Odisha,rural,households not getting two square meals a day in some or all months,4.1,percent,nss547,Table S2 cols 4-5,23
+Punjab,rural,households not getting two square meals a day in some or all months,0.4,percent,nss547,Table S2 cols 4-5,23
+Rajasthan,rural,households not getting two square meals a day in some or all months,0.1,percent,nss547,Table S2 cols 4-5,23
+Tamil Nadu,rural,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Uttar Pradesh,rural,households not getting two square meals a day in some or all months,0.6,percent,nss547,Table S2 cols 4-5,23
+West Bengal,rural,households not getting two square meals a day in some or all months,4.4,percent,nss547,Table S2 cols 4-5,23
+All-India,rural,households not getting two square meals a day in some or all months,1.1,percent,nss547,Table S2 cols 4-5,23
+Andhra Pradesh,urban,households not getting two square meals a day in some or all months,0.1,percent,nss547,Table S2 cols 4-5,23
+Assam,urban,households not getting two square meals a day in some or all months,0.5,percent,nss547,Table S2 cols 4-5,23
+Bihar,urban,households not getting two square meals a day in some or all months,0.5,percent,nss547,Table S2 cols 4-5,23
+Chhattisgarh,urban,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Gujarat,urban,households not getting two square meals a day in some or all months,0.3,percent,nss547,Table S2 cols 4-5,23
+Haryana,urban,households not getting two square meals a day in some or all months,0.6,percent,nss547,Table S2 cols 4-5,23
+Jharkhand,urban,households not getting two square meals a day in some or all months,0.1,percent,nss547,Table S2 cols 4-5,23
+Karnataka,urban,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Kerala,urban,households not getting two square meals a day in some or all months,0.4,percent,nss547,Table S2 cols 4-5,23
+Madhya Pradesh,urban,households not getting two square meals a day in some or all months,1.4,percent,nss547,Table S2 cols 4-5,23
+Maharashtra,urban,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Odisha,urban,households not getting two square meals a day in some or all months,1.1,percent,nss547,Table S2 cols 4-5,23
+Punjab,urban,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Rajasthan,urban,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Tamil Nadu,urban,households not getting two square meals a day in some or all months,0.0,percent,nss547,Table S2 cols 4-5,23
+Uttar Pradesh,urban,households not getting two square meals a day in some or all months,0.1,percent,nss547,Table S2 cols 4-5,23
+West Bengal,urban,households not getting two square meals a day in some or all months,0.9,percent,nss547,Table S2 cols 4-5,23
+All-India,urban,households not getting two square meals a day in some or all months,0.3,percent,nss547,Table S2 cols 4-5,23
+Andhra Pradesh,rural,people covered for subsidised grain under the Act,60.96,percent,nfsa,Percentage coverage table,About NFSA
+Andhra Pradesh,urban,people covered for subsidised grain under the Act,41.14,percent,nfsa,Percentage coverage table,About NFSA
+Arunachal Pradesh,rural,people covered for subsidised grain under the Act,66.31,percent,nfsa,Percentage coverage table,About NFSA
+Arunachal Pradesh,urban,people covered for subsidised grain under the Act,51.55,percent,nfsa,Percentage coverage table,About NFSA
+Assam,rural,people covered for subsidised grain under the Act,84.17,percent,nfsa,Percentage coverage table,About NFSA
+Assam,urban,people covered for subsidised grain under the Act,60.35,percent,nfsa,Percentage coverage table,About NFSA
+Bihar,rural,people covered for subsidised grain under the Act,85.12,percent,nfsa,Percentage coverage table,About NFSA
+Bihar,urban,people covered for subsidised grain under the Act,74.53,percent,nfsa,Percentage coverage table,About NFSA
+Chhattisgarh,rural,people covered for subsidised grain under the Act,84.25,percent,nfsa,Percentage coverage table,About NFSA
+Chhattisgarh,urban,people covered for subsidised grain under the Act,59.98,percent,nfsa,Percentage coverage table,About NFSA
+Delhi,rural,people covered for subsidised grain under the Act,37.69,percent,nfsa,Percentage coverage table,About NFSA
+Delhi,urban,people covered for subsidised grain under the Act,43.59,percent,nfsa,Percentage coverage table,About NFSA
+Goa,rural,people covered for subsidised grain under the Act,42.24,percent,nfsa,Percentage coverage table,About NFSA
+Goa,urban,people covered for subsidised grain under the Act,33.02,percent,nfsa,Percentage coverage table,About NFSA
+Gujarat,rural,people covered for subsidised grain under the Act,74.64,percent,nfsa,Percentage coverage table,About NFSA
+Gujarat,urban,people covered for subsidised grain under the Act,48.25,percent,nfsa,Percentage coverage table,About NFSA
+Haryana,rural,people covered for subsidised grain under the Act,54.61,percent,nfsa,Percentage coverage table,About NFSA
+Haryana,urban,people covered for subsidised grain under the Act,41.05,percent,nfsa,Percentage coverage table,About NFSA
+Himachal Pradesh,rural,people covered for subsidised grain under the Act,56.23,percent,nfsa,Percentage coverage table,About NFSA
+Himachal Pradesh,urban,people covered for subsidised grain under the Act,30.99,percent,nfsa,Percentage coverage table,About NFSA
+Jammu & Kashmir,rural,people covered for subsidised grain under the Act,63.55,percent,nfsa,Percentage coverage table,About NFSA
+Jammu & Kashmir,urban,people covered for subsidised grain under the Act,47.1,percent,nfsa,Percentage coverage table,About NFSA
+Jharkhand,rural,people covered for subsidised grain under the Act,86.48,percent,nfsa,Percentage coverage table,About NFSA
+Jharkhand,urban,people covered for subsidised grain under the Act,60.2,percent,nfsa,Percentage coverage table,About NFSA
+Karnataka,rural,people covered for subsidised grain under the Act,76.04,percent,nfsa,Percentage coverage table,About NFSA
+Karnataka,urban,people covered for subsidised grain under the Act,49.36,percent,nfsa,Percentage coverage table,About NFSA
+Kerala,rural,people covered for subsidised grain under the Act,52.63,percent,nfsa,Percentage coverage table,About NFSA
+Kerala,urban,people covered for subsidised grain under the Act,39.5,percent,nfsa,Percentage coverage table,About NFSA
+Madhya Pradesh,rural,people covered for subsidised grain under the Act,80.1,percent,nfsa,Percentage coverage table,About NFSA
+Madhya Pradesh,urban,people covered for subsidised grain under the Act,62.61,percent,nfsa,Percentage coverage table,About NFSA
+Maharashtra,rural,people covered for subsidised grain under the Act,76.32,percent,nfsa,Percentage coverage table,About NFSA
+Maharashtra,urban,people covered for subsidised grain under the Act,45.34,percent,nfsa,Percentage coverage table,About NFSA
+Manipur,rural,people covered for subsidised grain under the Act,88.56,percent,nfsa,Percentage coverage table,About NFSA
+Manipur,urban,people covered for subsidised grain under the Act,85.75,percent,nfsa,Percentage coverage table,About NFSA
+Meghalaya,rural,people covered for subsidised grain under the Act,77.79,percent,nfsa,Percentage coverage table,About NFSA
+Meghalaya,urban,people covered for subsidised grain under the Act,50.87,percent,nfsa,Percentage coverage table,About NFSA
+Mizoram,rural,people covered for subsidised grain under the Act,81.88,percent,nfsa,Percentage coverage table,About NFSA
+Mizoram,urban,people covered for subsidised grain under the Act,48.6,percent,nfsa,Percentage coverage table,About NFSA
+Nagaland,rural,people covered for subsidised grain under the Act,79.83,percent,nfsa,Percentage coverage table,About NFSA
+Nagaland,urban,people covered for subsidised grain under the Act,61.98,percent,nfsa,Percentage coverage table,About NFSA
+Odisha,rural,people covered for subsidised grain under the Act,82.17,percent,nfsa,Percentage coverage table,About NFSA
+Odisha,urban,people covered for subsidised grain under the Act,55.77,percent,nfsa,Percentage coverage table,About NFSA
+Punjab,rural,people covered for subsidised grain under the Act,54.79,percent,nfsa,Percentage coverage table,About NFSA
+Punjab,urban,people covered for subsidised grain under the Act,44.83,percent,nfsa,Percentage coverage table,About NFSA
+Rajasthan,rural,people covered for subsidised grain under the Act,69.09,percent,nfsa,Percentage coverage table,About NFSA
+Rajasthan,urban,people covered for subsidised grain under the Act,53.0,percent,nfsa,Percentage coverage table,About NFSA
+Sikkim,rural,people covered for subsidised grain under the Act,75.74,percent,nfsa,Percentage coverage table,About NFSA
+Sikkim,urban,people covered for subsidised grain under the Act,40.36,percent,nfsa,Percentage coverage table,About NFSA
+Tamil Nadu,rural,people covered for subsidised grain under the Act,62.55,percent,nfsa,Percentage coverage table,About NFSA
+Tamil Nadu,urban,people covered for subsidised grain under the Act,37.79,percent,nfsa,Percentage coverage table,About NFSA
+Telangana,rural,people covered for subsidised grain under the Act,60.96,percent,nfsa,Percentage coverage table,About NFSA
+Telangana,urban,people covered for subsidised grain under the Act,41.14,percent,nfsa,Percentage coverage table,About NFSA
+Tripura,rural,people covered for subsidised grain under the Act,74.75,percent,nfsa,Percentage coverage table,About NFSA
+Tripura,urban,people covered for subsidised grain under the Act,49.54,percent,nfsa,Percentage coverage table,About NFSA
+Uttar Pradesh,rural,people covered for subsidised grain under the Act,79.56,percent,nfsa,Percentage coverage table,About NFSA
+Uttar Pradesh,urban,people covered for subsidised grain under the Act,64.43,percent,nfsa,Percentage coverage table,About NFSA
+Uttarakhand,rural,people covered for subsidised grain under the Act,65.26,percent,nfsa,Percentage coverage table,About NFSA
+Uttarakhand,urban,people covered for subsidised grain under the Act,52.05,percent,nfsa,Percentage coverage table,About NFSA
+West Bengal,rural,people covered for subsidised grain under the Act,74.47,percent,nfsa,Percentage coverage table,About NFSA
+West Bengal,urban,people covered for subsidised grain under the Act,47.55,percent,nfsa,Percentage coverage table,About NFSA
+Andaman & Nicobar,rural,people covered for subsidised grain under the Act,24.94,percent,nfsa,Percentage coverage table,About NFSA
+Andaman & Nicobar,urban,people covered for subsidised grain under the Act,1.7,percent,nfsa,Percentage coverage table,About NFSA
+Chandigarh,rural,people covered for subsidised grain under the Act,38.54,percent,nfsa,Percentage coverage table,About NFSA
+Chandigarh,urban,people covered for subsidised grain under the Act,47.26,percent,nfsa,Percentage coverage table,About NFSA
+Lakshadweep,rural,people covered for subsidised grain under the Act,35.3,percent,nfsa,Percentage coverage table,About NFSA
+Lakshadweep,urban,people covered for subsidised grain under the Act,33.56,percent,nfsa,Percentage coverage table,About NFSA
+Puducherry,rural,people covered for subsidised grain under the Act,59.68,percent,nfsa,Percentage coverage table,About NFSA
+Puducherry,urban,people covered for subsidised grain under the Act,46.94,percent,nfsa,Percentage coverage table,About NFSA
+All-India,rural,people covered for subsidised grain under the Act,75.0,percent,nfsa,Percentage coverage table,About NFSA
+All-India,urban,people covered for subsidised grain under the Act,50.0,percent,nfsa,Percentage coverage table,About NFSA

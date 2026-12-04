@@ -144,7 +144,7 @@ export default function IndiaSolar({ city }: { city: IndiaCity }) {
         }} />
       <header className="absolute top-4 left-4 right-4 z-30 flex flex-wrap items-center gap-3 md:right-[448px]">
         <Link href="/india" className="glass rounded-xl p-3" aria-label="Back to India cities"><ArrowLeft size={18} /></Link>
-        <div className="glass rounded-xl px-4 py-2"><div className="flex items-center gap-2 font-display text-solar-200"><Sun size={18} /> HELIO · {city.name}</div><div className="text-[11px] text-white/55">Rooftop solar · Google Solar API</div></div>
+        <div className="glass rounded-xl px-4 py-2"><div className="flex items-center gap-2 font-display text-solar-200"><Sun size={18} /> HELIOS · {city.name}</div><div className="text-[11px] text-white/55">Rooftop solar · Google Solar API</div></div>
         <Link href={`/india/${city.slug}/sandbox`} className="glass rounded-xl px-3 py-2 text-xs text-solar-200 hover:text-white">Urban sandbox →</Link>
         <Link href={`/travel?city=${city.slug}`} className="glass rounded-xl px-3 py-2 text-xs text-solar-200 hover:text-white">Travel what-if →</Link>
         <form onSubmit={search} className="flex w-full gap-2 rounded-xl glass p-2">

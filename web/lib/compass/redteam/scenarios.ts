@@ -1,4 +1,4 @@
-// Red-team / stress-test suite — deliberately BAD interventions that HELIO
+// Red-team / stress-test suite — deliberately BAD interventions that HELIOS
 // SHOULD reject, flag, or rate poorly. The point is to prove the tool does not
 // just say "implement" to everything: it can defer a problem-shift, block a
 // physically impossible siting, and expose a terrible cost-per-tonne.

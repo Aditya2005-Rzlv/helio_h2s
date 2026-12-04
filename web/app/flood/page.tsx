@@ -1,10 +1,7 @@
-import FloodExplorer from "@/components/flood/FloodExplorer";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "Flood simulation · HELIOS",
-  description: "Two past floods re-run on a grid: water depth through time, what-if interventions, and how the result compares with satellite maps and river gauges. Planning model output, not a warning service.",
-};
-
-export default function FloodPage() {
-  return <FloodExplorer />;
+// Floods are looked at inside the country they happened in. This address is kept so old links
+// still open: Kerala's flood under India, everything else under Thailand.
+export default function FloodPage({ searchParams }: { searchParams: { case?: string } }) {
+  redirect(searchParams.case === "periyar_2018" ? "/india?layer=flood" : "/bangkok?layer=flood");
 }

@@ -41,6 +41,8 @@ interface TaskView {
   state: TaskState;
   mode: "sandbox" | "simulated";
   fundingError: string | null;
+  advance?: { payeeEmail: string; feeCents: number; payCents: number; status: "pending" | "waiting" | "paid" | "failed"; error?: string } | null;
+  autoRelease?: { capCents: number } | null;
   paypal: Record<string, string | number | undefined>;
   attempts: AttemptView[];
   events: { at: string; text: string }[];
@@ -138,6 +140,28 @@ function TaskCard({ t, ownerKey, origin, onChange }: { t: TaskView; ownerKey: st
       </div>
 
       {t.fundingError && <div className="text-[11px] leading-snug text-red-300">The hold was not placed: {t.fundingError}</div>}
+
+      {(t.advance || t.autoRelease) && (
+        <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+          {t.advance && (
+            <div className="rounded-[4px] border border-line px-2 py-1.5">
+              <div className="text-white/50">First half · at ordering</div>
+              <div className={t.advance.status === "failed" ? "text-red-300" : "text-white"}>
+                <span className="mono">{usd(t.advance.payCents)}</span> {t.advance.status === "paid" ? "paid" : t.advance.status === "failed" ? "not paid" : "on its way"}
+              </div>
+              <div className="truncate text-[10px] text-white/40">to {t.advance.payeeEmail}</div>
+            </div>
+          )}
+          <div className={`rounded-[4px] border border-line px-2 py-1.5 ${t.advance ? "" : "col-span-2"}`}>
+            <div className="text-white/50">{t.advance ? "Second half · on proof" : "Payment · on proof"}</div>
+            <div className="text-white">
+              <span className="mono">{usd(t.quote.checkerCents - (t.advance?.payCents ?? 0))}</span> {t.state === "paid" ? "paid" : t.state === "payout" ? "on its way" : "held"}
+            </div>
+            <div className="text-[10px] text-white/40">{t.autoRelease ? "Released by the rules when both readers agree" : "Released when you approve"}</div>
+          </div>
+        </div>
+      )}
+      {t.advance?.status === "failed" && t.advance.error && <div className="text-[11px] leading-snug text-red-300">{t.advance.error}</div>}
 
       {live && t.state === "open" && (
         <div className="flex gap-2.5">
@@ -256,6 +280,9 @@ export default function PaidCheckPanel({ modifiers, year, areaId, areaName }: { 
   const [pairs, setPairs] = useState<Pair[]>([]);
   const [tasks, setTasks] = useState<TaskView[]>([]);
   const [busy, setBusy] = useState(false);
+  const [auto, setAuto] = useState(true);
+  const [half, setHalf] = useState(false);
+  const [halfEmail, setHalfEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [origin, setOrigin] = useState("");
   const pairsRef = useRef<Pair[]>([]);
@@ -301,7 +328,7 @@ export default function PaidCheckPanel({ modifiers, year, areaId, areaName }: { 
       const res = await fetch("/api/next/pay/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "create", areaId, areaName, year, modifier: { id: picked.id, label: picked.label, kind: picked.kind, geometry: picked.geometry, effects: picked.effects, economics: picked.economics, metadata: picked.metadata } }),
+        body: JSON.stringify({ action: "create", areaId, areaName, year, autoRelease: auto, ...(half ? { advanceEmail: halfEmail.trim() } : {}), modifier: { id: picked.id, label: picked.label, kind: picked.kind, geometry: picked.geometry, effects: picked.effects, economics: picked.economics, metadata: picked.metadata } }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.task) throw new Error(data?.error ?? `the server answered HTTP ${res.status}`);
@@ -352,7 +379,22 @@ export default function PaidCheckPanel({ modifiers, year, areaId, areaName }: { 
               <div className="mt-1 text-[10.5px] text-white/40">Priced by a fixed formula in code, not by a model.</div>
             </div>
           )}
-          <button type="button" className="v2-btn-primary" disabled={busy || !picked} onClick={() => void order()}>
+          <label className="flex cursor-pointer items-start gap-2 rounded-[4px] border border-line px-2.5 py-2 text-[11.5px] leading-snug text-white/80">
+            <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} className="mt-[2px] h-3.5 w-3.5 accent-current" />
+            <span><strong className="font-semibold text-white">Release the payment automatically</strong> when both photo readers agree the change is built and every check passes. Limit: US$12.00 a check. Anything else waits for you.</span>
+          </label>
+          {quote && quote.feeCents <= 1200 && (
+            <div className="rounded-[4px] border border-line px-2.5 py-2 text-[11.5px] leading-snug text-white/80">
+              <label className="flex cursor-pointer items-start gap-2">
+                <input type="checkbox" checked={half} onChange={(e) => setHalf(e.target.checked)} className="mt-[2px] h-3.5 w-3.5 accent-current" />
+                <span><strong className="font-semibold text-white">Half now, half on proof.</strong> {usd(Math.floor(quote.checkerCents / 2))} is paid when you order. The remaining {usd(quote.checkerCents - Math.floor(quote.checkerCents / 2))} is held until the site photo is accepted.</span>
+              </label>
+              {half && (
+                <input type="email" inputMode="email" value={halfEmail} onChange={(e) => setHalfEmail(e.target.value)} placeholder="PayPal email of who is paid" aria-label="PayPal email of who is paid" className="mt-2 w-full rounded-[4px] border border-line bg-ink-1 px-2 py-1.5 text-[12px] text-white outline-none focus:border-white/25 focus-visible:ring-1 focus-visible:ring-signal-300" />
+              )}
+            </div>
+          )}
+          <button type="button" className="v2-btn-primary" disabled={busy || !picked || (half && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(halfEmail.trim()))} onClick={() => void order()}>
             {busy ? <Loader2 size={13} className="animate-spin motion-reduce:animate-none" aria-hidden /> : <ShieldCheck size={13} aria-hidden />} {quote ? `Order check and hold ${usd(quote.feeCents)}` : "Order check"}
           </button>
           {error && <div className="text-[11px] leading-snug text-red-300">{error}</div>}

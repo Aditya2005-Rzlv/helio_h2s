@@ -6,7 +6,7 @@ export const maxDuration = 60;
 
 
 function memoPrompt(ranking: any): string {
-  return `You are HELIO Compass, an urban-decarbonisation decision advisor for city planners.
+  return `You are HELIOS Compass, an urban-decarbonisation decision advisor for city planners.
 
 You are given a ranked list of candidate interventions for a Singapore district,
 already scored for annual CO2 avoided (tonnes/yr), capital cost (USD), and
@@ -30,7 +30,7 @@ OUTPUT FORMAT (Markdown, ~220 words):
 3-4 sentences comparing solar vs mobility levers using the data.
 ## What a planner should do first
 3 short bullets (this quarter / this year / pilot).
-End with: "HELIO Compass · grounded in LTA DataMall + Google Solar API".`;
+End with: "HELIOS Compass · grounded in LTA DataMall + Google Solar API".`;
 }
 
 function splitForTypewriter(text: string): string[] {

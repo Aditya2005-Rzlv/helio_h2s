@@ -3,6 +3,7 @@ import { geminiConfigured, geminiFetch } from "@/lib/gemini";
 import { recordedFrom } from "@/lib/replay";
 import { blockedMessage, screenNote, screenText } from "@/lib/next/modelArmor";
 import { MAX_HEADLINE_CHARS, NOT_UNDERSTOOD, describeParsed, headlinePrompt, parseHeadlineLocally, validateParsed } from "@/lib/next/headline";
+import { savedRoute } from "@/lib/savedRoute";
 
 export const runtime = "nodejs";
 
@@ -13,7 +14,7 @@ export const runtime = "nodejs";
 // With no key, a failed call or an answer that is not allowed, the keyword reader is used instead
 // and `note` says why. Nothing is run here: the reading goes back to the person to confirm.
 // `recorded: { at }` is present when Gemini's answer was a recorded response served by replay (lib/replay.ts).
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   let body: any;
   try {
     const raw = await req.text();
@@ -65,3 +66,5 @@ export async function POST(req: NextRequest) {
     return rules(e?.name === "TimeoutError" || e?.name === "AbortError" ? "no answer within 12 seconds, so keywords were used" : "the request failed, so keywords were used");
   }
 }
+
+export const POST = savedRoute("next.headline", handlePOST, undefined, (body) => body.source === "gemini");

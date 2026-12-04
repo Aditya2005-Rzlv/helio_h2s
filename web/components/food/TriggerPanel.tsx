@@ -487,7 +487,7 @@ export default function TriggerPanel({ district, onAlertTriggers }: { district: 
       </section>
 
       <section className="rounded-[6px] border border-amber-400/25 bg-amber-400/[0.04] p-3 text-[11.5px] leading-snug text-amber-100/90">
-        <div className="font-semibold">What the evidence says, and what it does not</div>
+        <div className="font-semibold">What the evidence says</div>
         <p className="mt-1">
           A randomised trial in Nepal by the World Food Programme found that cash sent before a flood raised the share of households with acceptable food security by 8 points compared with cash sent after it <Tag basis="measured" />. Wider evidence on paying before a shock is still limited, and that trial was about floods, not a failed harvest.{" "}
           <a href={WFP_URL} target="_blank" rel="noreferrer" className="underline decoration-amber-200/50 hover:text-white">Source: WFP Executive Board document</a>.
