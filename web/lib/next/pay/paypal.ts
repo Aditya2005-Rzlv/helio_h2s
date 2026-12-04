@@ -1,5 +1,5 @@
-// PayPal for paid photo checks. Ported from the team's own Groundtruth project (MIT) and cut down
-// to the five moves this feature needs: hold, read the hold, capture, void, pay out.
+// PayPal for paid photo checks, kept to
+// the five moves this feature needs: hold, read the hold, capture, void, pay out.
 //
 // SANDBOX ONLY. The client refuses to start unless PAYPAL_ENV is "sandbox"; there is no code path
 // to PayPal's live API in this feature. Without sandbox credentials a simulated client is used and

@@ -1,6 +1,6 @@
 // Paid photo checks: the rules. Pure code, no network, no model.
 //
-// Flow (after the team's Groundtruth project): the planner orders a check on one plan change and
+// Flow: the planner orders a check on one plan change and
 // the fee is HELD on PayPal → a checker photographs the site inside the app → code gates run →
 // Gemini reads the photo → `decide` (code) recommends → a person approves → the hold is captured
 // and the checker is paid. A photo that fails costs the planner nothing; an unused hold is voided.
